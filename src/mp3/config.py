@@ -23,7 +23,7 @@ class LLMSettings(BaseModel):
     model: str = ""  # must be set in config.toml; no default model is assumed
     base_url: str | None = None  # set for OpenRouter: https://openrouter.ai/api/v1
     api_key_env: str = "OPENAI_API_KEY"
-    temperature: float = 0.7
+    temperature: float | None = None  # None: not sent (GPT-5-family models may reject it)
     max_retries: int = 3
     timeout_s: float = 60.0
 

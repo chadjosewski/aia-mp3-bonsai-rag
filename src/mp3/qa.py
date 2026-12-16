@@ -94,7 +94,7 @@ def sample_chunks(chunks: list[Chunk], n: int, min_chars: int, seed: int) -> lis
 
 class QAGenerator:
     def __init__(self, model: str, api_key: str, base_url: str | None = None, prompt_version: str = "qa_v1",
-                 temperature: float = 0.7, max_retries: int = 3, timeout_s: float = 60.0, workers: int = 4):
+                 temperature: float | None = None, max_retries: int = 3, timeout_s: float = 60.0, workers: int = 4):
         import instructor
         from openai import OpenAI
 
@@ -107,11 +107,12 @@ class QAGenerator:
 
     def generate_one(self, chunk: Chunk) -> GeneratedQA:
         user = f"CHUNK_ID: {chunk.id}\nPAGE: {chunk.page_number}\n\nCHUNK:\n<<<\n{chunk.text}\n>>>"
+        extra = {} if self.temperature is None else {"temperature": self.temperature}
         return self.client.chat.completions.create(
             model=self.model,
             response_model=GeneratedQA,
             max_retries=self.max_retries,
-            temperature=self.temperature,
+            **extra,
             messages=[{"role": "system", "content": self.system}, {"role": "user", "content": user}],
         )
 

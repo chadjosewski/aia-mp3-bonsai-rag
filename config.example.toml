@@ -31,7 +31,7 @@ provider = "openai"
 model = ""                  # REQUIRED: e.g. an OpenAI mini model, or an OpenRouter model id
 # base_url = "https://openrouter.ai/api/v1"
 # api_key_env = "OPENROUTER_API_KEY"
-temperature = 0.7
+# temperature = 0.7        # leave unset for gpt-5.4-mini
 
 [embedding]
 models = ["text-embedding-3-small", "text-embedding-3-large"]
