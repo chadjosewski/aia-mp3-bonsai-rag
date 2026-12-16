@@ -91,3 +91,9 @@ saved run outputs under `runs/` (exported to `results/`).
   1.000, MAP 0.863, NDCG@5 0.906 (one-chunk MRR 0.797). The final figures are the run's own
   output in `results/run-002/`.
 - **Decision**: To be set by the re-run's figures.
+
+**Correction to iteration 5 (2026-12-16):** the evidence-match chunks are alternatives (any one of
+them answers the question), as in the course's search guide, but the first implementation scored
+them as all required, which lowered Recall@5, MAP and NDCG@5. Scored as alternatives, MRR is
+unchanged and the offline re-score of the best configuration is MRR 0.896, Recall@5 1.000,
+MAP 0.896, NDCG@5 0.922.

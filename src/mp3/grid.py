@@ -150,7 +150,7 @@ def _rank(retriever, questions, qvecs, depth):
 
 def _result(exp_id, emb_model, cfg, retriever, rankings, relevant, single, ks, avg_time, rule,
             **extra) -> ExperimentResult:
-    m = evaluate(zip(rankings, relevant), ks)
+    m = evaluate(zip(rankings, relevant), ks, alternatives=rule == "evidence_match")
     m1 = evaluate(zip(rankings, single), ks)
     return ExperimentResult(
         experiment_id=exp_id, embedding_model=emb_model, chunking_method=cfg.name, chunker=cfg.chunker,
@@ -264,8 +264,9 @@ def rerank_best(s: Settings, run_dir: Path, sets, qa_sets, embedders: list[Embed
         reranked = reranker.rerank(q, [(cid, text[cid]) for cid, _ in hits])
         t_rerank.append(time.perf_counter() - t0)
         after.append([cid for cid, _ in reranked])
-    m_before = evaluate(zip(before, relevant), ks)
-    m_after = evaluate(zip(after, relevant), ks)
+    alt = s.qa.relevance == "evidence_match"
+    m_before = evaluate(zip(before, relevant), ks, alternatives=alt)
+    m_after = evaluate(zip(after, relevant), ks, alternatives=alt)
     delta = {
         "mrr": m_after["mrr"] - m_before["mrr"],
         "map": m_after["map_score"] - m_before["map_score"],

@@ -51,8 +51,29 @@ def ndcg_at_k(ranked: Sequence[str], relevant: set[str], k: int) -> float:
     return dcg / ideal if ideal else 0.0
 
 
-def evaluate(runs: Iterable[tuple[Sequence[str], set[str]]], k_values: Sequence[int]) -> dict:
+def as_alternatives(ranked: Sequence[str], relevant: set[str]) -> tuple[list[str], set[str]]:
+    """Score relevant chunks as alternatives: any one of them answers the question.
+
+    The first relevant chunk in the ranking becomes the single gold item and later ones are dropped,
+    so Recall@K is 1 when any alternative is in the top K, and MRR, MAP and NDCG use that first hit.
+    (The course's search guide: a fact on two pages is listed as alternatives, "either one counts".)
+    """
+    out, hit = [], False
+    for cid in ranked:
+        if cid in relevant:
+            if not hit:
+                out.append("__gold__")
+                hit = True
+        else:
+            out.append(cid)
+    return out, {"__gold__"}
+
+
+def evaluate(runs: Iterable[tuple[Sequence[str], set[str]]], k_values: Sequence[int],
+             alternatives: bool = False) -> dict:
     runs = list(runs)
+    if alternatives:
+        runs = [as_alternatives(r, rel) for r, rel in runs]
     n = len(runs)
     if n == 0:
         raise ValueError("no queries to evaluate")

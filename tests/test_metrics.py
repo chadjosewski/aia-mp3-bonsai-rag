@@ -56,3 +56,15 @@ def test_single_relevant_map_equals_mrr():
 def test_evaluate_rejects_empty():
     with pytest.raises(ValueError):
         evaluate([], [5])
+
+
+def test_alternatives_count_once():
+    # two chunks hold the same answer; finding either is a full hit
+    rel = {"b", "d"}
+    m_req = evaluate([(RANKED, rel)], [1, 3])
+    m_alt = evaluate([(RANKED, rel)], [1, 3], alternatives=True)
+    assert m_req["recall_at_k"]["3"] == 0.5
+    assert m_alt["recall_at_k"]["3"] == 1.0
+    assert m_alt["mrr"] == m_req["mrr"] == 0.5
+    assert m_alt["map_score"] == 0.5  # 1 / rank of the first alternative
+    assert m_alt["precision_at_k"]["3"] == pytest.approx(1 / 3)
