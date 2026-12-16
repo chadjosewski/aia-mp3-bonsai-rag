@@ -47,10 +47,10 @@ def test_full_pipeline(tmp_path, small_pdf, monkeypatch):
     monkeypatch.chdir(tmp_path)
     s = Settings(pdf=small_pdf, parser="pymupdf", token_counter="approx", runs_dir=tmp_path / "runs",
                  cache_dir=tmp_path / "runs" / "cache",
-                 chunking=[ChunkingConfig(parser="pymupdf", chunker="fixed_size", chunk_size=128, overlap=20),
+                 chunking=[ChunkingConfig(parser="pymupdf", chunker="fixed_size", chunk_size=64, overlap=10),
                            ChunkingConfig(parser="pymupdf", chunker="sentence", sentences_per_chunk=2,
                                           sentence_overlap=0)])
-    s.qa.per_config, s.qa.min_chunk_chars = 5, 40
+    s.qa.per_config, s.qa.min_chunk_chars = 20, 10
     run_dir = s.runs_dir / "run-001"
     grid.write_manifest(s, run_dir, "run-001")
     _, sets = grid.prepare_chunks(s, run_dir)
@@ -72,3 +72,31 @@ def test_full_pipeline(tmp_path, small_pdf, monkeypatch):
     # a second call reuses the saved chunks and QA without regenerating
     grid.prepare_chunks(s, run_dir)
     assert grid.load_qa(run_dir, sets).keys() == qa_sets.keys()
+
+
+class FailingGenerator(StubGenerator):
+    def generate_set(self, cfg, chunks, n, min_chars, seed, log=None):
+        return QASet(chunking_config=cfg.name, generator_model="stub", prompt_version="qa_stub", items=[],
+                     dropped={"llm_error": 48})
+
+
+def test_incomplete_qa_is_never_saved_or_used(tmp_path, small_pdf):
+    s = Settings(pdf=small_pdf, parser="pymupdf", token_counter="approx", runs_dir=tmp_path / "runs",
+                 cache_dir=tmp_path / "cache",
+                 chunking=[ChunkingConfig(parser="pymupdf", chunker="fixed_size", chunk_size=64, overlap=10)])
+    run_dir = s.runs_dir / "run-001"
+    grid.write_manifest(s, run_dir, "run-001")
+    _, sets = grid.prepare_chunks(s, run_dir)
+    with pytest.raises(SystemExit, match="not saved"):
+        grid.generate_qa(s, run_dir, sets, FailingGenerator())
+    assert not list((run_dir / "qa").glob("*.json"))
+    # an empty set left by an older version is moved aside and regenerated
+    name = next(iter(sets))
+    (run_dir / "qa" / f"{name}.json").write_text(
+        QASet(chunking_config=name, generator_model="x", prompt_version="x", items=[]).model_dump_json())
+    with pytest.raises(SystemExit, match="needs 20"):
+        grid.load_qa(run_dir, sets)
+    s.qa.per_config, s.qa.min_chunk_chars = 25, 10
+    qa = grid.generate_qa(s, run_dir, sets, StubGenerator())
+    assert len(qa[name].items) >= 20
+    assert (run_dir / "qa" / f"{name}.incomplete.json").exists()

@@ -49,3 +49,18 @@ def test_validate_qa_set_catches_foreign_ids():
     assert validate_qa_set(qa, [CHUNK])
     qa.items[0].relevant_chunk_ids = ["c-1"]
     assert validate_qa_set(qa, [CHUNK]) == []
+
+
+def test_root_cause_unwraps_chain():
+    from mp3.qa import root_cause
+
+    class AuthenticationError(Exception):
+        pass
+
+    try:
+        try:
+            raise AuthenticationError("bad key")
+        except AuthenticationError as inner:
+            raise RuntimeError("retry failed") from inner
+    except RuntimeError as outer:
+        assert type(root_cause(outer)).__name__ == "AuthenticationError"

@@ -23,7 +23,7 @@ from .config import Settings
 from .embeddings import EmbeddingCache, Embedder
 from .metrics import evaluate
 from .parse import parse_pdf
-from .qa import QAGenerator, validate_qa_set
+from .qa import MIN_QA, QAGenerator, validate_qa_set
 from .rerank import Reranker
 from .retrieval import BM25Retriever, HybridRetriever, VectorRetriever
 from .schemas import (BestConfiguration, Chunk, ChunkingConfig, ExperimentResult, Metrics, QASet,
@@ -85,22 +85,40 @@ def generate_qa(s: Settings, run_dir: Path, sets, generator: QAGenerator) -> dic
         path = out / f"{name}.json"
         if path.exists():
             qa = QASet.model_validate_json(path.read_text())
-        else:
+            if len(qa.items) < MIN_QA:  # an incomplete set from an earlier failed run: set aside, regenerate
+                aside = path.with_suffix(".incomplete.json")
+                aside.unlink(missing_ok=True)
+                path.rename(aside)
+                console.print(f"[yellow]{name}: saved set had {len(qa.items)} questions; moved to {aside.name}, "
+                              "regenerating[/yellow]")
+        if not path.exists():
             with open(log_path, "a", encoding="utf-8") as log:
                 qa = generator.generate_set(cfg, chunks, s.qa.per_config, s.qa.min_chunk_chars, s.qa.seed,
                                             log=lambda m: log.write(m + "\n"))
+            if len(qa.items) < MIN_QA:
+                raise SystemExit(f"{name}: only {len(qa.items)} valid questions (the brief needs {MIN_QA}); "
+                                 f"not saved. Drop reasons: {qa.dropped}. Details in {log_path}.")
             path.write_text(qa.model_dump_json(indent=2))
         problems = validate_qa_set(qa, chunks)
         if problems:
             raise SystemExit(f"QA set for {name} is not aligned with its chunks: {problems[:3]}")
-        if len(qa.items) < 20:
-            console.print(f"[red]{name}: only {len(qa.items)} valid questions (the brief needs 20)[/red]")
+        console.print(f"{name}: {len(qa.items)} questions; dropped {qa.dropped or 'none'}")
         qa_sets[name] = qa
     return qa_sets
 
 
 def load_qa(run_dir: Path, sets) -> dict[str, QASet]:
-    return {n: QASet.model_validate_json((run_dir / "qa" / f"{n}.json").read_text()) for n in sets}
+    out = {}
+    for n in sets:
+        path = run_dir / "qa" / f"{n}.json"
+        if not path.exists():
+            raise SystemExit(f"No question set for {n}: run `mp3 qa --run {run_dir.name}` first.")
+        qa = QASet.model_validate_json(path.read_text())
+        if len(qa.items) < MIN_QA:
+            raise SystemExit(f"{n} has {len(qa.items)} questions (needs {MIN_QA}): "
+                             f"run `mp3 qa --run {run_dir.name}` again; it regenerates incomplete sets.")
+        out[n] = qa
+    return out
 
 
 # ----------------------------------------------------------------------------- step 3/4: grid

@@ -23,6 +23,20 @@ from pydantic import BaseModel, Field
 from .schemas import Chunk, ChunkingConfig, QAExample, QASet
 
 PROMPTS_DIR = Path(__file__).resolve().parents[2] / "prompts"
+MIN_QA = 20  # the brief's minimum per chunking configuration
+FATAL_ERRORS = ("AuthenticationError", "PermissionDeniedError", "NotFoundError", "BadRequestError")
+
+
+def root_cause(exc: BaseException) -> BaseException:
+    """The innermost exception (Instructor wraps API errors in its retry exception)."""
+    seen = set()
+    while id(exc) not in seen:
+        seen.add(id(exc))
+        nxt = exc.__cause__ or exc.__context__
+        if nxt is None:
+            break
+        exc = nxt
+    return exc
 COPY_NGRAM = 6
 _DEICTIC = re.compile(r"\b(this|the above|the given|the following)\s+(passage|section|text|chunk|excerpt|paragraph|document)\b",
                       re.I)
@@ -126,13 +140,22 @@ class QAGenerator:
             try:
                 return chunk, self.generate_one(chunk), None
             except Exception as e:  # validation failures after retries, API errors: log and skip
-                return chunk, None, type(e).__name__
+                cause = root_cause(e)
+                if type(cause).__name__ in FATAL_ERRORS:
+                    raise SystemExit(f"QA generation stopped: {type(cause).__name__}: {str(cause)[:300]}\n"
+                                     "Check the API key and model name; nothing was saved.") from e
+                return chunk, None, f"{type(e).__name__} ({type(cause).__name__}: {str(cause)[:120]})"
+
+        # One call first, so a bad key or model name stops the run before 48 parallel failures.
+        first = run(candidates[0])
 
         with ThreadPoolExecutor(max_workers=self.workers) as pool:
-            results = list(pool.map(run, candidates))
+            results = [first] + list(pool.map(run, candidates[1:]))
         items: list[QAExample] = []
         for chunk, gen, err in results:
-            reason = f"llm_error:{err}" if err else check_item(gen, chunk)
+            reason = "llm_error" if err else check_item(gen, chunk)
+            if err and log:
+                log(f"[{cfg.short}] llm_error on chunk {chunk.id}: {err}")
             if reason is None and len(items) < n:
                 items.append(QAExample(
                     question=gen.question.strip(),
