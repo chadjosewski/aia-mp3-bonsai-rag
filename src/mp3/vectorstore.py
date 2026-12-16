@@ -67,11 +67,11 @@ class FaissStore:
         directory = Path(directory)
         directory.mkdir(parents=True, exist_ok=True)
         faiss.write_index(self.index, str(directory / "index.faiss"))
-        (directory / "ids.json").write_text(json.dumps({"dim": self.dim, "next": self._next, "ids": self._ids}))
+        (directory / "ids.json").write_text(json.dumps({"dim": self.dim, "next": self._next, "ids": self._ids}), encoding="utf-8")
 
     @classmethod
     def load(cls, directory: Path) -> "FaissStore":
-        meta = json.loads((Path(directory) / "ids.json").read_text())
+        meta = json.loads((Path(directory) / "ids.json").read_text(encoding="utf-8"))
         store = cls(meta["dim"])
         store.index = faiss.read_index(str(Path(directory) / "index.faiss"))
         store._ids = meta["ids"]

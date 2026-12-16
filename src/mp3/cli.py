@@ -75,7 +75,7 @@ def main(argv: list[str] | None = None) -> None:
         ref = re.sub(r"[*`|#>!-]", " ", ref)
         rows = compare_parsers(s.pdf, ref)
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
-        Path(a.out).write_text(json.dumps(rows, indent=2))
+        Path(a.out).write_text(json.dumps(rows, indent=2), encoding="utf-8")
         for r in rows:
             print(r)
         return

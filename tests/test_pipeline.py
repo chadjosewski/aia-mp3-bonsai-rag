@@ -100,3 +100,26 @@ def test_incomplete_qa_is_never_saved_or_used(tmp_path, small_pdf):
     qa = grid.generate_qa(s, run_dir, sets, StubGenerator())
     assert len(qa[name].items) >= 20
     assert (run_dir / "qa" / f"{name}.incomplete.json").exists()
+
+
+def test_truncated_qa_file_is_regenerated(tmp_path, small_pdf):
+    s = Settings(pdf=small_pdf, parser="pymupdf", token_counter="approx", runs_dir=tmp_path / "runs",
+                 cache_dir=tmp_path / "cache",
+                 chunking=[ChunkingConfig(parser="pymupdf", chunker="fixed_size", chunk_size=64, overlap=10)])
+    s.qa.per_config, s.qa.min_chunk_chars = 20, 10
+    run_dir = s.runs_dir / "run-001"
+    grid.write_manifest(s, run_dir, "run-001")
+    _, sets = grid.prepare_chunks(s, run_dir)
+    name = next(iter(sets))
+    (run_dir / "qa").mkdir(parents=True, exist_ok=True)
+    (run_dir / "qa" / f"{name}.json").write_bytes(b"")  # what a crash mid-write left behind
+    qa = grid.generate_qa(s, run_dir, sets, StubGenerator())
+    assert len(qa[name].items) >= 20
+
+
+def test_non_ascii_questions_round_trip(tmp_path, small_pdf):
+    path = tmp_path / "q.json"
+    qa = QASet(chunking_config="c", generator_model="m", prompt_version="v",
+               items=[QAExample(question="Where is the ▶ Play button — and ‘Run’?", relevant_chunk_ids=["x"])])
+    grid.save_text(path, qa.model_dump_json())
+    assert grid.read_qa(path).items[0].question.startswith("Where is the ▶")

@@ -33,6 +33,22 @@ console = Console()
 TARGETS = {"mrr": 0.85, "recall@5": 0.90, "map": 0.80, "ndcg@5": 0.85}
 
 
+def save_text(path: Path, text: str) -> None:
+    """Write UTF-8 atomically: a crash mid-write never leaves a truncated file behind."""
+    path = Path(path)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    tmp.replace(path)
+
+
+def read_qa(path: Path) -> QASet | None:
+    """A saved QA set, or None if the file is unreadable (treated like an incomplete set)."""
+    try:
+        return QASet.model_validate_json(path.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeDecodeError):
+        return None
+
+
 def sha256_file(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
@@ -60,12 +76,12 @@ def prepare_chunks(s: Settings, run_dir: Path) -> tuple[str, dict[str, tuple[Chu
             dump_jsonl(path, chunks)
         sets[cfg.name] = (cfg, chunks)
         stats[cfg.name] = chunk_stats(chunks, doc)
-    (run_dir / "chunk_stats.json").write_text(json.dumps(stats, indent=2))
+    (run_dir / "chunk_stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
     return doc, sets
 
 
 def show_chunk_stats(run_dir: Path) -> None:
-    stats = json.loads((run_dir / "chunk_stats.json").read_text())
+    stats = json.loads((run_dir / "chunk_stats.json").read_text(encoding="utf-8"))
     t = Table(title="Step 1: chunking")
     for col in ("Config", "Chunks", "Avg chars", "Min", "Max", "Mid-word splits", "Ends at sentence"):
         t.add_column(col, justify="right" if col != "Config" else "left")
@@ -84,13 +100,13 @@ def generate_qa(s: Settings, run_dir: Path, sets, generator: QAGenerator) -> dic
     for name, (cfg, chunks) in sets.items():
         path = out / f"{name}.json"
         if path.exists():
-            qa = QASet.model_validate_json(path.read_text())
-            if len(qa.items) < MIN_QA:  # an incomplete set from an earlier failed run: set aside, regenerate
+            qa = read_qa(path)
+            if qa is None or len(qa.items) < MIN_QA:  # incomplete or unreadable: set aside, regenerate
                 aside = path.with_suffix(".incomplete.json")
                 aside.unlink(missing_ok=True)
                 path.rename(aside)
-                console.print(f"[yellow]{name}: saved set had {len(qa.items)} questions; moved to {aside.name}, "
-                              "regenerating[/yellow]")
+                found = "was unreadable" if qa is None else f"had {len(qa.items)} questions"
+                console.print(f"[yellow]{name}: saved set {found}; moved to {aside.name}, regenerating[/yellow]")
         if not path.exists():
             with open(log_path, "a", encoding="utf-8") as log:
                 qa = generator.generate_set(cfg, chunks, s.qa.per_config, s.qa.min_chunk_chars, s.qa.seed,
@@ -98,7 +114,7 @@ def generate_qa(s: Settings, run_dir: Path, sets, generator: QAGenerator) -> dic
             if len(qa.items) < MIN_QA:
                 raise SystemExit(f"{name}: only {len(qa.items)} valid questions (the brief needs {MIN_QA}); "
                                  f"not saved. Drop reasons: {qa.dropped}. Details in {log_path}.")
-            path.write_text(qa.model_dump_json(indent=2))
+            save_text(path, qa.model_dump_json(indent=2))
         problems = validate_qa_set(qa, chunks)
         if problems:
             raise SystemExit(f"QA set for {name} is not aligned with its chunks: {problems[:3]}")
@@ -113,9 +129,9 @@ def load_qa(run_dir: Path, sets) -> dict[str, QASet]:
         path = run_dir / "qa" / f"{n}.json"
         if not path.exists():
             raise SystemExit(f"No question set for {n}: run `mp3 qa --run {run_dir.name}` first.")
-        qa = QASet.model_validate_json(path.read_text())
-        if len(qa.items) < MIN_QA:
-            raise SystemExit(f"{n} has {len(qa.items)} questions (needs {MIN_QA}): "
+        qa = read_qa(path)
+        if qa is None or len(qa.items) < MIN_QA:
+            raise SystemExit(f"{n} has {0 if qa is None else len(qa.items)} usable questions (needs {MIN_QA}): "
                              f"run `mp3 qa --run {run_dir.name}` again; it regenerates incomplete sets.")
         out[n] = qa
     return out
@@ -167,10 +183,10 @@ def run_grid(s: Settings, run_dir: Path, sets, qa_sets: dict[str, QASet], embedd
     res_dir = run_dir / "results"
     res_dir.mkdir(exist_ok=True)
     (res_dir / "experiments.json").write_text(
-        json.dumps([r.model_dump() for r in results], indent=2))
+        json.dumps([r.model_dump() for r in results], indent=2), encoding="utf-8")
     best = best_configuration(results)
-    (res_dir / "best_config.json").write_text(best.model_dump_json(indent=2))
-    (res_dir / "embedding_calls.json").write_text(json.dumps({"new_texts_embedded": usage}, indent=2))
+    (res_dir / "best_config.json").write_text(best.model_dump_json(indent=2), encoding="utf-8")
+    (res_dir / "embedding_calls.json").write_text(json.dumps({"new_texts_embedded": usage}, indent=2), encoding="utf-8")
     return results, best
 
 
@@ -239,7 +255,7 @@ def rerank_best(s: Settings, run_dir: Path, sets, qa_sets, embedders: list[Embed
     out = {"experiment_id": best.experiment_id, "reranker": reranker.name, "first_stage_top_n": n,
            "without": m_before, "with": m_after, "delta": delta,
            "avg_rerank_time_s": float(np.mean(t_rerank))}
-    (run_dir / "results" / "rerank.json").write_text(json.dumps(out, indent=2))
+    (run_dir / "results" / "rerank.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     t = Table(title=f"Reranking on {best.experiment_id} ({reranker.name}, top {n})")
     for col in ("", "MRR", "MAP", "Recall@1", "Recall@5", "NDCG@5"):
         t.add_column(col, justify="right")
@@ -262,11 +278,11 @@ def write_manifest(s: Settings, run_dir: Path, run_id: str, notes: str = "") -> 
         notes=notes or f"sentence_engine={s.sentence_engine}; token_counter={s.token_counter}",
     )
     if path.exists():
-        old = RunManifest.model_validate_json(path.read_text())
+        old = RunManifest.model_validate_json(path.read_text(encoding="utf-8"))
         same = old.model_dump(exclude={"created", "notes"}) == man.model_dump(exclude={"created", "notes"})
         if not same:
             raise SystemExit(f"{run_id} was started with different settings; use a new run id.")
         return old
     run_dir.mkdir(parents=True, exist_ok=True)
-    path.write_text(man.model_dump_json(indent=2))
+    path.write_text(man.model_dump_json(indent=2), encoding="utf-8")
     return man

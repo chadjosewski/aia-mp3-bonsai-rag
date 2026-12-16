@@ -18,7 +18,7 @@ COLORS = {"bm25": "#d08c2e", "vector": "#2e6fd0", "hybrid": "#3a9a5b"}
 
 
 def _load(run_dir: Path) -> list[dict]:
-    return json.loads((Path(run_dir) / "results" / "experiments.json").read_text())
+    return json.loads((Path(run_dir) / "results" / "experiments.json").read_text(encoding="utf-8"))
 
 
 def _short_cfg(name: str) -> str:

@@ -98,7 +98,7 @@ class EmbeddingCache:
         vp, kp = self._paths(model)
         if not kp.exists():
             return {}, None
-        return json.loads(kp.read_text()), np.load(vp)
+        return json.loads(kp.read_text(encoding="utf-8")), np.load(vp)
 
     def embed(self, embedder: Embedder, texts: list[str]) -> tuple[np.ndarray, int]:
         """Return vectors for texts (cached ones reused) and how many were newly embedded."""
@@ -115,5 +115,5 @@ class EmbeddingCache:
             vp, kp = self._paths(embedder.model)
             vp.parent.mkdir(parents=True, exist_ok=True)
             np.save(vp, mat)
-            kp.write_text(json.dumps(index))
+            kp.write_text(json.dumps(index), encoding="utf-8")
         return mat[[index[k] for k in keys]], len(missing)
