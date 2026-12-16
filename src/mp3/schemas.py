@@ -112,7 +112,9 @@ class ExperimentResult(BaseModel):
     use_reranking: bool = False
     reranker: str | None = None
     hybrid_alpha: float | None = None
+    ground_truth: str = "single_chunk"  # the relevance rule `metrics` is scored under
     metrics: Metrics
+    metrics_single_chunk: Metrics | None = None  # the same rankings scored with one relevant chunk
 
 
 class BestConfiguration(BaseModel):

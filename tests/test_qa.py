@@ -95,3 +95,15 @@ def test_one_question_per_stratum_covers_the_whole_book(doc):
     strata_kept = [i.metadata["stratum"] for i in qa.items]
     assert strata_kept == sorted(set(strata_kept))
     assert qa.dropped.get("evidence_not_in_chunk", 0) >= 1
+
+
+def test_evidence_match_adds_chunks_that_hold_the_quote():
+    from mp3.qa import relevant_sets
+
+    other = CHUNK.model_copy(update={"id": "c-2", "text": "Reference: Set the map conversion in the Georeferencing panel."})
+    unrelated = CHUNK.model_copy(update={"id": "c-3", "text": "Walls are drawn with the Wall tool."})
+    qa = QASet(chunking_config="cfg", generator_model="m", prompt_version="v", items=[QAExample(
+        question="Where do survey coordinates go?", relevant_chunk_ids=["c-1"],
+        metadata={"evidence": "set the  map conversion in the georeferencing panel"})])
+    assert relevant_sets(qa, [CHUNK, other, unrelated], "single_chunk") == [{"c-1"}]
+    assert relevant_sets(qa, [CHUNK, other, unrelated], "evidence_match") == [{"c-1", "c-2"}]

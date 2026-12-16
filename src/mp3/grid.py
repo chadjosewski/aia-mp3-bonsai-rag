@@ -23,7 +23,7 @@ from .config import Settings
 from .embeddings import EmbeddingCache, Embedder
 from .metrics import evaluate
 from .parse import parse_pdf
-from .qa import MIN_QA, QAGenerator, validate_qa_set
+from .qa import MIN_QA, QAGenerator, relevant_sets, validate_qa_set
 from .rerank import Reranker
 from .retrieval import BM25Retriever, HybridRetriever, VectorRetriever
 from .schemas import (BestConfiguration, Chunk, ChunkingConfig, ExperimentResult, Metrics, QASet,
@@ -148,11 +148,15 @@ def _rank(retriever, questions, qvecs, depth):
     return rankings, float(np.mean(times))
 
 
-def _result(exp_id, emb_model, cfg, retriever, metrics_dict, avg_time, **extra) -> ExperimentResult:
+def _result(exp_id, emb_model, cfg, retriever, rankings, relevant, single, ks, avg_time, rule,
+            **extra) -> ExperimentResult:
+    m = evaluate(zip(rankings, relevant), ks)
+    m1 = evaluate(zip(rankings, single), ks)
     return ExperimentResult(
         experiment_id=exp_id, embedding_model=emb_model, chunking_method=cfg.name, chunker=cfg.chunker,
-        retrieval_method=retriever.name, retrieval_kind=retriever.kind,
-        metrics=Metrics(**metrics_dict, avg_retrieval_time=avg_time), **extra)
+        retrieval_method=retriever.name, retrieval_kind=retriever.kind, ground_truth=rule,
+        metrics=Metrics(**m, avg_retrieval_time=avg_time),
+        metrics_single_chunk=Metrics(**m1, avg_retrieval_time=avg_time), **extra)
 
 
 def run_grid(s: Settings, run_dir: Path, sets, qa_sets: dict[str, QASet], embedders: list[Embedder]):
@@ -161,13 +165,17 @@ def run_grid(s: Settings, run_dir: Path, sets, qa_sets: dict[str, QASet], embedd
     depth = max(ks)
     results: list[ExperimentResult] = []
     usage = {}
+    multi_counts: dict[str, int] = {}
     for name, (cfg, chunks) in sets.items():
         qa = qa_sets[name]
         questions = [it.question for it in qa.items]
-        relevant = [set(it.relevant_chunk_ids) for it in qa.items]
+        rule = s.qa.relevance
+        relevant = relevant_sets(qa, chunks, rule)
+        single = relevant_sets(qa, chunks, "single_chunk")
+        multi_counts[name] = sum(1 for r in relevant if len(r) > 1)
         bm25 = BM25Retriever(chunks)
         rk, t = _rank(bm25, questions, None, depth)
-        results.append(_result(f"bm25_{cfg.short}", None, cfg, bm25, evaluate(zip(rk, relevant), ks), t))
+        results.append(_result(f"bm25_{cfg.short}", None, cfg, bm25, rk, relevant, single, ks, t, rule))
         for emb in embedders:
             cvecs, new_c = cache.embed(emb, [c.text for c in chunks])
             qvecs, new_q = cache.embed(emb, questions)
@@ -177,13 +185,14 @@ def run_grid(s: Settings, run_dir: Path, sets, qa_sets: dict[str, QASet], embedd
             m = short_model(emb.model)
             for r, label in ((vec, "vector"), (hyb, "hybrid")):
                 rk, t = _rank(r, questions, qvecs, depth)
-                results.append(_result(f"{m}_{cfg.short}_{label}", emb.model, cfg, r,
-                                       evaluate(zip(rk, relevant), ks), t,
-                                       hybrid_alpha=s.retrieval.hybrid_alpha if label == "hybrid" else None))
+                results.append(_result(f"{m}_{cfg.short}_{label}", emb.model, cfg, r, rk, relevant, single, ks, t,
+                                       rule, hybrid_alpha=s.retrieval.hybrid_alpha if label == "hybrid" else None))
     res_dir = run_dir / "results"
     res_dir.mkdir(exist_ok=True)
     (res_dir / "experiments.json").write_text(
         json.dumps([r.model_dump() for r in results], indent=2), encoding="utf-8")
+    save_text(res_dir / "ground_truth.json", json.dumps(
+        {"rule": s.qa.relevance, "questions_with_more_than_one_relevant_chunk": multi_counts}, indent=2))
     best = best_configuration(results)
     (res_dir / "best_config.json").write_text(best.model_dump_json(indent=2), encoding="utf-8")
     hist_path = res_dir / "embedding_calls.json"
@@ -208,14 +217,18 @@ def best_configuration(results: list[ExperimentResult]) -> BestConfiguration:
 
 def show_results(results: list[ExperimentResult], best: BestConfiguration, title="RAG Evaluation Results"):
     t = Table(title=title)
-    for col in ("Experiment", "Recall@5", "Precision@5", "MRR", "MAP", "NDCG@5", "Avg Time (s)"):
+    for col in ("Experiment", "Recall@5", "Precision@5", "MRR", "MAP", "NDCG@5", "MRR (1 chunk)", "Avg Time (s)"):
         t.add_column(col, justify="left" if col == "Experiment" else "right")
     for r in sorted(results, key=lambda r: -r.metrics.mrr):
         m = r.metrics
+        one = f"{r.metrics_single_chunk.mrr:.3f}" if r.metrics_single_chunk else "-"
         style = "bold green" if r.experiment_id == best.experiment_id else None
         t.add_row(r.experiment_id, f"{m.recall_at_k['5']:.3f}", f"{m.precision_at_k['5']:.3f}", f"{m.mrr:.3f}",
-                  f"{m.map_score:.3f}", f"{m.ndcg_at_k['5']:.3f}", f"{m.avg_retrieval_time:.4f}", style=style)
+                  f"{m.map_score:.3f}", f"{m.ndcg_at_k['5']:.3f}", one, f"{m.avg_retrieval_time:.4f}", style=style)
     console.print(t)
+    if results and results[0].ground_truth != "single_chunk":
+        console.print(f"Scored with ground truth '{results[0].ground_truth}' (D-PLAN.108); "
+                      "'MRR (1 chunk)' scores the same rankings with the source chunk only.")
     console.print(f"Best configuration by MRR: {best.experiment_id}  score {best.score:.3f}")
     console.print(f"Targets met: {best.meets_targets}  |  Total experiments: {len(results)}")
 
@@ -229,7 +242,8 @@ def rerank_best(s: Settings, run_dir: Path, sets, qa_sets, embedders: list[Embed
     text = {c.id: c.text for c in chunks}
     qa = qa_sets[best.chunking_method]
     questions = [it.question for it in qa.items]
-    relevant = [set(it.relevant_chunk_ids) for it in qa.items]
+    relevant = relevant_sets(qa, chunks, s.qa.relevance)
+    single = relevant_sets(qa, chunks, "single_chunk")
     ks, n = s.retrieval.k_values, s.rerank.top_n
     bm25 = BM25Retriever(chunks)
     qvecs = None
@@ -258,7 +272,8 @@ def rerank_best(s: Settings, run_dir: Path, sets, qa_sets, embedders: list[Embed
         **{f"recall@{k}": m_after["recall_at_k"][str(k)] - m_before["recall_at_k"][str(k)] for k in ks},
     }
     out = {"experiment_id": best.experiment_id, "reranker": reranker.name, "first_stage_top_n": n,
-           "without": m_before, "with": m_after, "delta": delta,
+           "ground_truth": s.qa.relevance, "without": m_before, "with": m_after, "delta": delta,
+           "single_chunk": {"without": evaluate(zip(before, single), ks), "with": evaluate(zip(after, single), ks)},
            "avg_rerank_time_s": float(np.mean(t_rerank))}
     (run_dir / "results" / "rerank.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     t = Table(title=f"Reranking on {best.experiment_id} ({reranker.name}, top {n})")

@@ -64,7 +64,7 @@ def recall_precision_scatter(rows, out):
         ax.annotate(r["experiment_id"], (m["recall_at_k"]["5"], m["precision_at_k"]["5"]), fontsize=7,
                     xytext=(4, 4), textcoords="offset points")
     ax.axvline(TARGETS["recall@5"], color="red", ls="--", lw=1, label=f"target Recall@5 ≥ {TARGETS['recall@5']}")
-    ax.axhline(0.2, color="grey", ls=":", lw=1, label="Precision@5 ceiling (1 relevant chunk) = 0.20")
+    ax.axhline(0.2, color="grey", ls=":", lw=1, label="Precision@5 ceiling with 1 relevant chunk = 0.20")
     ax.set_xlabel("Recall@5")
     ax.set_ylabel("Precision@5")
     ax.set_title("Recall@5 vs Precision@5 (top 5 by MRR labelled)")

@@ -196,6 +196,28 @@ class QAGenerator:
                      items=items, dropped=dropped)
 
 
+def relevant_sets(qa: QASet, chunks: list[Chunk], rule: str) -> list[set[str]]:
+    """Ground truth per question under a relevance rule.
+
+    single_chunk: the chunk the question was generated from.
+    evidence_match: that chunk plus every chunk of the same configuration whose text contains the
+    question's evidence quote verbatim (whitespace and case normalised). The book states many facts
+    in more than one place (chapter, Reference panel, operator index), so a chunk holding the same
+    quoted sentence answers the question as well as the source does. No judgement is involved.
+    """
+    if rule == "single_chunk":
+        return [set(i.relevant_chunk_ids) for i in qa.items]
+    if rule != "evidence_match":
+        raise ValueError(f"unknown relevance rule {rule}")
+    texts = [(c.id, _norm(c.text)) for c in chunks]
+    out = []
+    for item in qa.items:
+        ev = _norm(item.metadata.get("evidence", ""))
+        extra = {cid for cid, t in texts if ev and ev in t} if len(ev.split()) >= 3 else set()
+        out.append(set(item.relevant_chunk_ids) | extra)
+    return out
+
+
 def validate_qa_set(qa: QASet, chunks: list[Chunk]) -> list[str]:
     """Problems that make a QA set unusable for this configuration (empty list = valid)."""
     ids = {c.id for c in chunks}

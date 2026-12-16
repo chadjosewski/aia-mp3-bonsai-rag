@@ -44,6 +44,9 @@ class QASettings(BaseModel):
     prompt_version: str = "qa_v1"
     seed: int = 13
     workers: int = 4
+    # "evidence_match": a question's relevant chunks are its source chunk plus every chunk of the same
+    # configuration that contains its exact evidence quote (D-PLAN.108). "single_chunk": the source only.
+    relevance: str = "evidence_match"
 
 
 class RetrievalSettings(BaseModel):

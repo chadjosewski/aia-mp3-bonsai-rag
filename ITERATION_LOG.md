@@ -59,3 +59,35 @@ saved run outputs under `runs/` (exported to `results/`).
   setting unchanged. The run manifest now records the sampler, so run-001 cannot be resumed with
   the new one.
 - **Next step**: run-002.
+
+### Iteration 4: even coverage of the book (run-002)
+- **Date**: 2026-12-16
+- **Change**: QA sampler `per_stratum_v2`: the book is cut into 30 equal strata of chunks and one
+  question is kept per stratum (up to four candidates tried). Everything else as run-001.
+- **Hypothesis**: The run-001 figures over-represent the chapters; with the Reference tested in
+  proportion, scores drop.
+- **Result**: Scores dropped. Best `embed-3-large_fixed_512_100_hybrid`: MRR 0.805 (target 0.85,
+  missed), Recall@5 0.933, MAP 0.805, NDCG@5 0.829 (target 0.85, missed). QA drops were few
+  (3 to 5 per set; no stratum went without a question). Reranking lowered MRR to 0.660.
+  Tracing the misses of the two best fixed-size configurations to the first wrong step: 6 of 14
+  Reference questions miss against 2 of 16 chapter questions, and the top result usually holds the
+  answer in another place: the chapter and the Reference describe the same panel, and the operator
+  index repeats each button's tooltip ("Assign Group", "Toggle Grids", Deflection Tolerance). Under
+  one relevant chunk per question those correct hits are misses.
+- **Decision**: Keep the sampler. Score with the brief's suggested multi-chunk relevance (D-PLAN.108).
+- **Next step**: Re-score run-002 (no new API calls).
+
+### Iteration 5: evidence-match ground truth (run-002 re-scored)
+- **Date**: 2026-12-16
+- **Change**: `qa.relevance = "evidence_match"`: a question's relevant chunks are its source chunk
+  plus every chunk of the same configuration containing its exact evidence quote. Same questions,
+  same rankings. Chosen after seeing run-002 (stated, not hidden); the targets are unchanged and the
+  one-chunk figures are reported beside it.
+- **Hypothesis**: Most run-002 misses are correct chunks other than the source.
+- **Result**: 4 to 7 questions per configuration gain a second relevant chunk (fixed 256: 7,
+  fixed 512: 4, sentence: 7, semantic: 5). Where the extra chunks are: fixed 256, 12 of 15 elsewhere
+  in the book and 3 the overlap neighbour; sentence 5/1, 5 of 7 the overlap neighbour. Offline
+  re-score from the cached embeddings: best `embed-3-small_sent_5_1_hybrid` MRR 0.896, Recall@5
+  1.000, MAP 0.863, NDCG@5 0.906 (one-chunk MRR 0.797). The final figures are the run's own
+  output in `results/run-002/`.
+- **Decision**: To be set by the re-run's figures.
