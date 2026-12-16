@@ -55,6 +55,72 @@ def parse_pdf(path: Path, parser: ParserName = "pdfplumber") -> tuple[str, list[
     return PAGE_SEP.join(parts), pages
 
 
+HEADING_SIZES = ((19.0, 1), (13.5, 2), (12.0, 3))  # font size (pt) -> heading level, from the PDF's CSS
+
+
+def find_headings(path: Path, pages: list[Page]) -> list[tuple[int, int, str]]:
+    """Headings as (offset in the joined text, level 1-3, title), read from PyMuPDF font sizes.
+
+    Lines are bold and at least 12 pt: 20 pt chapter and Reference-page titles (level 1), 14 pt
+    sections and panels (level 2), 12.3 pt sub-sections (level 3). A heading that wraps over two
+    lines is joined. Offsets point into the text parse_pdf(..., "pymupdf") returns.
+    """
+    import pymupdf
+
+    by_number = {p.number: p for p in pages}
+    out: list[tuple[int, int, str]] = []
+    with pymupdf.open(path) as doc:
+        for pno, page in enumerate(doc, start=1):
+            if pno not in by_number:
+                continue
+            ptext, cursor = by_number[pno].text, 0
+            pending: tuple[int, str, str] | None = None  # (level, title so far, first line)
+            lines = []
+            for block in page.get_text("dict")["blocks"]:
+                for line in block.get("lines", []):
+                    text = unicodedata.normalize("NFKC", "".join(s["text"] for s in line["spans"])).strip()
+                    if not text:
+                        continue
+                    size = max(s["size"] for s in line["spans"])
+                    bold = all("Bold" in s["font"] for s in line["spans"] if s["text"].strip())
+                    level = next((lv for min_size, lv in HEADING_SIZES if size >= min_size), 0) if bold else 0
+                    lines.append((level, text))
+            for level, text in lines + [(0, "")]:
+                if pending and level == pending[0]:
+                    pending = (level, pending[1] + " " + text, pending[2])
+                    continue
+                if pending:
+                    lv, title, first = pending
+                    idx = _line_start_find(ptext, first, cursor)
+                    if idx >= 0:
+                        out.append((by_number[pno].start_char + idx, lv, title))
+                        cursor = idx + len(first)
+                    pending = None
+                if level:
+                    pending = (level, text, text)
+    return out
+
+
+def _line_start_find(text: str, line: str, start: int) -> int:
+    """Offset of `line` where it begins a line of `text`, at or after `start`; -1 if absent."""
+    idx = text.find(line, start)
+    while idx > 0 and text[idx - 1] != "\n":
+        idx = text.find(line, idx + 1)
+    return idx
+
+
+def heading_path_at(headings: list[tuple[int, int, str]], offset: int) -> list[str]:
+    """The heading path (level 1 > 2 > 3) in force at a character offset."""
+    path: dict[int, str] = {}
+    for off, level, title in headings:
+        if off > offset:
+            break
+        path[level] = title
+        for deeper in [lv for lv in path if lv > level]:
+            del path[deeper]
+    return [path[lv] for lv in sorted(path)]
+
+
 def page_for_offset(pages: list[Page], offset: int) -> int:
     """1-based page number holding a character offset of the joined text."""
     lo, hi = 0, len(pages) - 1

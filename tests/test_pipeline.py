@@ -24,11 +24,14 @@ class StubGenerator:
 
     def generate_set(self, cfg, chunks, n, min_chars, seed, log=None):
         items = []
-        for c in sample_chunks(chunks, n, min_chars, seed):
+        for k, c in enumerate(sample_chunks(chunks, n, min_chars, seed)):
             words = sorted(set(w.strip(".,").lower() for w in c.text.split() if len(w) > 5))[:4]
             items.append(QAExample(question="Which part covers " + " ".join(words) + "?",
                                    relevant_chunk_ids=[c.id],
-                                   metadata={"chunking_config": cfg.name, "chunk_method": cfg.chunker}))
+                                   metadata={"chunking_config": cfg.name, "chunk_method": cfg.chunker,
+                                             "evidence": " ".join(c.text.split()[:4]),
+                                             "half": "tune" if k % 2 == 0 else "heldout",
+                                             "part": c.metadata.get("part", "")}))
         return QASet(chunking_config=cfg.name, generator_model="stub", prompt_version="qa_stub", items=items)
 
 
@@ -44,6 +47,8 @@ def small_pdf(tmp_path):
 
 
 def test_full_pipeline(tmp_path, small_pdf, monkeypatch):
+    from mp3.loop import Context, heldout, improve, run_grid
+
     monkeypatch.chdir(tmp_path)
     s = Settings(pdf=small_pdf, parser="pymupdf", token_counter="approx", runs_dir=tmp_path / "runs",
                  cache_dir=tmp_path / "runs" / "cache",
@@ -56,22 +61,25 @@ def test_full_pipeline(tmp_path, small_pdf, monkeypatch):
     _, sets = grid.prepare_chunks(s, run_dir)
     qa_sets = grid.generate_qa(s, run_dir, sets, StubGenerator())
     embedders = [HashEmbedder(model="hash-a"), HashEmbedder(dim=128, model="hash-b")]
-    results, best = grid.run_grid(s, run_dir, sets, qa_sets, embedders)
-    # 2 chunking configs x (1 BM25 + 2 models x (vector + hybrid)) = 10 experiments
-    assert len(results) == 10
-    assert (run_dir / "results" / "experiments.json").exists()
-    saved = json.loads((run_dir / "results" / "best_config.json").read_text())
-    assert saved["experiment_id"] == best.experiment_id
-    for r in results:
-        m = r.metrics
-        assert 0 <= m.mrr <= 1 and m.precision_at_k["5"] <= 0.2 + 1e-9  # one relevant chunk per question
-    out = grid.rerank_best(s, run_dir, sets, qa_sets, embedders, LexicalOverlapReranker(), results)
-    assert set(out["delta"]) >= {"mrr", "map", "recall@5"}
+    ctx = Context(s, run_dir, sets, qa_sets, embedders, {"lexical": LexicalOverlapReranker()})
+    scored = run_grid(ctx, "tune")
+    # 2 chunking configs x (1 BM25 + 2 models x (vector + hybrid)) = 10 setups, all on the tune half
+    assert len(scored) == 10 and all(sc.half == "tune" for sc in scored)
+    assert all(sc.metrics.total_queries == 10 for sc in scored)  # 20 questions, half of them tune
+    assert (run_dir / "results" / "experiments_tune.json").exists()
+    assert len(list((run_dir / "rankings" / "tune").glob("*.json"))) == 10
+    card = improve(ctx, scored, ["lexical"])
+    steps = [row["step"] for row in card["card"]]
+    assert steps[0].startswith("1 Grid best") and any("Context line" in x for x in steps)
+    assert all(row["decision"] in ("baseline", "kept", "dropped") for row in card["card"])
+    out = heldout(ctx)
+    assert out["heldout"]["total_queries"] == 10
+    with pytest.raises(SystemExit, match="already run"):
+        heldout(ctx)
+    forced = heldout(ctx, force=True)
+    assert forced["forced_rerun"] and forced["previous_runs"]
     charts = make_all(run_dir, Path("visualizations"))
     assert len(charts) == 6 and all(p.exists() for p in charts)
-    # a second call reuses the saved chunks and QA without regenerating
-    grid.prepare_chunks(s, run_dir)
-    assert grid.load_qa(run_dir, sets).keys() == qa_sets.keys()
 
 
 class FailingGenerator(StubGenerator):

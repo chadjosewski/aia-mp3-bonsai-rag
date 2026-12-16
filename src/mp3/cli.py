@@ -52,9 +52,11 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--notice", default="data/curation-bonsai-book-v1.4/PDF-NOTICE.md")
     c = sub.add_parser("compare-parsers", help="pdfplumber vs PyMuPDF on the PDF")
     c.add_argument("--out", default="results/parser_comparison.json")
-    for name in ("chunk", "qa", "grid", "rerank", "charts", "all"):
+    for name in ("chunk", "qa", "grid", "loop", "heldout", "charts"):
         sp = sub.add_parser(name)
         sp.add_argument("--run", required=True)
+        if name == "heldout":
+            sp.add_argument("--force", action="store_true", help="run the held-out half again (recorded)")
     a = p.parse_args(argv)
     s = load_settings(a.config)
 
@@ -85,18 +87,27 @@ def main(argv: list[str] | None = None) -> None:
     run_dir = _run_dir(s, a.run)
     grid.write_manifest(s, run_dir, a.run)
     _, sets = grid.prepare_chunks(s, run_dir)
-    if a.cmd in ("chunk", "all"):
+    if a.cmd == "chunk":
         grid.show_chunk_stats(run_dir)
-    if a.cmd in ("qa", "all"):
+    if a.cmd == "qa":
         grid.generate_qa(s, run_dir, sets, _generator(s))
-    if a.cmd in ("grid", "rerank", "all"):
+    if a.cmd in ("grid", "loop", "heldout"):
+        from .loop import Context, heldout, improve, run_grid
+
         qa_sets = grid.load_qa(run_dir, sets)
-        embedders = _embedders(s)
-        results, best = grid.run_grid(s, run_dir, sets, qa_sets, embedders)
-        grid.show_results(results, best)
-        if a.cmd in ("rerank", "all"):
-            grid.rerank_best(s, run_dir, sets, qa_sets, embedders, _reranker(s), results)
-    if a.cmd in ("charts", "all"):
+        rerankers = {}
+        if a.cmd in ("loop", "heldout"):
+            from .rerank import CrossEncoderReranker
+
+            rerankers = {m: CrossEncoderReranker(m) for m in s.rerank.models}
+        ctx = Context(s, run_dir, sets, qa_sets, _embedders(s), rerankers)
+        if a.cmd in ("grid", "loop"):
+            scored = run_grid(ctx, "tune")
+        if a.cmd == "loop":
+            improve(ctx, scored, s.rerank.models)
+        if a.cmd == "heldout":
+            heldout(ctx, force=a.force)
+    if a.cmd == "charts":
         from .charts import make_all
 
         for path in make_all(run_dir, Path("visualizations")):

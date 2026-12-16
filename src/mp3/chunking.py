@@ -16,7 +16,7 @@ import re
 from collections import Counter
 from functools import lru_cache
 
-from .parse import page_for_offset
+from .parse import heading_path_at, page_for_offset
 from .schemas import Chunk, ChunkingConfig, Page, stable_chunk_id
 
 _WS = re.compile(r"\s")
@@ -240,17 +240,70 @@ def chunk_semantic(doc: str, pages: list[Page], cfg: ChunkingConfig,
     return chunks
 
 
+# ----------------------------------------------------------------------------- structured
+def chunk_structured(doc: str, pages: list[Page], cfg: ChunkingConfig, headings: list[tuple[int, int, str]],
+                     spans: list[tuple[int, int]], engine: str = "") -> list[Chunk]:
+    """Cut where the book cuts: one chunk per section (level 1-2 heading), heading line included.
+
+    Sub-section headings (level 3) stay inside their section. A section longer than max_chars is
+    split at sentence ends into roughly equal parts, each starting with the section's heading path
+    in its metadata. This is the structure-aware chunking of the course's search guide.
+    """
+    limit = cfg.max_chars
+    assert limit and limit > 0
+    cuts = sorted({off for off, level, _ in headings if level <= 2} | {0}) + [len(doc)]
+    chunks: list[Chunk] = []
+    starts = [s for s, _ in spans]
+    import bisect
+
+    for a, b in zip(cuts, cuts[1:]):
+        if not doc[a:b].strip():
+            continue
+        if b - a <= limit:
+            pieces = [(a, b)]
+        else:
+            n = -(-(b - a) // limit)  # number of parts
+            target = (b - a) / n
+            pieces, s0 = [], a
+            for k in range(1, n):
+                want = a + round(k * target)
+                i = bisect.bisect_left(starts, want)
+                cand = [starts[j] for j in (i - 1, i) if 0 <= j < len(starts) and s0 < starts[j] < b]
+                cut = min(cand, key=lambda x: abs(x - want)) if cand else want
+                if cut > s0:
+                    pieces.append((s0, cut))
+                    s0 = cut
+            pieces.append((s0, b))
+        for x, y in pieces:
+            if doc[x:y].strip():
+                chunks.append(_make_chunk(doc, pages, cfg, len(chunks), x, y, {"sentence_engine": engine}))
+    return chunks
+
+
 # ----------------------------------------------------------------------------- dispatch
 def chunk_document(doc: str, pages: list[Page], cfg: ChunkingConfig,
-                   sentence_cache: dict | None = None, sentence_engine: str = "spacy") -> list[Chunk]:
-    if cfg.chunker == "fixed_size":
-        return chunk_fixed(doc, pages, cfg)
+                   sentence_cache: dict | None = None, sentence_engine: str = "spacy",
+                   headings: list[tuple[int, int, str]] | None = None) -> list[Chunk]:
+    """Chunk with cfg; if headings are given, every chunk gets its heading path and book part."""
     cache = sentence_cache if sentence_cache is not None else {}
-    if "spans" not in cache:
+    if cfg.chunker != "fixed_size" and "spans" not in cache:
         cache["spans"], cache["engine"] = sentence_spans(doc, sentence_engine)
-    if cfg.chunker == "sentence":
-        return chunk_sentences(doc, pages, cfg, cache["spans"], cache["engine"])
-    return chunk_semantic(doc, pages, cfg, cache["spans"], cache["engine"])
+    if cfg.chunker == "fixed_size":
+        chunks = chunk_fixed(doc, pages, cfg)
+    elif cfg.chunker == "sentence":
+        chunks = chunk_sentences(doc, pages, cfg, cache["spans"], cache["engine"])
+    elif cfg.chunker == "semantic":
+        chunks = chunk_semantic(doc, pages, cfg, cache["spans"], cache["engine"])
+    else:
+        if not headings:
+            raise ValueError("the structured chunker needs the PDF's headings")
+        chunks = chunk_structured(doc, pages, cfg, headings, cache["spans"], cache["engine"])
+    if headings:
+        for c in chunks:
+            path = heading_path_at(headings, c.start_char)
+            c.metadata["heading_path"] = path
+            c.metadata["part"] = "reference" if path and path[0].startswith("Reference") else "chapters"
+    return chunks
 
 
 def chunk_stats(chunks: list[Chunk], doc: str) -> dict:

@@ -97,3 +97,19 @@ them answers the question), as in the course's search guide, but the first imple
 them as all required, which lowered Recall@5, MAP and NDCG@5. Scored as alternatives, MRR is
 unchanged and the offline re-score of the best configuration is MRR 0.896, Recall@5 1.000,
 MAP 0.896, NDCG@5 0.922.
+
+### Iteration 6: the course search guide's loop (run-003, planned)
+- **Date**: 2026-12-16
+- **Change**: Following *Build and measure a search system (RAG)* (Unit 13 guide), D-PLAN.109:
+  60 questions per chunking configuration, one per stratum, alternating into a tune half and a
+  held-out half (30 each); the grid and every decision use the tune half only; one change at a
+  time from the best grid setup of the brief's chunkers, kept if Recall@5 rises or stays equal
+  while MRR rises: (1) structure-aware chunking at the PDF's headings (`structured`, max 800
+  chars), (2) a context line ("From: chapter > section") embedded and indexed with each chunk,
+  (3) hybrid with reciprocal rank fusion, (4) the ms-marco cross-encoder, (5) `BAAI/bge-reranker-base`;
+  the final setup runs on the held-out half once, and that row is reported. Every setup's
+  per-question top 20 is saved; scores are also given per slice (chapters / Reference) and with
+  one relevant chunk.
+- **Hypothesis**: Headings and the context line separate the chapter, Reference-panel and
+  operator-index copies of the same text, which is where run-002 lost its rank-1 hits.
+- **Result / Decision**: after the run.

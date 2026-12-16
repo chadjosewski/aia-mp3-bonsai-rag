@@ -190,6 +190,8 @@ class QAGenerator:
                           "chunking_config": cfg.name, "question_type": gen.question_type,
                           "answer": gen.answer, "evidence": gen.evidence, "synthetic": True,
                           "stratum": index, "chunk_index": chunk.chunk_index,
+                          "half": "tune" if index % 2 == 0 else "heldout",
+                          "part": chunk.metadata.get("part", ""),
                           "generation_method": f"{self.model}:{self.prompt_version}"},
             ))
         return QASet(chunking_config=cfg.name, generator_model=self.model, prompt_version=self.prompt_version,

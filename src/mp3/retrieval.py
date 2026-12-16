@@ -36,9 +36,10 @@ def minmax(x: np.ndarray) -> np.ndarray:
 class BM25Retriever:
     kind = "bm25"
 
-    def __init__(self, chunks: list[Chunk]):
+    def __init__(self, chunks: list[Chunk], texts: list[str] | None = None):
         self.ids = [c.id for c in chunks]
-        self.bm25 = BM25Okapi([tokenize(c.text) or ["_empty_"] for c in chunks])
+        texts = texts if texts is not None else [c.text for c in chunks]
+        self.bm25 = BM25Okapi([tokenize(t) or ["_empty_"] for t in texts])
 
     @property
     def name(self) -> str:
@@ -77,25 +78,46 @@ class VectorRetriever:
         return self.store.search(query_vector, k)[0]
 
 
+def index_text(chunk: Chunk, context_line: bool) -> str:
+    """What is embedded and keyword-indexed for a chunk. With the context line, a first line names
+    where the chunk comes from (the course's search guide, step 6); the chunk's own text is unchanged."""
+    if not context_line:
+        return chunk.text
+    path = chunk.metadata.get("heading_path") or []
+    return f"From: {' > '.join(path)}\n{chunk.text}" if path else chunk.text
+
+
 class HybridRetriever:
     kind = "hybrid"
 
-    def __init__(self, bm25: BM25Retriever, vector: VectorRetriever, alpha: float = 0.7):
+    def __init__(self, bm25: BM25Retriever, vector: VectorRetriever, alpha: float = 0.7,
+                 fusion: str = "minmax", rrf_k: int = 60):
         if bm25.ids != vector.ids:
             raise ValueError("BM25 and vector indexes must hold the same chunks in the same order")
         if not 0.0 <= alpha <= 1.0:
             raise ValueError("alpha must be in [0, 1]")
-        self.bm25, self.vector, self.alpha = bm25, vector, alpha
+        if fusion not in ("minmax", "rrf"):
+            raise ValueError(fusion)
+        self.bm25, self.vector, self.alpha, self.fusion, self.rrf_k = bm25, vector, alpha, fusion, rrf_k
         self.ids = bm25.ids
 
     @property
     def name(self) -> str:
+        if self.fusion == "rrf":
+            return f"hybrid_{self.vector.model}_rrf{self.rrf_k}"
         return f"hybrid_{self.vector.model}_alpha{self.alpha:g}"
 
     def combined(self, query: str, query_vector: np.ndarray) -> np.ndarray:
-        v = minmax(self.vector.scores(query_vector))
-        b = minmax(self.bm25.scores(query))
-        return self.alpha * v + (1.0 - self.alpha) * b
+        v = self.vector.scores(query_vector)
+        b = self.bm25.scores(query)
+        if self.fusion == "rrf":
+            # reciprocal rank fusion: 1 / (k + rank) from each list, summed
+            def ranks(x):
+                r = np.empty(len(x), dtype="float32")
+                r[np.argsort(-x, kind="stable")] = np.arange(1, len(x) + 1)
+                return r
+            return 1.0 / (self.rrf_k + ranks(v)) + 1.0 / (self.rrf_k + ranks(b))
+        return self.alpha * minmax(v) + (1.0 - self.alpha) * minmax(b)
 
     def search(self, query: str, k: int, query_vector: np.ndarray | None = None) -> list[tuple[str, float]]:
         if query_vector is None:

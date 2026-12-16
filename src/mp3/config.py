@@ -15,6 +15,7 @@ DEFAULT_CHUNKING = [
     ChunkingConfig(chunker="fixed_size", chunk_size=512, overlap=100),
     ChunkingConfig(chunker="sentence", sentences_per_chunk=5, sentence_overlap=1),
     ChunkingConfig(chunker="semantic", max_tokens=300),
+    ChunkingConfig(chunker="structured", max_chars=800),
 ]
 
 
@@ -39,7 +40,7 @@ class EmbeddingSettings(BaseModel):
 
 
 class QASettings(BaseModel):
-    per_config: int = 30  # the brief requires at least 20 per chunking configuration
+    per_config: int = 60  # the brief requires at least 20; 60 gives a 30-question tune half and held-out half
     min_chunk_chars: int = 120  # chunks shorter than this rarely hold a self-contained fact
     prompt_version: str = "qa_v1"
     seed: int = 13
@@ -50,7 +51,7 @@ class QASettings(BaseModel):
 
 
 class RetrievalSettings(BaseModel):
-    k_values: list[int] = Field(default_factory=lambda: [1, 3, 5, 10])
+    k_values: list[int] = Field(default_factory=lambda: [1, 3, 5, 10, 20])
     hybrid_alpha: float = 0.7  # weight of the vector score in hybrid retrieval
     hybrid_pool: int = 50  # candidates taken from each method before fusion
 
@@ -58,6 +59,8 @@ class RetrievalSettings(BaseModel):
 class RerankSettings(BaseModel):
     kind: str = "cross_encoder"  # "cross_encoder" (open source) or "cohere"
     model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    # tried one at a time in the improvement loop, after the context line and RRF
+    models: list[str] = Field(default_factory=lambda: ["cross-encoder/ms-marco-MiniLM-L-6-v2", "BAAI/bge-reranker-base"])
     top_n: int = 20  # rerank this many first-stage results
     api_key_env: str = "COHERE_API_KEY"
 

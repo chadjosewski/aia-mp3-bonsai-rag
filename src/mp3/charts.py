@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import seaborn as sns  # noqa: E402
 
-from .grid import TARGETS  # noqa: E402
+from .loop import TARGETS  # noqa: E402
 
 COLORS = {"bm25": "#d08c2e", "vector": "#2e6fd0", "hybrid": "#3a9a5b"}
 

@@ -11,7 +11,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-ChunkMethod = Literal["fixed_size", "sentence", "semantic"]
+ChunkMethod = Literal["fixed_size", "sentence", "semantic", "structured"]
 ParserName = Literal["pdfplumber", "pymupdf"]
 RetrievalKind = Literal["bm25", "vector", "hybrid"]
 
@@ -41,6 +41,7 @@ class ChunkingConfig(BaseModel):
     sentences_per_chunk: int | None = None  # sentence only
     sentence_overlap: int | None = None  # sentence only
     max_tokens: int | None = None  # semantic only
+    max_chars: int | None = None  # structured only: longer sections are split at sentence ends
 
     @field_validator("overlap")
     @classmethod
@@ -58,8 +59,10 @@ class ChunkingConfig(BaseModel):
             parts += [f"chunk_size{self.chunk_size}", f"overlap{self.overlap}"]
         elif self.chunker == "sentence":
             parts += [f"sent{self.sentences_per_chunk}", f"overlap{self.sentence_overlap or 0}"]
-        else:
+        elif self.chunker == "semantic":
             parts += [f"maxtok{self.max_tokens}"]
+        else:
+            parts += [f"maxchars{self.max_chars}"]
         return "_".join(parts)
 
     @property
@@ -68,7 +71,9 @@ class ChunkingConfig(BaseModel):
             return f"fixed_{self.chunk_size}_{self.overlap}"
         if self.chunker == "sentence":
             return f"sent_{self.sentences_per_chunk}_{self.sentence_overlap or 0}"
-        return f"semantic_{self.max_tokens}"
+        if self.chunker == "semantic":
+            return f"semantic_{self.max_tokens}"
+        return f"structured_{self.max_chars}"
 
 
 class QAExample(BaseModel):
