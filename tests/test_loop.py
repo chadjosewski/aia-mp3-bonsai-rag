@@ -89,3 +89,11 @@ def test_structured_splits_long_sections_at_sentences(tmp_path):
     chunks = chunk_document(doc, pages, cfg, {}, "spacy", heads)
     assert len(chunks) > 3
     assert all(c.text[-1] in ".s" or c.text.split("\n")[0] in ("Walls",) or len(c.text) <= 30 for c in chunks)
+
+
+def test_brief_rule_mrr_first_above_the_recall_floor():
+    assert better(m(0.933, 0.908), m(1.000, 0.829), "brief_mrr")      # both reach 0.90: MRR decides
+    assert not better(m(0.933, 0.908), m(1.000, 0.829), "guide_recall")
+    assert better(m(0.900, 0.700), m(0.867, 0.950), "brief_mrr")      # only one reaches the floor
+    assert better(m(0.967, 0.90), m(0.933, 0.90), "brief_mrr")        # equal MRR: recall breaks the tie
+    assert not better(m(0.95, 0.85), m(0.95, 0.85), "brief_mrr")

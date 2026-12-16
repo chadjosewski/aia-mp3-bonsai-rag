@@ -112,4 +112,17 @@ MAP 0.896, NDCG@5 0.922.
   one relevant chunk.
 - **Hypothesis**: Headings and the context line separate the chapter, Reference-panel and
   operator-index copies of the same text, which is where run-002 lost its rank-1 hits.
-- **Result / Decision**: after the run.
+- **Result** (tune half, 30 questions per configuration; evidence-match ground truth). QA drops
+  per set: 3 to 13 (copied phrase, evidence not in chunk). The structure-aware chunker gives 1,905
+  chunks (avg 608 chars). Best grid rows by MRR: `embed-3-small_sentence_5_1_hybrid` MRR 0.908,
+  Recall@5 0.933; `embed-3-large_fixed_256_50_hybrid` 0.903 / 0.967. With the guide's keep rule
+  (Recall@5 first) the baseline was `embed-3-small_semantic_300_vector` (Recall@5 1.000, MRR 0.829);
+  then structure-aware chunking 0.797 (dropped), context line 0.739 (dropped), RRF 0.828 (dropped),
+  ms-marco reranker 0.817 (dropped), bge-reranker-base 0.833 (kept, +0.004, about a tenth of a
+  question). Final on the tune half: MRR 0.833, below the 0.85 target. Card kept as
+  `report_card_guide_recall.json`.
+- **Decision**: The guide's rule suits a goal of finding every passage, with ranking left to a
+  reranker; it chose the baseline on a one-question Recall@5 margin (1.000 against 0.933) over
+  setups with MRR 0.90. The brief's primary metric is MRR. Re-run the loop with the brief's rule
+  (D-PLAN.110): highest MRR among setups with Recall@5 >= 0.90. Still tune half only; the held-out
+  half has not been run.

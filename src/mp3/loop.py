@@ -67,10 +67,31 @@ class Scored(BaseModel):
     slices: dict[str, dict[str, float]]  # part -> {"n", "recall@5", "mrr"}
 
 
-def better(a: Metrics, b: Metrics) -> bool:
-    """The guide's keep rule: a beats b if Recall@5 is higher, or equal with a higher MRR."""
+KEEP_RULES = {
+    "brief_mrr": "MRR up, with Recall@5 at or above the brief's 0.90 (tune half)",
+    "guide_recall": "Recall@5 up, or Recall@5 equal and MRR up (tune half; the course search guide)",
+}
+
+
+def better(a: Metrics, b: Metrics, rule: str = "guide_recall") -> bool:
+    """Does a beat b under the keep rule?
+
+    guide_recall: Recall@5 higher, or equal with a higher MRR (the search guide's rule).
+    brief_mrr: the brief's primary metric. A setup must reach Recall@5 >= 0.90 to count; among those,
+    higher MRR wins, and equal MRR falls back to higher Recall@5 (D-PLAN.110).
+    """
     ra, rb = round(a.recall_at_k["5"], 6), round(b.recall_at_k["5"], 6)
-    return ra > rb or (ra == rb and a.mrr > b.mrr + 1e-9)
+    if rule == "guide_recall":
+        return ra > rb or (ra == rb and a.mrr > b.mrr + 1e-9)
+    if rule != "brief_mrr":
+        raise ValueError(rule)
+    floor = TARGETS["recall@5"]
+    va, vb = ra >= floor - 1e-9, rb >= floor - 1e-9
+    if va != vb:
+        return va
+    if not va:  # neither reaches the floor: closer to it wins
+        return ra > rb or (ra == rb and a.mrr > b.mrr + 1e-9)
+    return a.mrr > b.mrr + 1e-9 or (abs(a.mrr - b.mrr) <= 1e-9 and ra > rb)
 
 
 def meets_targets(m: Metrics) -> dict[str, bool]:
@@ -225,10 +246,18 @@ def show(scored: list[Scored], title: str, decisions: dict[str, str] | None = No
 def improve(ctx: Context, grid: list[Scored], reranker_models: list[str]) -> dict:
     """One change at a time on the tune half, from the best grid setup of the brief's chunkers."""
     sets = ctx.sets
+    rule = ctx.s.retrieval.keep_rule
+    res = ctx.run_dir / "results"
+    old = res / "report_card.json"
+    if old.exists():  # a card made under another rule is kept as a record, never overwritten
+        prev = json.loads(old.read_text(encoding="utf-8"))
+        prev_rule = prev.get("keep_rule_id", "guide_recall")
+        if prev_rule != rule:
+            old.replace(res / f"report_card_{prev_rule}.json")
     brief = [sc for sc in grid if sets[sc.setup.chunking][0].chunker in BRIEF_CHUNKERS]
     best = brief[0]
     for sc in brief[1:]:
-        if better(sc.metrics, best.metrics):
+        if better(sc.metrics, best.metrics, rule):
             best = sc
     card = [{"step": "1 Grid best (brief's chunkers)", "setup": best.setup.model_dump(), "id": best.setup.id,
              "tune": best.metrics.model_dump(), "tune_single_chunk": best.metrics_single_chunk.model_dump(),
@@ -237,7 +266,7 @@ def improve(ctx: Context, grid: list[Scored], reranker_models: list[str]) -> dic
 
     def trial(label: str, cand: Scored, note: str = "") -> None:
         nonlocal current
-        keep = better(cand.metrics, current.metrics)
+        keep = better(cand.metrics, current.metrics, rule)
         moved = round(abs(cand.metrics.mrr - current.metrics.mrr) * len(ctx.questions(cand.setup.chunking, "tune")), 1)
         card.append({"step": label, "setup": cand.setup.model_dump(), "id": cand.setup.id,
                      "tune": cand.metrics.model_dump(), "tune_single_chunk": cand.metrics_single_chunk.model_dump(),
@@ -251,7 +280,7 @@ def improve(ctx: Context, grid: list[Scored], reranker_models: list[str]) -> dic
     if structured:
         cand = structured[0]
         for sc in structured[1:]:
-            if better(sc.metrics, cand.metrics):
+            if better(sc.metrics, cand.metrics, rule):
                 cand = sc
         trial("2 Structure-aware chunking", cand)
     # Change 2: context line
@@ -266,11 +295,11 @@ def improve(ctx: Context, grid: list[Scored], reranker_models: list[str]) -> dic
         trial(f"{5 + k} Reranker {model.split('/')[-1]}", ctx.score(current.setup.model_copy(
             update={"reranker": model, "top_n": 20}), "tune"))
     result = {"created": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rule": ctx.s.qa.relevance,
-              "keep_rule": "Recall@5 up, or Recall@5 equal and MRR up (tune half)",
+              "keep_rule": KEEP_RULES[rule], "keep_rule_id": rule,
               "card": card, "final": current.setup.model_dump(), "final_id": current.setup.id}
     path = ctx.run_dir / "results" / "report_card.json"
     path.write_text(json.dumps(result, indent=2), encoding="utf-8")
-    t = Table(title="Report card, tune half (one change at a time)")
+    t = Table(title=f"Report card, tune half (one change at a time; keep rule: {KEEP_RULES[rule]})")
     for c in ("Step", "Setup", "Recall@5", "MRR", "NDCG@5", "MRR 1-chunk", "Decision"):
         t.add_column(c)
     for row in card:

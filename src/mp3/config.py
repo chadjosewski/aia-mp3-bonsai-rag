@@ -54,6 +54,7 @@ class RetrievalSettings(BaseModel):
     k_values: list[int] = Field(default_factory=lambda: [1, 3, 5, 10, 20])
     hybrid_alpha: float = 0.7  # weight of the vector score in hybrid retrieval
     hybrid_pool: int = 50  # candidates taken from each method before fusion
+    keep_rule: str = "brief_mrr"  # "brief_mrr" (D-PLAN.110) or "guide_recall" (the search guide's rule)
 
 
 class RerankSettings(BaseModel):

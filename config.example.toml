@@ -52,6 +52,7 @@ relevance = "evidence_match"  # or "single_chunk"; D-PLAN.108, see README "Groun
 [retrieval]
 k_values = [1, 3, 5, 10, 20]
 hybrid_alpha = 0.7
+keep_rule = "brief_mrr"   # MRR first with Recall@5 >= 0.90; or "guide_recall" (D-PLAN.110)
 
 [rerank]
 kind = "cross_encoder"      # open source (allowed by the brief); "cohere" needs COHERE_API_KEY
