@@ -96,14 +96,26 @@ def check_item(gen: GeneratedQA, chunk: Chunk) -> str | None:
     return None
 
 
-def sample_chunks(chunks: list[Chunk], n: int, min_chars: int, seed: int) -> list[Chunk]:
-    """Spread the sample over the whole book: one random chunk from each of n equal strata."""
+def strata(chunks: list[Chunk], n: int, min_chars: int, seed: int, tries: int = 4) -> list[list[Chunk]]:
+    """Split the book into n equal strata of chunks; for each, up to `tries` candidates in random order.
+
+    One question is kept per stratum (the first candidate that passes every check), so the QA set
+    covers the whole book evenly, front matter to the last Reference page.
+    """
     pool = [c for c in chunks if len(c.text) >= min_chars]
-    if len(pool) <= n:
-        return pool
     rng = random.Random(seed)
+    n = min(n, len(pool))
     edges = [round(i * len(pool) / n) for i in range(n + 1)]
-    return [pool[rng.randrange(edges[i], edges[i + 1])] for i in range(n)]
+    out = []
+    for i in range(n):
+        members = pool[edges[i] : edges[i + 1]]
+        out.append(rng.sample(members, min(tries, len(members))))
+    return out
+
+
+def sample_chunks(chunks: list[Chunk], n: int, min_chars: int, seed: int) -> list[Chunk]:
+    """First candidate of each stratum (one chunk per stratum, spread over the whole book)."""
+    return [s[0] for s in strata(chunks, n, min_chars, seed)]
 
 
 class QAGenerator:
@@ -131,46 +143,55 @@ class QAGenerator:
         )
 
     def generate_set(self, cfg: ChunkingConfig, chunks: list[Chunk], n: int, min_chars: int, seed: int,
-                     oversample: float = 1.6, log=None) -> QASet:
-        """Generate from an oversampled set of chunks and keep the first n that pass every check."""
-        candidates = sample_chunks(chunks, max(n, int(n * oversample)), min_chars, seed)
+                     tries: int = 4, log=None) -> QASet:
+        """One question per stratum of the book: try the stratum's candidates in order, keep the first
+        that passes every check. A stratum whose candidates all fail is left out and counted."""
         dropped: dict[str, int] = {}
 
-        def run(chunk):
+        def attempt(chunk):
             try:
-                return chunk, self.generate_one(chunk), None
+                return self.generate_one(chunk), None
             except Exception as e:  # validation failures after retries, API errors: log and skip
                 cause = root_cause(e)
                 if type(cause).__name__ in FATAL_ERRORS:
                     raise SystemExit(f"QA generation stopped: {type(cause).__name__}: {str(cause)[:300]}\n"
                                      "Check the API key and model name; nothing was saved.") from e
-                return chunk, None, f"{type(e).__name__} ({type(cause).__name__}: {str(cause)[:120]})"
+                return None, f"{type(e).__name__} ({type(cause).__name__}: {str(cause)[:120]})"
 
-        # One call first, so a bad key or model name stops the run before 48 parallel failures.
-        first = run(candidates[0])
+        def run_stratum(index_and_candidates):
+            index, candidates = index_and_candidates
+            reasons = []
+            for chunk in candidates:
+                gen, err = attempt(chunk)
+                reason = "llm_error" if err else check_item(gen, chunk)
+                if reason is None:
+                    return index, chunk, gen, reasons
+                reasons.append((reason, err or getattr(gen, "question", "")))
+            return index, None, None, reasons
 
+        groups = list(enumerate(strata(chunks, n, min_chars, seed, tries)))
+        # One stratum first, so a bad key or model name stops the run before parallel failures.
+        results = [run_stratum(groups[0])]
         with ThreadPoolExecutor(max_workers=self.workers) as pool:
-            results = [first] + list(pool.map(run, candidates[1:]))
+            results += list(pool.map(run_stratum, groups[1:]))
         items: list[QAExample] = []
-        for chunk, gen, err in results:
-            reason = "llm_error" if err else check_item(gen, chunk)
-            if err and log:
-                log(f"[{cfg.short}] llm_error on chunk {chunk.id}: {err}")
-            if reason is None and len(items) < n:
-                items.append(QAExample(
-                    question=gen.question.strip(),
-                    relevant_chunk_ids=[chunk.id],
-                    metadata={"source_page": chunk.page_number, "chunk_method": cfg.chunker,
-                              "chunking_config": cfg.name, "question_type": gen.question_type,
-                              "answer": gen.answer, "evidence": gen.evidence, "synthetic": True,
-                              "generation_method": f"{self.model}:{self.prompt_version}"},
-                ))
-            elif reason is None:
-                dropped["surplus"] = dropped.get("surplus", 0) + 1
-            else:
+        for index, chunk, gen, reasons in sorted(results, key=lambda r: r[0]):
+            for reason, detail in reasons:
                 dropped[reason] = dropped.get(reason, 0) + 1
                 if log:
-                    log(f"[{cfg.short}] dropped ({reason}): {getattr(gen, 'question', '')!r}")
+                    log(f"[{cfg.short}] stratum {index} dropped ({reason}): {detail!r}")
+            if chunk is None:
+                dropped["stratum_without_question"] = dropped.get("stratum_without_question", 0) + 1
+                continue
+            items.append(QAExample(
+                question=gen.question.strip(),
+                relevant_chunk_ids=[chunk.id],
+                metadata={"source_page": chunk.page_number, "chunk_method": cfg.chunker,
+                          "chunking_config": cfg.name, "question_type": gen.question_type,
+                          "answer": gen.answer, "evidence": gen.evidence, "synthetic": True,
+                          "stratum": index, "chunk_index": chunk.chunk_index,
+                          "generation_method": f"{self.model}:{self.prompt_version}"},
+            ))
         return QASet(chunking_config=cfg.name, generator_model=self.model, prompt_version=self.prompt_version,
                      items=items, dropped=dropped)
 

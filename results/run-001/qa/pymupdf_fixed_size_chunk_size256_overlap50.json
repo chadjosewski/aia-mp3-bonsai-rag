@@ -1,0 +1,493 @@
+{
+  "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+  "generator_model": "gpt-5.4-mini",
+  "prompt_version": "qa_v1",
+  "items": [
+    {
+      "question": "What should you do before creating a custom property like MyCompany.IsStructural for a wall’s load-bearing status?",
+      "relevant_chunk_ids": [
+        "aeb07114-2a36-a796-f1b5-6fe64c4a89f6"
+      ],
+      "metadata": {
+        "source_page": 4,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "Use the standard property if it already exists, such as Pset_WallCommon.LoadBearing.",
+        "evidence": "Use a standard property before inventing a custom one.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the loading settings, what does the Deflection Tolerance value control when curves are converted into triangles?",
+      "relevant_chunk_ids": [
+        "cc5b099e-b4eb-ac84-918e-042d3e6eeee2"
+      ],
+      "metadata": {
+        "source_page": 17,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "It controls how closely the curves are followed during triangulation; smaller values give smoother, heavier results.",
+        "evidence": "How closely curves are followed when they're turned into triangles, as a distance.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Where does Bonsai place its IFC-related menu items in Blender's File menu, and how can you access the same block another way?",
+      "relevant_chunk_ids": [
+        "842e2fe8-cb45-7dbf-19e7-e0ba148faf2a"
+      ],
+      "metadata": {
+        "source_page": 35,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "Bonsai adds IFC items to the top of the File menu, and you can also get the same block by right-clicking the File menu title.",
+        "evidence": "Bonsai adds a block of IFC items to the top of File",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In a Bonsai model, what should the editor type and mode be set to in Blender?",
+      "relevant_chunk_ids": [
+        "63f9ca33-72ea-e32e-bdc5-791055047c50"
+      ],
+      "metadata": {
+        "source_page": 50,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "Keep the editor type as the 3D Viewport and switch to Bonsai's IFC mode.",
+        "evidence": "Leave it as 3D Viewport\nMode (Object Mode,\nEdit Mode and so on)\nBlender's modes\nUse Bonsai's IFC mode",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "If I turn on filtering for loaded elements, what extra spatial data gets left out too?",
+      "relevant_chunk_ids": [
+        "d4393fd2-b21b-6be0-51f6-288aa2d3cb33"
+      ],
+      "metadata": {
+        "source_page": 61,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "procedural",
+        "answer": "Storeys and spaces that contain none of the loaded elements are also omitted.",
+        "evidence": "When filtering, also leaves out storeys and spaces that hold",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do I locate the cube in the Bonsai Viewer after loading first-project.ifc?",
+      "relevant_chunk_ids": [
+        "eb89ed34-3ca0-e305-88d8-1bd6a97c2263"
+      ],
+      "metadata": {
+        "source_page": 74,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "procedural",
+        "answer": "Open first-project.ifc, then identify the cube as C-01, an IfcColumn, under My Storey in the spatial hierarchy of My Building and My Site.",
+        "evidence": "Load first-project.ifc.\nFind the cube. It should be C-01, an IfcColumn, in My Storey, inside My Building",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does the aggregate display show in the Bonsai Decorators overlay when you select something without entering aggregate mode?",
+      "relevant_chunk_ids": [
+        "373bcd2b-1a11-8cd2-2187-48a6df6ff768"
+      ],
+      "metadata": {
+        "source_page": 87,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "It shows a box around the parts, a cross at the aggregate’s origin, and a dotted line between them.",
+        "evidence": "shows the aggregate of whatever you select without entering aggregate mode: a box around its parts, a cross at the aggregate's origin, and a dotted line between them.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What should you do with the 12-walls.ifc checkpoint before making the wall and corner edits in the exercise?",
+      "relevant_chunk_ids": [
+        "4f6cd447-346b-b021-65ef-488e99cb47d2"
+      ],
+      "metadata": {
+        "source_page": 106,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "procedural",
+        "answer": "Open it, but don't overwrite it; save it with a different name or close it without saving.",
+        "evidence": "don't save over the checkpoint: save under another name, or close",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you place a column on a grid intersection and then stop the column placement tool?",
+      "relevant_chunk_ids": [
+        "b97a6cf9-8d5f-c9da-3c92-35f01ab76e7f"
+      ],
+      "metadata": {
+        "source_page": 125,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "procedural",
+        "answer": "Click when the marker is on the intersection to place the column, then press Esc to stop placing columns.",
+        "evidence": "marker sits on the intersection, click. A column appears.\nHover over B/03 and click again.\nPress Esc to stop placing columns.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When placing windows, what does the Relative Level value represent for the sill height?",
+      "relevant_chunk_ids": [
+        "230a0fc4-cf05-5ddd-e460-0556292d0a0c"
+      ],
+      "metadata": {
+        "source_page": 133,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "procedural",
+        "answer": "It is the sill height above the storey.",
+        "evidence": "Relative Level is the sill height above the storey.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why is the plus button in Booleans disabled or showing that at least two objects must be selected?",
+      "relevant_chunk_ids": [
+        "09d89e5d-6343-35b8-1580-07c5b8035b49"
+      ],
+      "metadata": {
+        "source_page": 159,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "troubleshooting",
+        "answer": "You need to select two items in Item Mode.",
+        "evidence": "Select two items, in Item Mode.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why does EPset_Parametric show a red warning when I try to edit its values, and where should I change them instead?",
+      "relevant_chunk_ids": [
+        "9bb63876-8c35-f3da-3b6b-f5d4e8dcec2b"
+      ],
+      "metadata": {
+        "source_page": 183,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "troubleshooting",
+        "answer": "Because it’s a parametric set, so its values should be edited in the tool that created the element, like the stair or railing settings.",
+        "evidence": "EPset_Parametric and Bonsai's other parametric sets show a red warning when you edit",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you navigate the Uniclass library to reach the wall and barrier category in Bonsai?",
+      "relevant_chunk_ids": [
+        "dd660377-30b9-f35f-cae3-98e3cf495cda"
+      ],
+      "metadata": {
+        "source_page": 187,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "procedural",
+        "answer": "Open the Uniclass library with its pencil, then use the triangle to drill down and the back icon to move up until you reach EF_25 under EF.",
+        "evidence": "Click the triangle next to a code to go one level down, and the back icon above the list to go up.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Where are the drawing's target view, scale, stylesheet, and filters stored for a DRAWING annotation in Blender?",
+      "relevant_chunk_ids": [
+        "1d62b382-3f20-6052-311d-8b48525569cc"
+      ],
+      "metadata": {
+        "source_page": 207,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "They are stored in the EPset_Drawing property set on that annotation.",
+        "evidence": "Its settings (target view, scale, stylesheet, filters) are in the property set EPset_Drawing on that annotation.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do I set up the fallback option so another calculator is used when my chosen one can’t measure something, and can I enter custom target units for lengths, areas, volumes, masses, and time?",
+      "relevant_chunk_ids": [
+        "d3efb2f1-6458-fbb3-8e44-efea56749332"
+      ],
+      "metadata": {
+        "source_page": 238,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "procedural",
+        "answer": "Turn on Fallback To Other Calculators, and enter target units for Length, Area, Volume, Mass, and Time; leaving them blank keeps the project units.",
+        "evidence": "Fallback To Other Calculators: try the other calculator for\nwhatever the chosen one can't measure",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you begin creating a work schedule in the Costing and Scheduling tab if you are starting from the example file?",
+      "relevant_chunk_ids": [
+        "b3355adc-ed55-c53b-4f49-08d3f323795d"
+      ],
+      "metadata": {
+        "source_page": 250,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "procedural",
+        "answer": "Open 32-costs.ifc, then go to the Costing and Scheduling tab and find Construction Scheduling > Work Schedules.",
+        "evidence": "open 32-costs.ifc. Open the Costing and Scheduling tab and scroll to Construction Scheduling",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How can you tell whether two duct segments are actually connected in Bonsai, and what should you do if they were drawn separately?",
+      "relevant_chunk_ids": [
+        "cfea3635-6f6c-e54c-aca1-9e1dfdd5a111"
+      ],
+      "metadata": {
+        "source_page": 270,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "troubleshooting",
+        "answer": "Check the Ports: a connected port shows the element on the other side, and you need to select both segments to connect them.",
+        "evidence": "Check Ports: a connected port names the element on the other side.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When grouping clashes by distance, does a group ever combine results from different clash sets?",
+      "relevant_chunk_ids": [
+        "847535e2-f3bd-80f4-4604-8d2103839472"
+      ],
+      "metadata": {
+        "source_page": 288,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "No. Each clash set is grouped separately, so groups never mix clash sets.",
+        "evidence": "Grouping is done for each clash set separately; a group never mixes clash sets.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you inspect a clash from the Clash Sets panel so the corresponding model element gets selected?",
+      "relevant_chunk_ids": [
+        "2fb0bc91-8d9a-dad0-d039-a1f3ff9b75e9"
+      ],
+      "metadata": {
+        "source_page": 292,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "procedural",
+        "answer": "Highlight the clash set, choose a clash in the results list, and click Select Clash.",
+        "evidence": "In Clash Sets, highlight the clash set, select a clash in the results list, and click Select",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "If a script edits the IFC data directly and I want to undo those changes, what should I do in Bonsai?",
+      "relevant_chunk_ids": [
+        "393f16cb-cef9-bba7-b81e-525417e23412"
+      ],
+      "metadata": {
+        "source_page": 314,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "troubleshooting",
+        "answer": "Reopen the saved file; Ctrl+Z only undoes Bonsai actions, not script changes.",
+        "evidence": "Undo doesn't cover it. Ctrl+Z undoes Bonsai operations, not script changes.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How does Bonsai decide what form to use for a custom operator argument when generating a panel from Python type hints?",
+      "relevant_chunk_ids": [
+        "c37830e9-5b2e-4cb6-4d0e-8aafe0b04ba0"
+      ],
+      "metadata": {
+        "source_page": 321,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "procedural",
+        "answer": "It turns type hints into matching UI fields, such as a float into a number field and a Literal into a drop-down list.",
+        "evidence": "Type hints become fields. target: float = 0.1 shows as a number field called",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which file format is meant for visual inspection, and which one is used for analysis like false-colour rendering and glare evaluation?",
+      "relevant_chunk_ids": [
+        "9775fed4-2b3a-aff4-7874-f5809fd826c7"
+      ],
+      "metadata": {
+        "source_page": 329,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "The TIFF is for viewing, while the HDR file is used for analysis.",
+        "evidence": "The TIFF is for looking at. The HDR file is for analysis:",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Can I copy a container into another container in Spatial Manager, or is that not supported?",
+      "relevant_chunk_ids": [
+        "dbd6b187-f5e6-e3a5-33d4-a2e6774cb905"
+      ],
+      "metadata": {
+        "source_page": 348,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "troubleshooting",
+        "answer": "Copying containers to other containers is not supported.",
+        "evidence": "Copying containers to other containers currently is not supported.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which Bonsai action removes the currently selected IfcProjectLibrary?",
+      "relevant_chunk_ids": [
+        "abb063fb-cec5-d35b-9517-91d720201777"
+      ],
+      "metadata": {
+        "source_page": 357,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "bim.remove_project_library",
+        "evidence": "Remove the currently selected\nIfcProjectLibrary.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What happens if I Alt-click when converting selected Blender objects into an IFC class?",
+      "relevant_chunk_ids": [
+        "366885c9-1b6c-1966-69b2-bbadc208fc6c"
+      ],
+      "metadata": {
+        "source_page": 383,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "procedural",
+        "answer": "It also converts the object's Blender custom properties into a custom property set.",
+        "evidence": "++alt++-click also turns the object's Blender custom properties into a custom property set",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does Bonsai treat different property values as when deciding the property type, and what happens with its own parametric geometry sets like EPset_Parametric or BBIM_Door?",
+      "relevant_chunk_ids": [
+        "72913955-5b31-669b-390f-6c3b7861da61"
+      ],
+      "metadata": {
+        "source_page": 393,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "A whole number becomes an integer property, a decimal becomes a real, true or false becomes a boolean, an empty value becomes a null/empty property, and anything else becomes text; Bonsai’s own parametric geometry sets trigger a warning.",
+        "evidence": "a whole number makes an integer property, a decimal a real, true or false a boolean, an empty value or null",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which operator is used by the Unassign Library Reference icon in the Misc > Constraints area, and what label appears when there are no references?",
+      "relevant_chunk_ids": [
+        "188af48f-e740-b0a8-58b5-4f496bb69d2b"
+      ],
+      "metadata": {
+        "source_page": 407,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "It uses the `bim.unassign_library_reference` operator, and the label/message is “No References.”",
+        "evidence": "Unassign Library Reference (icon)\n—\nbim.unassign_library_reference\nLabels and messages: No References",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which operator do you use to turn on editing for a structural item axis in Bonsai BIM?",
+      "relevant_chunk_ids": [
+        "6907299d-102c-5a7a-46c1-9d6e1d450de1"
+      ],
+      "metadata": {
+        "source_page": 413,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "bim.enable_editing_structural_item_axis",
+        "evidence": "Edit Axis — bim.enable_editing_structural_item_axis",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which stair properties are listed as calculated values, and what inputs are they worked out from?",
+      "relevant_chunk_ids": [
+        "32549a3f-3131-1d4c-34e8-8ec100ca6d0d"
+      ],
+      "metadata": {
+        "source_page": 430,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "They are calculated from the number of risers, tread rise, length, and pitch.",
+        "evidence": "Worked out from the parameters: Number of Risers, Tread Rise, Length",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which operator is used for the Add Pset button in the Property Sets panel?",
+      "relevant_chunk_ids": [
+        "bd253ab8-5c6f-416f-7c55-5898f1d73863"
+      ],
+      "metadata": {
+        "source_page": 453,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size256_overlap50",
+        "question_type": "factual",
+        "answer": "bim.add_pset",
+        "evidence": "Add Pset\n(icon)\n—\nbim.add_pset",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    }
+  ],
+  "dropped": {
+    "copies_chunk_phrase": 4,
+    "evidence_not_in_chunk": 1,
+    "chunk_id_mismatch": 1,
+    "surplus": 12
+  }
+}

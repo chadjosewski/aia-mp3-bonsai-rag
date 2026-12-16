@@ -64,3 +64,34 @@ def test_root_cause_unwraps_chain():
             raise RuntimeError("retry failed") from inner
     except RuntimeError as outer:
         assert type(root_cause(outer)).__name__ == "AuthenticationError"
+
+
+def test_one_question_per_stratum_covers_the_whole_book(doc):
+    from mp3.qa import QAGenerator, strata
+
+    text, pages = doc
+    chunks = chunk_fixed(text, pages, ChunkingConfig(chunker="fixed_size", chunk_size=40, overlap=0))
+    groups = strata(chunks, 5, 10, seed=2, tries=3)
+    assert len(groups) == 5
+    # strata are in book order and cover it end to end
+    assert max(c.chunk_index for c in groups[-1]) >= len(chunks) - len(chunks) // 5
+
+    gen = QAGenerator.__new__(QAGenerator)
+    gen.model, gen.prompt_version, gen.workers = "stub", "v", 2
+    calls = []
+
+    def fake_one(chunk):
+        calls.append(chunk.chunk_index)
+        # the first candidate of every stratum fails the evidence check; the second passes
+        tried = sum(1 for g in groups for c in g[:1] if c.id == chunk.id)
+        words = [w for w in chunk.text.split() if w.isalpha()][:3]
+        return GeneratedQA(chunk_id=chunk.id, question_type="factual",
+                           question="Which part of Bonsai covers these ideas for a new user?",
+                           answer="x", evidence=("not in chunk at all" if tried else " ".join(words)))
+
+    gen.generate_one = fake_one
+    qa = gen.generate_set(ChunkingConfig(chunker="fixed_size", chunk_size=40, overlap=0), chunks, 5, 10, seed=2,
+                          tries=3)
+    strata_kept = [i.metadata["stratum"] for i in qa.items]
+    assert strata_kept == sorted(set(strata_kept))
+    assert qa.dropped.get("evidence_not_in_chunk", 0) >= 1

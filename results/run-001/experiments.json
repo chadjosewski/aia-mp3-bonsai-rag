@@ -1,0 +1,702 @@
+[
+  {
+    "experiment_id": "bm25_fixed_256_50",
+    "embedding_model": null,
+    "chunking_method": "pymupdf_fixed_size_chunk_size256_overlap50",
+    "chunker": "fixed_size",
+    "retrieval_method": "bm25",
+    "retrieval_kind": "bm25",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.8666666666666667,
+        "3": 0.9333333333333333,
+        "5": 0.9333333333333333,
+        "10": 0.9666666666666667
+      },
+      "precision_at_k": {
+        "1": 0.8666666666666667,
+        "3": 0.31111111111111106,
+        "5": 0.18666666666666668,
+        "10": 0.09666666666666668
+      },
+      "mrr": 0.9047619047619048,
+      "map_score": 0.9047619047619048,
+      "ndcg_at_k": {
+        "1": 0.8666666666666667,
+        "3": 0.9087286502380972,
+        "5": 0.9087286502380972,
+        "10": 0.9198397613492083
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.004177806666605951
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_fixed_256_50_vector",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_fixed_size_chunk_size256_overlap50",
+    "chunker": "fixed_size",
+    "retrieval_method": "vector_text-embedding-3-small",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.6,
+        "3": 0.8666666666666667,
+        "5": 0.9333333333333333,
+        "10": 0.9333333333333333
+      },
+      "precision_at_k": {
+        "1": 0.6,
+        "3": 0.28888888888888886,
+        "5": 0.18666666666666668,
+        "10": 0.09333333333333334
+      },
+      "mrr": 0.7316666666666667,
+      "map_score": 0.7316666666666667,
+      "ndcg_at_k": {
+        "1": 0.6,
+        "3": 0.7551549589285763,
+        "5": 0.782405937772174,
+        "10": 0.782405937772174
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.003386043333618242
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_fixed_256_50_hybrid",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_fixed_size_chunk_size256_overlap50",
+    "chunker": "fixed_size",
+    "retrieval_method": "hybrid_text-embedding-3-small_alpha0.7",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.8333333333333334,
+        "3": 0.9,
+        "5": 0.9333333333333333,
+        "10": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.8333333333333334,
+        "3": 0.3,
+        "5": 0.18666666666666668,
+        "10": 0.1
+      },
+      "mrr": 0.8822222222222221,
+      "map_score": 0.8822222222222221,
+      "ndcg_at_k": {
+        "1": 0.8333333333333334,
+        "3": 0.8753953169047638,
+        "5": 0.8882904104792485,
+        "10": 0.9097994775934456
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.006238116666888042
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_fixed_256_50_vector",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_fixed_size_chunk_size256_overlap50",
+    "chunker": "fixed_size",
+    "retrieval_method": "vector_text-embedding-3-large",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.7333333333333333,
+        "3": 0.9666666666666667,
+        "5": 0.9666666666666667,
+        "10": 0.9666666666666667
+      },
+      "precision_at_k": {
+        "1": 0.7333333333333333,
+        "3": 0.3222222222222222,
+        "5": 0.19333333333333336,
+        "10": 0.09666666666666668
+      },
+      "mrr": 0.8444444444444444,
+      "map_score": 0.8444444444444444,
+      "ndcg_at_k": {
+        "1": 0.7333333333333333,
+        "3": 0.8761859507142915,
+        "5": 0.8761859507142915,
+        "10": 0.8761859507142915
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.00557149333350632
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_fixed_256_50_hybrid",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_fixed_size_chunk_size256_overlap50",
+    "chunker": "fixed_size",
+    "retrieval_method": "hybrid_text-embedding-3-large_alpha0.7",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.9,
+        "3": 0.9666666666666667,
+        "5": 0.9666666666666667,
+        "10": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.9,
+        "3": 0.3222222222222222,
+        "5": 0.19333333333333336,
+        "10": 0.1
+      },
+      "mrr": 0.9388888888888889,
+      "map_score": 0.9388888888888889,
+      "ndcg_at_k": {
+        "1": 0.9,
+        "3": 0.9420619835714306,
+        "5": 0.9420619835714306,
+        "10": 0.9539355564750313
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.007204830000046058
+    }
+  },
+  {
+    "experiment_id": "bm25_fixed_512_100",
+    "embedding_model": null,
+    "chunking_method": "pymupdf_fixed_size_chunk_size512_overlap100",
+    "chunker": "fixed_size",
+    "retrieval_method": "bm25",
+    "retrieval_kind": "bm25",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.5666666666666667,
+        "3": 0.8,
+        "5": 0.8333333333333334,
+        "10": 0.8666666666666667
+      },
+      "precision_at_k": {
+        "1": 0.5666666666666667,
+        "3": 0.26666666666666666,
+        "5": 0.16666666666666666,
+        "10": 0.08666666666666667
+      },
+      "mrr": 0.6916666666666667,
+      "map_score": 0.6916666666666667,
+      "ndcg_at_k": {
+        "1": 0.5666666666666667,
+        "3": 0.7095192840476249,
+        "5": 0.7238751693167379,
+        "10": 0.7357487422203387
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.002504909999940234
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_fixed_512_100_vector",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_fixed_size_chunk_size512_overlap100",
+    "chunker": "fixed_size",
+    "retrieval_method": "vector_text-embedding-3-small",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.4666666666666667,
+        "3": 0.7,
+        "5": 0.7666666666666667,
+        "10": 0.9333333333333333
+      },
+      "precision_at_k": {
+        "1": 0.4666666666666667,
+        "3": 0.23333333333333334,
+        "5": 0.15333333333333335,
+        "10": 0.09333333333333334
+      },
+      "mrr": 0.6102777777777778,
+      "map_score": 0.6102777777777778,
+      "ndcg_at_k": {
+        "1": 0.4666666666666667,
+        "3": 0.6051549589285763,
+        "5": 0.6338667294668024,
+        "10": 0.6869222842595722
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.0022659100000358497
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_fixed_512_100_hybrid",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_fixed_size_chunk_size512_overlap100",
+    "chunker": "fixed_size",
+    "retrieval_method": "hybrid_text-embedding-3-small_alpha0.7",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.5666666666666667,
+        "3": 0.8333333333333334,
+        "5": 0.9,
+        "10": 0.9666666666666667
+      },
+      "precision_at_k": {
+        "1": 0.5666666666666667,
+        "3": 0.27777777777777773,
+        "5": 0.18000000000000002,
+        "10": 0.09666666666666668
+      },
+      "mrr": 0.7181481481481481,
+      "map_score": 0.7181481481481481,
+      "ndcg_at_k": {
+        "1": 0.5666666666666667,
+        "3": 0.7305502758333401,
+        "5": 0.7592620463715662,
+        "10": 0.7789318737709618
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.003802440000072238
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_fixed_512_100_vector",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_fixed_size_chunk_size512_overlap100",
+    "chunker": "fixed_size",
+    "retrieval_method": "vector_text-embedding-3-large",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.5333333333333333,
+        "3": 0.8666666666666667,
+        "5": 0.9,
+        "10": 0.9
+      },
+      "precision_at_k": {
+        "1": 0.5333333333333333,
+        "3": 0.28888888888888886,
+        "5": 0.18000000000000002,
+        "10": 0.09000000000000001
+      },
+      "mrr": 0.6972222222222223,
+      "map_score": 0.6972222222222223,
+      "ndcg_at_k": {
+        "1": 0.5333333333333333,
+        "3": 0.7349146009523887,
+        "5": 0.7492704862215017,
+        "10": 0.7492704862215017
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.003460303333243549
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_fixed_512_100_hybrid",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_fixed_size_chunk_size512_overlap100",
+    "chunker": "fixed_size",
+    "retrieval_method": "hybrid_text-embedding-3-large_alpha0.7",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.6666666666666666,
+        "3": 0.9333333333333333,
+        "5": 0.9333333333333333,
+        "10": 0.9666666666666667
+      },
+      "precision_at_k": {
+        "1": 0.6666666666666666,
+        "3": 0.31111111111111106,
+        "5": 0.18666666666666668,
+        "10": 0.09666666666666668
+      },
+      "mrr": 0.7977777777777778,
+      "map_score": 0.7977777777777778,
+      "ndcg_at_k": {
+        "1": 0.6666666666666666,
+        "3": 0.8305502758333402,
+        "5": 0.8305502758333402,
+        "10": 0.8401857700439364
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.004273483333478604
+    }
+  },
+  {
+    "experiment_id": "bm25_sent_5_1",
+    "embedding_model": null,
+    "chunking_method": "pymupdf_sentence_sent5_overlap1",
+    "chunker": "sentence",
+    "retrieval_method": "bm25",
+    "retrieval_kind": "bm25",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.5666666666666667,
+        "3": 0.8666666666666667,
+        "5": 0.9333333333333333,
+        "10": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.5666666666666667,
+        "3": 0.28888888888888886,
+        "5": 0.18666666666666668,
+        "10": 0.1
+      },
+      "mrr": 0.7405952380952381,
+      "map_score": 0.7405952380952381,
+      "ndcg_at_k": {
+        "1": 0.5666666666666667,
+        "3": 0.7559455927381039,
+        "5": 0.7831965715817018,
+        "10": 0.8048231785856704
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.002124336666262631
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_sent_5_1_vector",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_sentence_sent5_overlap1",
+    "chunker": "sentence",
+    "retrieval_method": "vector_text-embedding-3-small",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.5666666666666667,
+        "3": 0.7333333333333333,
+        "5": 0.8,
+        "10": 0.9
+      },
+      "precision_at_k": {
+        "1": 0.5666666666666667,
+        "3": 0.24444444444444444,
+        "5": 0.16000000000000003,
+        "10": 0.09000000000000001
+      },
+      "mrr": 0.668968253968254,
+      "map_score": 0.668968253968254,
+      "ndcg_at_k": {
+        "1": 0.5666666666666667,
+        "3": 0.6630929753571457,
+        "5": 0.6903439542007436,
+        "10": 0.7244397493265666
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.002171026666474063
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_sent_5_1_hybrid",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_sentence_sent5_overlap1",
+    "chunker": "sentence",
+    "retrieval_method": "hybrid_text-embedding-3-small_alpha0.7",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.7,
+        "3": 0.9333333333333333,
+        "5": 0.9666666666666667,
+        "10": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.7,
+        "3": 0.31111111111111106,
+        "5": 0.19333333333333336,
+        "10": 0.1
+      },
+      "mrr": 0.8227777777777778,
+      "map_score": 0.8227777777777778,
+      "ndcg_at_k": {
+        "1": 0.7,
+        "3": 0.8428526173809582,
+        "5": 0.8572085026500712,
+        "10": 0.8668439968606676
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.003197576666692233
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_sent_5_1_vector",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_sentence_sent5_overlap1",
+    "chunker": "sentence",
+    "retrieval_method": "vector_text-embedding-3-large",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.5333333333333333,
+        "3": 0.8333333333333334,
+        "5": 0.8666666666666667,
+        "10": 0.9666666666666667
+      },
+      "precision_at_k": {
+        "1": 0.5333333333333333,
+        "3": 0.27777777777777773,
+        "5": 0.17333333333333334,
+        "10": 0.09666666666666668
+      },
+      "mrr": 0.6865608465608466,
+      "map_score": 0.6865608465608466,
+      "ndcg_at_k": {
+        "1": 0.5333333333333333,
+        "3": 0.7095192840476249,
+        "5": 0.7224143776221096,
+        "10": 0.7546709330331312
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.003152983333347947
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_sent_5_1_hybrid",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_sentence_sent5_overlap1",
+    "chunker": "sentence",
+    "retrieval_method": "hybrid_text-embedding-3-large_alpha0.7",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.7,
+        "3": 0.9,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.7,
+        "3": 0.3,
+        "5": 0.2,
+        "10": 0.1
+      },
+      "mrr": 0.8216666666666667,
+      "map_score": 0.8216666666666667,
+      "ndcg_at_k": {
+        "1": 0.7,
+        "3": 0.8261859507142916,
+        "5": 0.866332023132374,
+        "10": 0.866332023132374
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.003449739999996382
+    }
+  },
+  {
+    "experiment_id": "bm25_semantic_300",
+    "embedding_model": null,
+    "chunking_method": "pymupdf_semantic_maxtok300",
+    "chunker": "semantic",
+    "retrieval_method": "bm25",
+    "retrieval_kind": "bm25",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.6666666666666666,
+        "3": 0.8333333333333334,
+        "5": 0.9333333333333333,
+        "10": 0.9333333333333333
+      },
+      "precision_at_k": {
+        "1": 0.6666666666666666,
+        "3": 0.27777777777777773,
+        "5": 0.18666666666666668,
+        "10": 0.09333333333333334
+      },
+      "mrr": 0.7583333333333333,
+      "map_score": 0.7583333333333333,
+      "ndcg_at_k": {
+        "1": 0.6666666666666666,
+        "3": 0.7587286502380972,
+        "5": 0.8017963060454364,
+        "10": 0.8017963060454364
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.0012504966665195145
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_semantic_300_vector",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_semantic_maxtok300",
+    "chunker": "semantic",
+    "retrieval_method": "vector_text-embedding-3-small",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.6,
+        "3": 0.8666666666666667,
+        "5": 0.8666666666666667,
+        "10": 0.9
+      },
+      "precision_at_k": {
+        "1": 0.6,
+        "3": 0.28888888888888886,
+        "5": 0.17333333333333334,
+        "10": 0.09000000000000001
+      },
+      "mrr": 0.7325396825396825,
+      "map_score": 0.7325396825396825,
+      "ndcg_at_k": {
+        "1": 0.6,
+        "3": 0.7638836091666735,
+        "5": 0.7638836091666735,
+        "10": 0.7749947202777846
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.0014687966663283684
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_semantic_300_hybrid",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_semantic_maxtok300",
+    "chunker": "semantic",
+    "retrieval_method": "hybrid_text-embedding-3-small_alpha0.7",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.8666666666666667,
+        "3": 0.9,
+        "5": 0.9333333333333333,
+        "10": 0.9666666666666667
+      },
+      "precision_at_k": {
+        "1": 0.8666666666666667,
+        "3": 0.3,
+        "5": 0.18666666666666668,
+        "10": 0.09666666666666668
+      },
+      "mrr": 0.8964285714285715,
+      "map_score": 0.8964285714285715,
+      "ndcg_at_k": {
+        "1": 0.8666666666666667,
+        "3": 0.8876976584523819,
+        "5": 0.902053543721495,
+        "10": 0.9131646548326061
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.002044206666566121
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_semantic_300_vector",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_semantic_maxtok300",
+    "chunker": "semantic",
+    "retrieval_method": "vector_text-embedding-3-large",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.6666666666666666,
+        "3": 0.8333333333333334,
+        "5": 0.8666666666666667,
+        "10": 0.9
+      },
+      "precision_at_k": {
+        "1": 0.6666666666666666,
+        "3": 0.27777777777777773,
+        "5": 0.17333333333333334,
+        "10": 0.09000000000000001
+      },
+      "mrr": 0.7503174603174603,
+      "map_score": 0.7503174603174603,
+      "ndcg_at_k": {
+        "1": 0.6666666666666666,
+        "3": 0.7630929753571458,
+        "5": 0.7759880689316304,
+        "10": 0.7870991800427416
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.0021503366666972092
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_semantic_300_hybrid",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_semantic_maxtok300",
+    "chunker": "semantic",
+    "retrieval_method": "hybrid_text-embedding-3-large_alpha0.7",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.7333333333333333,
+        "3": 0.9,
+        "5": 0.9333333333333333,
+        "10": 0.9666666666666667
+      },
+      "precision_at_k": {
+        "1": 0.7333333333333333,
+        "3": 0.3,
+        "5": 0.18666666666666668,
+        "10": 0.09666666666666668
+      },
+      "mrr": 0.8231481481481481,
+      "map_score": 0.8231481481481481,
+      "ndcg_at_k": {
+        "1": 0.7333333333333333,
+        "3": 0.8341239671428611,
+        "5": 0.8484798524119742,
+        "10": 0.8585141856007735
+      },
+      "total_queries": 30,
+      "avg_retrieval_time": 0.0020121900000958704
+    }
+  }
+]

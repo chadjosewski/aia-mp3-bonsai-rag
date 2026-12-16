@@ -48,7 +48,8 @@ def mrr_bar(rows, out):
     ax.set_ylim(0, 1)
     ax.set_title("MRR by experiment (colour = retrieval method)")
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in COLORS.values()]
-    ax.legend(handles + [ax.lines[0]], list(COLORS) + [ax.lines[0].get_label()], loc="upper right")
+    ax.legend(handles + [ax.lines[0]], list(COLORS) + [ax.lines[0].get_label()], loc="upper left",
+              bbox_to_anchor=(1.01, 1.0), borderaxespad=0)
     return _save(fig, out, "01_mrr_by_experiment.png")
 
 
@@ -141,6 +142,11 @@ def time_vs_quality(rows, out):
             ax.annotate(r["experiment_id"], pts[i], fontsize=7, xytext=(4, 4), textcoords="offset points")
     ax.axhline(TARGETS["mrr"], color="red", ls="--", lw=1, label=f"target MRR ≥ {TARGETS['mrr']}")
     ax.set_xscale("log")
+    from matplotlib.ticker import FuncFormatter, LogLocator
+
+    ax.xaxis.set_major_locator(LogLocator(base=10, subs=(1, 2, 3, 5)))
+    ax.xaxis.set_minor_formatter(FuncFormatter(lambda v, _: ""))
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     ax.set_xlabel("Average retrieval time per query (ms, log scale; index search only)")
     ax.set_ylabel("MRR")
     ax.set_title("Response time vs quality (Pareto-optimal points outlined and labelled)")

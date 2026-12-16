@@ -129,6 +129,7 @@ class RunManifest(BaseModel):
     parser: str
     qa_model: str
     qa_prompt_version: str
+    qa_sampler: str = "first_n_v1"  # how QA chunks were chosen; runs before 2026-12-16 16:40 used first_n_v1
     embedding_models: list[str]
     chunking_configs: list[str]
     hybrid_alpha: float

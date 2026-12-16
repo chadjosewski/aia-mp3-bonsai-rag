@@ -186,7 +186,12 @@ def run_grid(s: Settings, run_dir: Path, sets, qa_sets: dict[str, QASet], embedd
         json.dumps([r.model_dump() for r in results], indent=2), encoding="utf-8")
     best = best_configuration(results)
     (res_dir / "best_config.json").write_text(best.model_dump_json(indent=2), encoding="utf-8")
-    (res_dir / "embedding_calls.json").write_text(json.dumps({"new_texts_embedded": usage}, indent=2), encoding="utf-8")
+    hist_path = res_dir / "embedding_calls.json"
+    history = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
+    if isinstance(history, dict):  # the format before 2026-12-16 held only the last call
+        history = []
+    history.append({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "new_texts_embedded": usage})
+    save_text(hist_path, json.dumps(history, indent=2))
     return results, best
 
 
@@ -272,7 +277,7 @@ def write_manifest(s: Settings, run_dir: Path, run_id: str, notes: str = "") -> 
     man = RunManifest(
         run_id=run_id, created=datetime.now(timezone.utc).isoformat(timespec="seconds"),
         pdf_sha256=sha256_file(s.pdf), parser=s.parser, qa_model=s.llm.model,
-        qa_prompt_version=s.qa.prompt_version, embedding_models=s.embedding.models,
+        qa_prompt_version=s.qa.prompt_version, qa_sampler="per_stratum_v2", embedding_models=s.embedding.models,
         chunking_configs=[c.name for c in s.chunking], hybrid_alpha=s.retrieval.hybrid_alpha,
         k_values=s.retrieval.k_values,
         notes=notes or f"sentence_engine={s.sentence_engine}; token_counter={s.token_counter}",
@@ -281,7 +286,9 @@ def write_manifest(s: Settings, run_dir: Path, run_id: str, notes: str = "") -> 
         old = RunManifest.model_validate_json(path.read_text(encoding="utf-8"))
         same = old.model_dump(exclude={"created", "notes"}) == man.model_dump(exclude={"created", "notes"})
         if not same:
-            raise SystemExit(f"{run_id} was started with different settings; use a new run id.")
+            diff = {k for k, v in man.model_dump(exclude={"created", "notes"}).items() if old.model_dump().get(k) != v}
+            raise SystemExit(f"{run_id} was started with different settings ({', '.join(sorted(diff))}); "
+                             "use a new run id.")
         return old
     run_dir.mkdir(parents=True, exist_ok=True)
     path.write_text(man.model_dump_json(indent=2), encoding="utf-8")

@@ -1,0 +1,492 @@
+{
+  "chunking_config": "pymupdf_semantic_maxtok300",
+  "generator_model": "gpt-5.4-mini",
+  "prompt_version": "qa_v1",
+  "items": [
+    {
+      "question": "In IFC property naming, what prefix should a standard property set use, and what is a common example of one?",
+      "relevant_chunk_ids": [
+        "456abff5-fdc2-0d89-2bdd-038e8616e97a"
+      ],
+      "metadata": {
+        "source_page": 4,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "factual",
+        "answer": "Standard property sets start with Pset_, such as Pset_WallCommon.",
+        "evidence": "Standard property sets are defined by IFC and start with Pset_, for example\nPset_WallCommon",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Where do you open the Viewer’s preferences in Bonsai, and do those settings affect the project or just the Viewer?",
+      "relevant_chunk_ids": [
+        "8d603b4b-d394-c691-ac98-fcb24eb5bf4a"
+      ],
+      "metadata": {
+        "source_page": 16,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "factual",
+        "answer": "Open them from Home › Settings, and they apply to the Viewer rather than to a project.",
+        "evidence": "Home › Settings opens the Viewer's preferences. They apply to the Viewer, not to a project.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In Bonsai's drawing tools, what kinds of geometry can the pointer snap to, and how is that different from what it snaps against?",
+      "relevant_chunk_ids": [
+        "ad140faf-6f8e-9795-600b-2736b01d881a"
+      ],
+      "metadata": {
+        "source_page": 45,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "factual",
+        "answer": "It can snap to vertices, edges, edge centers, edge intersections, and faces, while snapping against objects, polylines, and measures.",
+        "evidence": "Vertex, Edge, Edge Center, Edge Intersection, Face\nWhat the pointer snaps to",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Where do you check the IFC schema version of the open project, and which versions can it show?",
+      "relevant_chunk_ids": [
+        "51778811-6f49-6110-a9f6-1a4cb094b06d"
+      ],
+      "metadata": {
+        "source_page": 62,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "factual",
+        "answer": "Open Properties › Project Overview › Project Info; it can show IFC2X3, IFC4, or IFC4X3.",
+        "evidence": "Open Properties › Project Overview › Project Info. The Current Project panel describes the open file.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "After editing a wall or column so it looks squashed, what should you do instead of scaling it with S?",
+      "relevant_chunk_ids": [
+        "d4aa6d43-ad72-d3a9-9a46-4110502baeae"
+      ],
+      "metadata": {
+        "source_page": 75,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Undo the scale and change its parameters instead.",
+        "evidence": "A wall or column looks\nsquashed after editing\nIt was scaled with S\nUndo, and change its\nparameters instead",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you create an actor for the project and set it up as the client in Bonsai?",
+      "relevant_chunk_ids": [
+        "7b30742c-77fe-df9f-b17a-ffc3d7775b46"
+      ],
+      "metadata": {
+        "source_page": 77,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Choose Actor and Organisation, pick KMU-IMMO, click plus, then use the pencil to rename it to Client.",
+        "evidence": "In Actors, choose Actor and Organisation, pick KMU-IMMO, and click +. Click its pencil and set Name to Client.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In Bonsai’s grid system, which axis group is labeled with letters and which one uses zero-padded numbers?",
+      "relevant_chunk_ids": [
+        "a3e04661-1bdf-ab44-6a65-80276a5c393b"
+      ],
+      "metadata": {
+        "source_page": 94,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "factual",
+        "answer": "U axes are labeled with letters, and V axes use zero-padded numbers.",
+        "evidence": "Bonsai tags them with letters: A,\nB, C...\n\nV axes run parallel to Y and are spaced along X. Bonsai tags them with zero-\npadded numbers",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What should you do if a model is marked as not georeferenced when you receive it from someone else?",
+      "relevant_chunk_ids": [
+        "b75fbbbc-5c29-b4d2-1a1a-928476d10dc5"
+      ],
+      "metadata": {
+        "source_page": 101,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "factual",
+        "answer": "Agree on a shared local origin with the sender.",
+        "evidence": "Not Georeferenced means you have to agree a shared local origin with the sender instead.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you make the walls finish at the underside of the Level 1 slab in Blender?",
+      "relevant_chunk_ids": [
+        "2457c3bf-5df4-7df1-7873-b6040addbe63"
+      ],
+      "metadata": {
+        "source_page": 120,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Make the Level 1 slab the active object, then use Extend To Underside or press Shift+E.",
+        "evidence": "Press Shift+E, or click Extend To Underside in the sidebar.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you add a new profile in the Profiles panel, and what profile classes can you choose from there?",
+      "relevant_chunk_ids": [
+        "8aa90c55-7229-dd0f-8082-066c4cb35819"
+      ],
+      "metadata": {
+        "source_page": 124,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Use the class drop-down and plus button to add one; the available classes mentioned are IfcRectangleProfileDef, IfcCircleProfileDef, IfcIShapeProfileDef, IfcLShapeProfileDef, and for arbitrary closed profiles you can choose a Blender object outline.",
+        "evidence": "Class drop-down and +\nAdds a new profile of the chosen class, such as IfcRectangleProfileDef,",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How should the covering’s DirectionSense be set so the finish builds upward from the storey?",
+      "relevant_chunk_ids": [
+        "7873bd6a-aa0a-d09b-1483-c703d053e1ac"
+      ],
+      "metadata": {
+        "source_page": 145,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "factual",
+        "answer": "Set DirectionSense to POSITIVE.",
+        "evidence": "Check the covering's DirectionSense in Object Materials: POSITIVE builds upwards from the storey.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you create a space type for Bonsai's space tool, and what values should you set in the IFC Element dialog?",
+      "relevant_chunk_ids": [
+        "1b923257-b2df-c0c4-bfad-edc10b02db6a"
+      ],
+      "metadata": {
+        "source_page": 149,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Use Add › IFC Element in the Viewport header, then set the product to IfcSpatialElementType, the class to IfcSpaceType, Name to SP01, Description to Usable floor space, Predefined Type to SPACE, and Representation to No Geometry.",
+        "evidence": "In the Viewport header, choose Add › IFC Element. In the dialog, set the product to IfcSpatialElementType",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Styles panel, what does the brush button do for the currently highlighted style?",
+      "relevant_chunk_ids": [
+        "c114c7dc-63f1-4e6c-30cb-9341977c3516"
+      ],
+      "metadata": {
+        "source_page": 169,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "factual",
+        "answer": "It assigns that style directly to the selected elements' shapes.",
+        "evidence": "Brush (Assign Style To\nSelected)\nGives the style to the selected elements' shapes directly.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When you add Uniclass to the project, what details does the pencil icon show were copied over for that classification?",
+      "relevant_chunk_ids": [
+        "abea1d00-07a6-b5b6-27a7-38ed455beadd"
+      ],
+      "metadata": {
+        "source_page": 187,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "factual",
+        "answer": "The publisher, the edition from July 2023, and a web address.",
+        "evidence": "Its pencil shows what was copied: the publisher, the edition (July 2023) and a web address.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why might a search return elements but end up selecting fewer of them in Bonsai?",
+      "relevant_chunk_ids": [
+        "f64051bd-f57a-56d0-c927-c75530e70574"
+      ],
+      "metadata": {
+        "source_page": 197,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "troubleshooting",
+        "answer": "Because the search can match elements that aren't all selectable, so fewer get selected.",
+        "evidence": "The search finds elements but selects fewer.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why is the door swing missing the first time I generate the ground floor plan, and where is that swing located?",
+      "relevant_chunk_ids": [
+        "0f276204-9766-629e-1761-ef220473e121"
+      ],
+      "metadata": {
+        "source_page": 209,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "troubleshooting",
+        "answer": "Because floor finishes hide it; the swing is a 2D line on the floor at the storey's elevation.",
+        "evidence": "The first time you create this plan, the door swing is missing. The swing is a 2D line on the floor, at the storey's elevation.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you create a custom office title block in Bonsai and what SVG file name should it use?",
+      "relevant_chunk_ids": [
+        "d1ecacdb-bcbc-196e-5d9f-e4dc0e6c1959"
+      ],
+      "metadata": {
+        "source_page": 226,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Copy the A3 title block SVG to layouts/titleblocks/KMU-A3.svg, then edit it to your office’s branding.",
+        "evidence": "Copy layouts/titleblocks/A3.svg to layouts/titleblocks/KMU-A3.svg.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "If I change the design after creating a linked cost estimate, what should I do so the estimate updates with the new quantities, and how do I handle new elements that are not yet in any cost item?",
+      "relevant_chunk_ids": [
+        "c29cf7d0-eb92-2247-f967-aebfdd76222f"
+      ],
+      "metadata": {
+        "source_page": 242,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Run the quantity take-off again to update the linked quantities in place, and use Schedule tools › Unassigned to find new elements before assigning them to a cost item.",
+        "evidence": "Run the quantity take-off again (Chapter 31) and it updates those entries in place, so the estimate follows without re-assigning anything.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How can I quickly check whether a window is in sunlight at a specific time using the sun path view?",
+      "relevant_chunk_ids": [
+        "87554ca2-2d96-d7ea-6133-1c597f45720a"
+      ],
+      "metadata": {
+        "source_page": 263,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Use View From Sun, which places a camera at the sun and looks along its rays.",
+        "evidence": "View From Sun puts a camera where the sun is and looks along its rays.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "If my ducts still aren't linked, what should I check in the Ports list to see whether a port is actually connected to something on the other side?",
+      "relevant_chunk_ids": [
+        "b5ef9666-df1c-53de-c634-30457ee8d604"
+      ],
+      "metadata": {
+        "source_page": 269,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "troubleshooting",
+        "answer": "Check Ports: a connected port names the element on the other side.",
+        "evidence": "Check Ports: a connected port names the element on the other side.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you rename the clash topic about the beam and duct branch so it becomes an actionable issue?",
+      "relevant_chunk_ids": [
+        "7de03251-6ba1-c4cc-cbda-64b9f74a7c36"
+      ],
+      "metadata": {
+        "source_page": 295,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Edit the topic and set the title to “SA-02 branch through beam BE-300x500,” with the description noting that it crosses grid line B through the beam at +3.600.",
+        "evidence": "Click the topic's pencil to edit it.\nFill in:",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How should I handle the reference model before sending it to other BIM tools, and what IFC format should I export if the recipient reads IFC4?",
+      "relevant_chunk_ids": [
+        "ea84c474-8bf4-adb8-5e32-2cdeba081883"
+      ],
+      "metadata": {
+        "source_page": 303,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Open it in a new empty Blender file, save that as a .blend, and append the objects where needed; send it as IFC4 Reference View.",
+        "evidence": "Import into a new, empty Blender file, save that as a .blend, and append its objects",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the revision browser, what controls are available for handling a commit after selecting it, and what can you do if the merge fails?",
+      "relevant_chunk_ids": [
+        "96597d46-6a5f-1a02-2c51-4e28d0f16ebe"
+      ],
+      "metadata": {
+        "source_page": 326,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "You can colourise the revision, switch to it, or merge its branch; if the merge fails, a red box shows the conflicts with Base, Local, and Remote values.",
+        "evidence": "Refresh, and for the selected revision Colourise Revision, Switch Revision and Merge this branch.\nIf a merge fails, a red box lists each conflict",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Facility Management tools, what kinds of things can you do with Brick projects besides linking them to IFC elements?",
+      "relevant_chunk_ids": [
+        "bc53a514-9f12-7099-8932-940d7e570823"
+      ],
+      "metadata": {
+        "source_page": 336,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "factual",
+        "answer": "You can work with project info, namespaces, create entities, browse and relate them.",
+        "evidence": "Brick projects for building automation: project info, namespaces, creating entities, browsing and relating them, and linking them to IFC elements",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Search panel, what happens when you use Save Search, and where is the query stored?",
+      "relevant_chunk_ids": [
+        "c57bd1ef-9ec9-af68-cca3-2c45a51ffc29"
+      ],
+      "metadata": {
+        "source_page": 349,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "It saves the search as an IFC group, putting the query in the group's description and assigning the found elements to that group.",
+        "evidence": "Saves the search to an IFC group: the query goes in the group's description,",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you save a property set as a template in Bonsai?",
+      "relevant_chunk_ids": [
+        "05fbcf47-bba7-7f31-dabe-506e3f9991a7"
+      ],
+      "metadata": {
+        "source_page": 354,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Use the Save Pset As Template operator.",
+        "evidence": "Save the provided pset as a pset template",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the context removal operator, which IFC context types can be selected as the target, and what happens to subcontexts when the parent context is removed?",
+      "relevant_chunk_ids": [
+        "498ada49-8d1a-62af-9523-7f26d87d17d5"
+      ],
+      "metadata": {
+        "source_page": 374,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "factual",
+        "answer": "The target can be one of the listed views such as GRAPH_VIEW, SKETCH_VIEW, MODEL_VIEW, PLAN_VIEW, REFLECTED_PLAN_VIEW, SECTION_VIEW, ELEVATION_VIEW, USERDEFINED, or NOTDEFINED, and removing a context also removes its subcontexts.",
+        "evidence": "If a context is removed,\nthen any subcontexts are also removed",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you add a classification reference manually, and what fields must you complete before saving it?",
+      "relevant_chunk_ids": [
+        "91b51031-81c2-b125-afe6-e2d5dae1a248"
+      ],
+      "metadata": {
+        "source_page": 399,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Choose the classification system, add the reference, then fill in at least Identification and Name before saving.",
+        "evidence": "pick the classification system and click Add Reference. The reference's attributes open: fill in at least Identification and Name, then",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do I save the active object's UVs into a presentation style's texture in the Styles panel?",
+      "relevant_chunk_ids": [
+        "d2508a0f-7491-be93-270f-4518f398a30d"
+      ],
+      "metadata": {
+        "source_page": 448,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "procedural",
+        "answer": "Use the Save UV To Style button; it writes the active object's UV to the style's IfcSurfaceTexture, or to the currently selected surface style if needed.",
+        "evidence": "Save active object UV to the\nIfcSurfaceStyle's IfcSurfaceTexture.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the camera settings, what does the tooltip for Camera Shift X/Y say, and is there an option to include it in drawings?",
+      "relevant_chunk_ids": [
+        "f147b823-ec00-3379-1aae-9bdba7595f71"
+      ],
+      "metadata": {
+        "source_page": 463,
+        "chunk_method": "semantic",
+        "chunking_config": "pymupdf_semantic_maxtok300",
+        "question_type": "factual",
+        "answer": "The tooltip is “Shift y,” and the setting can be included in drawings with the default set to True.",
+        "evidence": "Camera Shift X/\nY:\nShift y\n—\n—\nInclude in\nDrawings\n—\nDefault True",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    }
+  ],
+  "dropped": {
+    "evidence_not_in_chunk": 6,
+    "surplus": 11,
+    "copies_chunk_phrase": 1
+  }
+}

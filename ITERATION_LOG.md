@@ -33,3 +33,29 @@ saved run outputs under `runs/` (exported to `results/`).
 - **Decision**: Keep all four. Every configuration has well over 100 chunks and under 10,000
   (a flat FAISS index is enough).
 - **Next step**: Generate 30 questions per configuration (Step 2), on Chad's go.
+
+**Correction to iteration 2:** with tiktoken (the run's token counter) the semantic chunker gives
+1,339 chunks (avg 866 chars, 83% ending at a sentence), not the 1,304 of the offline estimate.
+
+### Iteration 3: first full grid (run-001)
+- **Date**: 2026-12-16
+- **Change**: First complete run. QA: `gpt-5.4-mini`, prompt `qa_v1`, 30 questions per chunking
+  configuration; embeddings `text-embedding-3-small` and `-large`; hybrid alpha 0.7; reranker
+  `cross-encoder/ms-marco-MiniLM-L-6-v2` on the first-stage top 20. Results kept in `results/run-001/`.
+- **Hypothesis**: Small fixed chunks with hybrid retrieval do best, as in the brief's reference.
+- **Result**: All four targets met by `embed-3-large_fixed_256_50_hybrid`: MRR 0.939, Recall@5
+  0.967, MAP 0.939, NDCG@5 0.942. Three of 20 experiments clear MRR 0.85 besides it
+  (`bm25_fixed_256_50` 0.905, `embed-3-small_semantic_300_hybrid` 0.896,
+  `embed-3-small_fixed_256_50_hybrid` 0.882). Reranking: MRR +0.013 and Recall@1 +0.033 (0.900 to
+  0.933), Recall@5 unchanged, 53 ms per query. QA drops (all four sets): copied chunk phrase 11,
+  evidence not in chunk 13, chunk id mismatch 1.
+- **Flaw found in review**: the sampler drew 48 candidates spread over the book but kept the first
+  30 that passed, so every question came from the front of the book: in fixed 256/50 the last
+  question is chunk 3,979 of 5,635, and only 8 of 30 questions come from the Reference (47% of
+  the chunks). The last part of the Reference, where near-identical entries are most likely, was
+  never tested. The figures over-represent the chapters.
+- **Decision**: Do not report run-001 as the result. Fix the sampler (one question per stratum of
+  the book, up to four candidates tried within a stratum) and re-run as run-002 with every other
+  setting unchanged. The run manifest now records the sampler, so run-001 cannot be resumed with
+  the new one.
+- **Next step**: run-002.
