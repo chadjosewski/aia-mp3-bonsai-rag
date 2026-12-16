@@ -1,0 +1,51 @@
+from mp3.chunking import chunk_fixed
+from mp3.qa import GeneratedQA, check_item, longest_shared_run, sample_chunks, validate_qa_set
+from mp3.schemas import Chunk, ChunkingConfig, QAExample, QASet
+
+CHUNK = Chunk(id="c-1", text="Set the map conversion in the Georeferencing panel. The eastings and northings "
+              "come from the survey.", page_number=3, chunk_index=0, start_char=0, end_char=100,
+              method="fixed_size")
+
+
+def gen(**kw):
+    base = dict(chunk_id="c-1", question_type="procedural",
+                question="Where do I enter survey coordinates so the model sits in the right place?",
+                answer="In the Georeferencing panel's map conversion.",
+                evidence="Set the map conversion in the Georeferencing panel")
+    base.update(kw)
+    return GeneratedQA(**base)
+
+
+def test_good_item_kept():
+    assert check_item(gen(), CHUNK) is None
+
+
+def test_rules_enforced_in_code():
+    assert check_item(gen(chunk_id="c-2"), CHUNK) == "chunk_id_mismatch"
+    assert check_item(gen(question="Where is it"), CHUNK) == "not_a_question"
+    assert check_item(gen(question="What does this passage say about georeferencing?"), CHUNK) == "refers_to_the_passage"
+    assert check_item(gen(evidence="a quote that is not in the chunk"), CHUNK) == "evidence_not_in_chunk"
+    copied = "Where do the eastings and northings come from the survey?"
+    assert check_item(gen(question=copied), CHUNK) == "copies_chunk_phrase"
+
+
+def test_longest_shared_run():
+    assert longest_shared_run("eastings and northings come from where?", CHUNK.text) == 5
+    assert longest_shared_run("completely unrelated words here?", CHUNK.text) == 0
+
+
+def test_sample_spreads_over_document(doc):
+    text, pages = doc
+    chunks = chunk_fixed(text, pages, ChunkingConfig(chunker="fixed_size", chunk_size=64, overlap=0))
+    picked = sample_chunks(chunks, 4, 20, seed=1)
+    assert len(picked) == 4
+    idx = [c.chunk_index for c in picked]
+    assert idx == sorted(idx) and idx[-1] > len(chunks) // 2
+
+
+def test_validate_qa_set_catches_foreign_ids():
+    qa = QASet(chunking_config="cfg", generator_model="m", prompt_version="qa_v1",
+               items=[QAExample(question="q?", relevant_chunk_ids=["nope"], metadata={"chunking_config": "cfg"})])
+    assert validate_qa_set(qa, [CHUNK])
+    qa.items[0].relevant_chunk_ids = ["c-1"]
+    assert validate_qa_set(qa, [CHUNK]) == []

@@ -1,0 +1,26 @@
+[
+  {
+    "parser": "pdfplumber",
+    "pages_with_text": 674,
+    "chars": 1159973,
+    "words": 189266,
+    "hyphen_breaks": 53,
+    "cid_glyphs": 0,
+    "replacement_chars": 0,
+    "glued_words": 1037,
+    "word_recall_vs_source": 0.999,
+    "trigram_jaccard_vs_source": 0.7867
+  },
+  {
+    "parser": "pymupdf",
+    "pages_with_text": 674,
+    "chars": 1161031,
+    "words": 189277,
+    "hyphen_breaks": 68,
+    "cid_glyphs": 0,
+    "replacement_chars": 0,
+    "glued_words": 1036,
+    "word_recall_vs_source": 0.999,
+    "trigram_jaccard_vs_source": 0.9244
+  }
+]

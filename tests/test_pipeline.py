@@ -1,0 +1,74 @@
+"""End-to-end on one small PDF, offline: parse -> chunk -> QA (stub) -> embed (hash) -> grid -> rerank -> charts."""
+
+import json
+from pathlib import Path
+
+import pymupdf
+import pytest
+
+from mp3 import grid
+from mp3.charts import make_all
+from mp3.config import Settings
+from mp3.embeddings import HashEmbedder
+from mp3.qa import sample_chunks
+from mp3.rerank import LexicalOverlapReranker
+from mp3.schemas import ChunkingConfig, QAExample, QASet
+
+from .conftest import TEXT
+
+
+class StubGenerator:
+    """Builds a question from a chunk's rarest words, so the test needs no LLM."""
+
+    model, prompt_version = "stub", "qa_stub"
+
+    def generate_set(self, cfg, chunks, n, min_chars, seed, log=None):
+        items = []
+        for c in sample_chunks(chunks, n, min_chars, seed):
+            words = sorted(set(w.strip(".,").lower() for w in c.text.split() if len(w) > 5))[:4]
+            items.append(QAExample(question="Which part covers " + " ".join(words) + "?",
+                                   relevant_chunk_ids=[c.id],
+                                   metadata={"chunking_config": cfg.name, "chunk_method": cfg.chunker}))
+        return QASet(chunking_config=cfg.name, generator_model="stub", prompt_version="qa_stub", items=items)
+
+
+@pytest.fixture
+def small_pdf(tmp_path):
+    path = tmp_path / "book.pdf"
+    doc = pymupdf.open()
+    for part in TEXT.split("\n\n") * 3:
+        page = doc.new_page()
+        page.insert_textbox(pymupdf.Rect(50, 50, 550, 800), part, fontsize=11)
+    doc.save(path)
+    return path
+
+
+def test_full_pipeline(tmp_path, small_pdf, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    s = Settings(pdf=small_pdf, parser="pymupdf", token_counter="approx", runs_dir=tmp_path / "runs",
+                 cache_dir=tmp_path / "runs" / "cache",
+                 chunking=[ChunkingConfig(parser="pymupdf", chunker="fixed_size", chunk_size=128, overlap=20),
+                           ChunkingConfig(parser="pymupdf", chunker="sentence", sentences_per_chunk=2,
+                                          sentence_overlap=0)])
+    s.qa.per_config, s.qa.min_chunk_chars = 5, 40
+    run_dir = s.runs_dir / "run-001"
+    grid.write_manifest(s, run_dir, "run-001")
+    _, sets = grid.prepare_chunks(s, run_dir)
+    qa_sets = grid.generate_qa(s, run_dir, sets, StubGenerator())
+    embedders = [HashEmbedder(model="hash-a"), HashEmbedder(dim=128, model="hash-b")]
+    results, best = grid.run_grid(s, run_dir, sets, qa_sets, embedders)
+    # 2 chunking configs x (1 BM25 + 2 models x (vector + hybrid)) = 10 experiments
+    assert len(results) == 10
+    assert (run_dir / "results" / "experiments.json").exists()
+    saved = json.loads((run_dir / "results" / "best_config.json").read_text())
+    assert saved["experiment_id"] == best.experiment_id
+    for r in results:
+        m = r.metrics
+        assert 0 <= m.mrr <= 1 and m.precision_at_k["5"] <= 0.2 + 1e-9  # one relevant chunk per question
+    out = grid.rerank_best(s, run_dir, sets, qa_sets, embedders, LexicalOverlapReranker(), results)
+    assert set(out["delta"]) >= {"mrr", "map", "recall@5"}
+    charts = make_all(run_dir, Path("visualizations"))
+    assert len(charts) == 6 and all(p.exists() for p in charts)
+    # a second call reuses the saved chunks and QA without regenerating
+    grid.prepare_chunks(s, run_dir)
+    assert grid.load_qa(run_dir, sets).keys() == qa_sets.keys()
