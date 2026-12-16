@@ -1,0 +1,1211 @@
+{
+  "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "generator_model": "gpt-5.4-mini",
+  "prompt_version": "qa_v1",
+  "items": [
+    {
+      "question": "Why should you prefer an existing standard property over creating your own custom one for something like load-bearing walls?",
+      "relevant_chunk_ids": [
+        "70f86408-2f35-eebd-78be-fdb83551228f"
+      ],
+      "metadata": {
+        "source_page": 4,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "conceptual",
+        "answer": "Because standard properties make the model easier to query, while custom ones make it harder.",
+        "evidence": "If Pset_WallCommon.LoadBearing exists, a custom MyCompany.IsStructural only makes the model harder to query.",
+        "synthetic": true,
+        "stratum": 0,
+        "chunk_index": 16,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why might the Spatial panel show the wrong building, and how do I choose the correct one?",
+      "relevant_chunk_ids": [
+        "7378ae72-83fc-5541-3580-2056aada77ad"
+      ],
+      "metadata": {
+        "source_page": 19,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "troubleshooting",
+        "answer": "It shows the active model, so you need to click the model you want in the Models panel.",
+        "evidence": "The Spatial panel shows the wrong building. It shows the active model.",
+        "synthetic": true,
+        "stratum": 1,
+        "chunk_index": 88,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Should I trust Blender's Auto Save to protect my IFC model, or do I need to save the IFC separately?",
+      "relevant_chunk_ids": [
+        "02bcca81-47e1-261b-f1d7-8e884a97e7f1"
+      ],
+      "metadata": {
+        "source_page": 24,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Don’t rely on Blender’s Auto Save for IFC protection; save the IFC file often and use Bonsai’s own IFC autosave timer.",
+        "evidence": "Your model lives in the .ifc file, and the .blend doesn't contain your IFC data",
+        "synthetic": true,
+        "stratum": 2,
+        "chunk_index": 108,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Decorator settings, what does the Aggregate option show around a selected element?",
+      "relevant_chunk_ids": [
+        "e5bd47e4-dfa4-158d-583d-3d435a4bc607"
+      ],
+      "metadata": {
+        "source_page": 32,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "An outline around the assembly the selected element belongs to.",
+        "evidence": "An outline around the assembly the selected element",
+        "synthetic": true,
+        "stratum": 3,
+        "chunk_index": 149,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Services and Systems sub-tab, what kinds of elements are covered under Services?",
+      "relevant_chunk_ids": [
+        "706497b5-5c02-94a9-c9a4-263e16da4f29"
+      ],
+      "metadata": {
+        "source_page": 41,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Ducts and pipes, along with the ports that connect their parts.",
+        "evidence": "Distribution systems such as ducts and pipes,\nand the ports that connect their parts.",
+        "synthetic": true,
+        "stratum": 4,
+        "chunk_index": 189,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the geometry loading options, what does turning off Load Geometry do?",
+      "relevant_chunk_ids": [
+        "21355f62-b7b6-a174-b7b3-39569e9053ba"
+      ],
+      "metadata": {
+        "source_page": 61,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "It loads only the data, without creating shapes.",
+        "evidence": "Turn off to load only the data, with no shapes",
+        "synthetic": true,
+        "stratum": 5,
+        "chunk_index": 278,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does the Assign Container tool do for selected elements in the element list?",
+      "relevant_chunk_ids": [
+        "95d8aaa0-6a78-dac4-181c-7d16381bfff6"
+      ],
+      "metadata": {
+        "source_page": 63,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "It moves the selected elements into the active container, but skips parts of an assembly.",
+        "evidence": "Assign Container (folder with arrow)\nMoves the selected elements into the active container. Parts of an",
+        "synthetic": true,
+        "stratum": 6,
+        "chunk_index": 291,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why might Bonsai record the wrong person as the author of changes in an IFC file when different users are active?",
+      "relevant_chunk_ids": [
+        "e35b9de6-44c0-df03-ffd5-2bdb3bd2beaf"
+      ],
+      "metadata": {
+        "source_page": 77,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "troubleshooting",
+        "answer": "Because it ignores the active user and instead uses the first user in the file as the author of every change.",
+        "evidence": "Bonsai records the first user in the file as the author of every change",
+        "synthetic": true,
+        "stratum": 7,
+        "chunk_index": 356,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you use IFCPatch to convert an IFC file's length unit from feet or another unit to meters?",
+      "relevant_chunk_ids": [
+        "d226f974-1d7a-320c-8287-0caa0c4854a2"
+      ],
+      "metadata": {
+        "source_page": 84,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Choose the ConvertLengthUnit recipe, set the source and output IFC files, set Unit to METER, and run Execute IFCPatch.",
+        "evidence": "Set Recipes to ConvertLengthUnit. Set the input to bike-shed-ifc4.ifc and the output to bike-shed-ifc4-m.ifc.",
+        "synthetic": true,
+        "stratum": 8,
+        "chunk_index": 390,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In IfcMapConversion, which fields describe the local origin’s position, height, and X-axis direction on the map, and when can the X-axis direction fields be left blank?",
+      "relevant_chunk_ids": [
+        "de49fa2e-e332-5911-4422-2863127e895e"
+      ],
+      "metadata": {
+        "source_page": 98,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Eastings and Northings give the local origin’s map coordinates, OrthogonalHeight gives its height above the vertical datum, and XAxisAbscissa/XAxisOrdinate give the local X-axis direction; leave them empty when the building grid is aligned with grid north.",
+        "evidence": "IfcMapConversion says where the local origin lands in that CRS. It holds:",
+        "synthetic": true,
+        "stratum": 9,
+        "chunk_index": 450,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you extend one interior wall so it runs into a south wall without changing the south wall’s shape in Blender?",
+      "relevant_chunk_ids": [
+        "f08811a0-4099-a3d1-6a9d-39b274f4f45f"
+      ],
+      "metadata": {
+        "source_page": 107,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Select the interior wall, Shift-click the south wall to make it active, then click the T icon or press Shift+E.",
+        "evidence": "Click the T icon, or press Shift+E.\nThe interior wall extends to the inside face",
+        "synthetic": true,
+        "stratum": 10,
+        "chunk_index": 490,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How are columns and beams represented differently from walls and slabs in terms of material structure and geometry?",
+      "relevant_chunk_ids": [
+        "476118a6-fe24-7c8b-a87b-cbe3abd7db22"
+      ],
+      "metadata": {
+        "source_page": 123,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "conceptual",
+        "answer": "Columns and beams use profiles: a 2D cross-section swept along the element axis, with their types storing an IfcMaterialProfileSet.",
+        "evidence": "Columns and beams are profiled: a 2D cross-section swept along the element's axis.",
+        "synthetic": true,
+        "stratum": 11,
+        "chunk_index": 557,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does the Door panel show when a door has no parametric settings, and what action makes it parametric again?",
+      "relevant_chunk_ids": [
+        "add289ed-212c-e963-ed43-f6a588af73d6"
+      ],
+      "metadata": {
+        "source_page": 131,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It shows “No Door Found” and a plus button; clicking the plus makes it parametric again.",
+        "evidence": "An IfcDoor with no settings shows No Door Found and a + to make it parametric.",
+        "synthetic": true,
+        "stratum": 12,
+        "chunk_index": 592,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In IFC covering types, which predefined type would you use for an external wall finish?",
+      "relevant_chunk_ids": [
+        "ab407954-59b8-74f6-2fea-81656d9529c6"
+      ],
+      "metadata": {
+        "source_page": 142,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "CLADDING",
+        "evidence": "CLADDING\nExternal cladding",
+        "synthetic": true,
+        "stratum": 13,
+        "chunk_index": 639,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Spaces and zones chapter, what do spaces represent in a building model, and what kinds of information do they carry?",
+      "relevant_chunk_ids": [
+        "39c28f4e-a194-40ec-f574-c9d0e26a92f4"
+      ],
+      "metadata": {
+        "source_page": 148,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Spaces represent the rooms or usable areas, including their names, numbers, areas, and volumes.",
+        "evidence": "Spaces describe what it's for: the rooms, with their names, numbers, areas and volumes.",
+        "synthetic": true,
+        "stratum": 14,
+        "chunk_index": 669,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Representation Items panel, what does the magnifier do for the selected item’s surface style?",
+      "relevant_chunk_ids": [
+        "6bffe676-0def-3ab4-3b9f-9060e4c329bc"
+      ],
+      "metadata": {
+        "source_page": 162,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It lets you find the surface style used by that item.",
+        "evidence": "its surface style (colour or texture), with a magnifier to find",
+        "synthetic": true,
+        "stratum": 15,
+        "chunk_index": 726,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When you are editing a material entry in the panel, what lets you change the material, and what happens if you click the material name when only one material is shown?",
+      "relevant_chunk_ids": [
+        "e39d11bd-4fae-3a3f-d62e-cc8165fa5d0a"
+      ],
+      "metadata": {
+        "source_page": 172,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "The name turns into a drop-down for swapping the material, and clicking the name selects every element made of that material.",
+        "evidence": "While you edit, the name becomes a drop-down, so you can swap the material.",
+        "synthetic": true,
+        "stratum": 16,
+        "chunk_index": 767,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you add the KMU_Handover property set to another external wall after using the template file?",
+      "relevant_chunk_ids": [
+        "50edbf59-db9e-59b3-e0ac-a4a8f087418c"
+      ],
+      "metadata": {
+        "source_page": 181,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Select another external wall, choose KMU_Handover from the Property Sets list, click +, then fill in the three values and save.",
+        "evidence": "Its Property Sets drop-down now lists KMU_Handover alongside the standard sets.",
+        "synthetic": true,
+        "stratum": 17,
+        "chunk_index": 806,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Bulk Property Editor, what does the arrow option do when you choose a highlighted value from the list?",
+      "relevant_chunk_ids": [
+        "e7641134-3b98-d053-19d0-872c0bb69eef"
+      ],
+      "metadata": {
+        "source_page": 197,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It selects every element that has that value.",
+        "evidence": "Arrow (Select by Property)\nSelects every element with the value highlighted in the list",
+        "synthetic": true,
+        "stratum": 18,
+        "chunk_index": 881,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you place the active object's shape on a presentation layer in the layer list, and what does the diamond icon tell you?",
+      "relevant_chunk_ids": [
+        "4ff80efe-cd8a-0909-83c5-408e6c66363b"
+      ],
+      "metadata": {
+        "source_page": 205,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Click the diamond for that layer row; a filled diamond means the shape is already on that layer, and a hollow one means it is not.",
+        "evidence": "The diamond in each row of the layer list shows whether the active object's current",
+        "synthetic": true,
+        "stratum": 19,
+        "chunk_index": 915,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "I changed a dimension but the edit seems to disappear. What should I do first so Bonsai keeps the shape?",
+      "relevant_chunk_ids": [
+        "be4f32d0-23e4-9755-d5c6-25060fadcd65"
+      ],
+      "metadata": {
+        "source_page": 219,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "troubleshooting",
+        "answer": "Press Tab to exit edit mode; Bonsai saves the shape when you leave edit mode.",
+        "evidence": "Press Tab to leave edit mode before doing anything else. Bonsai saves the shape when you leave edit mode.",
+        "synthetic": true,
+        "stratum": 20,
+        "chunk_index": 980,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How are IfcSpace elements styled in a cut plan so they don't obscure the room area?",
+      "relevant_chunk_ids": [
+        "64f67891-6e5a-dbd5-5ef4-f3c770023eda"
+      ],
+      "metadata": {
+        "source_page": 221,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "They are made invisible by removing both fill and stroke.",
+        "evidence": "IfcSpace.cut { fill: none; stroke: none; }",
+        "synthetic": true,
+        "stratum": 21,
+        "chunk_index": 986,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In a schedule export, what should you do if a column comes out empty because the query found nothing?",
+      "relevant_chunk_ids": [
+        "42493faf-90bc-8b56-4c6b-8ece22aec03b"
+      ],
+      "metadata": {
+        "source_page": 234,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "troubleshooting",
+        "answer": "Test the query in the Search panel, or on one element in a text annotation’s CurrentValue, then check spelling and whether the value is on the type using the type. prefix.",
+        "evidence": "A column is empty. : The query found nothing. Test it in the Search panel",
+        "synthetic": true,
+        "stratum": 22,
+        "chunk_index": 1047,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you add productivity data for the Bricklayers resource, and what quantity and measure should you enter for it?",
+      "relevant_chunk_ids": [
+        "e73fc219-bbcf-1cf0-3c2f-ff931557aab7"
+      ],
+      "metadata": {
+        "source_page": 247,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Open Resource Tools, add productivity data, then edit it to set Quantity to 20 and use NetSideArea.",
+        "evidence": "Click + beside No productivity data found (Add Productivity). Bonsai adds an empty rate",
+        "synthetic": true,
+        "stratum": 23,
+        "chunk_index": 1108,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Where in Object Information can you change the axis orientation for a curve structural member, and what does that control do?",
+      "relevant_chunk_ids": [
+        "9ce83c06-2632-bb86-cac3-52f461aae5a2"
+      ],
+      "metadata": {
+        "source_page": 262,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "In Object Information › Misc, the Structural Member has an Edit Axis control that rotates the section’s orientation by an axis angle.",
+        "evidence": "Structural Member, for a curve member: Edit Axis turns the section's orientation by an axis angle.",
+        "synthetic": true,
+        "stratum": 24,
+        "chunk_index": 1173,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "After running a study, how do you return the viewport from rendered mode back to Solid?",
+      "relevant_chunk_ids": [
+        "4299dd44-2264-3e79-8f07-22d86f3205bd"
+      ],
+      "metadata": {
+        "source_page": 264,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Click No Shadows.",
+        "evidence": "Click No Shadows: it switches the Viewport back to Solid.",
+        "synthetic": true,
+        "stratum": 25,
+        "chunk_index": 1186,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you organize the duct models into separate groups before checking the clashes and clearance?",
+      "relevant_chunk_ids": [
+        "e7b3cede-96ff-1008-e397-b313fdd70dc5"
+      ],
+      "metadata": {
+        "source_page": 281,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Open the Models panel, right-click empty space, choose Add Group, create Architecture and Services, then drag each model into its group.",
+        "evidence": "Models panel, right-click empty space, Add Group, and make two groups,",
+        "synthetic": true,
+        "stratum": 26,
+        "chunk_index": 1254,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In Bonsai's clash checking, why might the results seem outdated after you edit the model?",
+      "relevant_chunk_ids": [
+        "94d426a0-fd49-35c2-f9b5-41f950ccf4a5"
+      ],
+      "metadata": {
+        "source_page": 294,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Because IfcClash reads files, not the open model, so you need to save and rerun the check.",
+        "evidence": "Save the model and run the check again. IfcClash reads files, not the open model.",
+        "synthetic": true,
+        "stratum": 27,
+        "chunk_index": 1313,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which fields can you edit after clicking the pencil on a highlighted BCF topic?",
+      "relevant_chunk_ids": [
+        "160cdac8-d7fd-b6e7-a858-b6cd3d75d24a"
+      ],
+      "metadata": {
+        "source_page": 298,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Description, Type, Status, Priority, Stage, Assigned To, and Due Date.",
+        "evidence": "The pencil on the highlighted topic makes it editable: Description, Type, Status, Priority, Stage, Assigned To and Due",
+        "synthetic": true,
+        "stratum": 28,
+        "chunk_index": 1328,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How does the example script verify wall volumes in IfcOpenShell, and what kind of elements does it loop over?",
+      "relevant_chunk_ids": [
+        "ccb9e605-4c14-f789-045c-173196a01cdd"
+      ],
+      "metadata": {
+        "source_page": 314,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It computes each wall’s geometry and compares its stored volume to the actual geometry, looping over all IfcWall elements.",
+        "evidence": "wall_volumes.py checks every wall's stored volume against its actual geometry:",
+        "synthetic": true,
+        "stratum": 29,
+        "chunk_index": 1399,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How can I compare two IFC files from different places, like two consultant issue files, and still have the match work after renumbering?",
+      "relevant_chunk_ids": [
+        "99765bb6-9cca-7def-bb12-c1f2f2edb660"
+      ],
+      "metadata": {
+        "source_page": 325,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Use IfcDiff; it compares by GlobalId, so renumbered files still match.",
+        "evidence": "To compare two IFC files from anywhere, such\nas two issues from a consultant, use IfcDiff.",
+        "synthetic": true,
+        "stratum": 30,
+        "chunk_index": 1446,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "After running Radiance Render, what output files does Bonsai create, and what do they represent?",
+      "relevant_chunk_ids": [
+        "caa6652f-e8e3-0585-54e4-bc9f8ed01f22"
+      ],
+      "metadata": {
+        "source_page": 329,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "It writes a high-dynamic-range radiance file and a screen-toned TIFF copy.",
+        "evidence": "Bonsai writes kmu-march.hdr, the high dynamic range result whose pixel values are physical radiance",
+        "synthetic": true,
+        "stratum": 31,
+        "chunk_index": 1467,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you change the selected level’s name or elevation in the spatial tree?",
+      "relevant_chunk_ids": [
+        "ab46d96e-5dde-ab93-cd11-e54ead915eee"
+      ],
+      "metadata": {
+        "source_page": 346,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Double-click the level’s name, long name, or elevation directly in the spatial tree.",
+        "evidence": "Double-click any of the three to change it here.",
+        "synthetic": true,
+        "stratum": 32,
+        "chunk_index": 1546,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the search panel, what does the Add Search Group button do, and how do multiple groups combine when you search?",
+      "relevant_chunk_ids": [
+        "648fcb5f-849d-9b4b-5d4f-50cb2cf651ab"
+      ],
+      "metadata": {
+        "source_page": 349,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "It adds a new group of filters, and different groups are combined with OR logic.",
+        "evidence": "Adds a group of filters. Elements must pass every filter in a group; a second",
+        "synthetic": true,
+        "stratum": 33,
+        "chunk_index": 1560,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does the Assign Scene Units control do when you’re setting project units?",
+      "relevant_chunk_ids": [
+        "38ddebe1-c7cd-4012-b977-9e1dcb42ba6c"
+      ],
+      "metadata": {
+        "source_page": 368,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It makes units from Blender’s scene unit settings and uses them as the project’s defaults.",
+        "evidence": "Makes units from Blender's scene unit settings and assigns them as the project's",
+        "synthetic": true,
+        "stratum": 34,
+        "chunk_index": 1635,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When setting up a projected coordinate reference system, how can you specify the model's rotation relative to the map, and what does the round button next to the rotation fields do?",
+      "relevant_chunk_ids": [
+        "5186fa56-0c67-bc42-399a-3eb920be245b"
+      ],
+      "metadata": {
+        "source_page": 370,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "You can enter the rotation as either an angle to grid north or as XAxis Abscissa and XAxis Ordinate; filling one fills the other, and the round button omits the rotation for a model aligned with grid north.",
+        "evidence": "The rotation can be given as an Angle to grid north, or as an\nXAxis Abscissa and XAxis Ordinate",
+        "synthetic": true,
+        "stratum": 35,
+        "chunk_index": 1646,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does the Assign IFC Class row do when you use it on selected objects, and what extra action happens if you Alt-click it?",
+      "relevant_chunk_ids": [
+        "07e30d01-3049-f4ee-99dc-b6bad84452b3"
+      ],
+      "metadata": {
+        "source_page": 383,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "It converts the selected objects into IFC elements of that class, using their mesh as the body geometry; Alt-click also turns Blender custom properties into a custom property set.",
+        "evidence": "Turns the selected objects into IFC elements of that class, with their mesh as the body geometry. ++alt++-click also turns",
+        "synthetic": true,
+        "stratum": 36,
+        "chunk_index": 1696,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do I make Bonsai recalculate quantity take-off values after I change an element’s shape?",
+      "relevant_chunk_ids": [
+        "cb25e665-157d-044e-a9f3-528d08afe0d7"
+      ],
+      "metadata": {
+        "source_page": 396,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Run Perform Quantity Take-off again, or use the take-off tools for the whole model in Costing and Scheduling › Quantity Take-off.",
+        "evidence": "click Perform Quantity Take-off again after changing an element, or use the take-off tools in Costing and Scheduling",
+        "synthetic": true,
+        "stratum": 37,
+        "chunk_index": 1757,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which Blender operator is used to add a structural boundary condition for a selected structural element?",
+      "relevant_chunk_ids": [
+        "91c4ebbf-c349-38fb-c7ec-e1b46d537a80"
+      ],
+      "metadata": {
+        "source_page": 413,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "bim.add_structural_boundary_condition",
+        "evidence": "Add Structural Boundary\nCondition (icon)\n—\nbim.add_structural_boundary_condition",
+        "synthetic": true,
+        "stratum": 38,
+        "chunk_index": 1821,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you refresh a space boundary from mesh geometry, and what has to be true about that mesh before you do it?",
+      "relevant_chunk_ids": [
+        "6606d08f-10bd-4c11-6ec3-603457139d32"
+      ],
+      "metadata": {
+        "source_page": 423,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Use the Update Boundary Geometry command, and the mesh has to lie on a single plane so it looks like a face or a face with holes.",
+        "evidence": "Update boundary connection geometry from mesh. Mesh must lie on a single plane.",
+        "synthetic": true,
+        "stratum": 39,
+        "chunk_index": 1862,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the wall connections panel, what does the connection icon indicate about which side of the relationship the wall is on?",
+      "relevant_chunk_ids": [
+        "7c0c4a71-c37e-68a9-01c8-e4518df07091"
+      ],
+      "metadata": {
+        "source_page": 427,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It shows whether the wall is the one connecting or the one being connected to.",
+        "evidence": "The icon shows which side of the connection this element is on",
+        "synthetic": true,
+        "stratum": 40,
+        "chunk_index": 1879,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When editing a material or its style in Bonsai, what does the panel show for the IFC fields being edited?",
+      "relevant_chunk_ids": [
+        "d3001644-6361-7358-78fe-ad57397dd85a"
+      ],
+      "metadata": {
+        "source_page": 445,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It lists the IFC attributes of the item being edited, each with its own field.",
+        "evidence": "While editing, the panel also lists the IFC attributes of what you're editing, each with its own field.",
+        "synthetic": true,
+        "stratum": 41,
+        "chunk_index": 1957,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Sheets panel, which button do you use to bring previously saved sheets back into the current IFC project?",
+      "relevant_chunk_ids": [
+        "005ea3f0-cda1-a82c-2ddc-59d6cf5f8ae7"
+      ],
+      "metadata": {
+        "source_page": 456,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Use the Load Sheets button.",
+        "evidence": "Load Sheets\n(icon)\nLoad the saved sheets in this IFC project",
+        "synthetic": true,
+        "stratum": 42,
+        "chunk_index": 2003,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which command do you use to exclude an automatic annotation reference from a drawing, and what does its tooltip say?",
+      "relevant_chunk_ids": [
+        "5fb68cdf-0da4-f645-e7d7-e937d6c70041"
+      ],
+      "metadata": {
+        "source_page": 464,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Use the Exclude annotation command; its tooltip says it excludes the automatic annotation reference from the drawing.",
+        "evidence": "Annotation (icon)\nExcludes the automatic annotation\nreference from the drawing",
+        "synthetic": true,
+        "stratum": 43,
+        "chunk_index": 2038,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which toolbar button in the Structural Analysis Model editing UI saves the changes you made to the model?",
+      "relevant_chunk_ids": [
+        "c7e9ba08-52cf-6605-6170-21e8bdd7f464"
+      ],
+      "metadata": {
+        "source_page": 483,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "The Edit Structural Analysis Model (tick) button saves the attributes.",
+        "evidence": "Edit Structural Analysis Model (tick)\nSaves the attributes",
+        "synthetic": true,
+        "stratum": 44,
+        "chunk_index": 2112,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you remove a status assignment from selected elements in the Status Filters tools?",
+      "relevant_chunk_ids": [
+        "fc829175-f585-6b57-7aa7-44d7b3fec486"
+      ],
+      "metadata": {
+        "source_page": 491,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Hold Alt and click the Assign Status operator.",
+        "evidence": "Alt+CLICK to unassign the",
+        "synthetic": true,
+        "stratum": 45,
+        "chunk_index": 2141,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Cost Schedule editor, what does the Linked CSV control let you do with the CSV file, and what can it show if no file is attached?",
+      "relevant_chunk_ids": [
+        "796ac0dc-48c7-efd2-2ce4-e2d41d7a5252"
+      ],
+      "metadata": {
+        "source_page": 502,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "It shows the CSV the schedule came from, with options to re-read or unlink it; otherwise it says no CSV file was found.",
+        "evidence": "The CSV file the schedule was imported from, with buttons to re-read it and to unlink it; or No CSV file found",
+        "synthetic": true,
+        "stratum": 46,
+        "chunk_index": 2187,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does the Get Product Cost button show for the selected object's quantity within a cost item?",
+      "relevant_chunk_ids": [
+        "82697220-24e9-ec2d-77b4-b08c0a9d014a"
+      ],
+      "metadata": {
+        "source_page": 511,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It shows the element’s share of the cost item, such as its area compared with the item’s total.",
+        "evidence": "The element's share of the item: here 53.44/566.21 m2",
+        "synthetic": true,
+        "stratum": 47,
+        "chunk_index": 2222,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the proposed property tool, what happens if you leave the property value blank or enter an empty string?",
+      "relevant_chunk_ids": [
+        "b878351d-7467-0526-1afb-f60df5dfa3c6"
+      ],
+      "metadata": {
+        "source_page": 523,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It creates a null property.",
+        "evidence": "or '' (empty value) to add a null property",
+        "synthetic": true,
+        "stratum": 48,
+        "chunk_index": 2267,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does the Purge Data tool do in Quality Control?",
+      "relevant_chunk_ids": [
+        "ab9bc688-de12-e161-bec8-ad25995d9b35"
+      ],
+      "metadata": {
+        "source_page": 536,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It removes data that nothing uses and merges duplicates.",
+        "evidence": "Removes data nothing uses, and merges duplicates.",
+        "synthetic": true,
+        "stratum": 49,
+        "chunk_index": 2321,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you write the current Blender mesh back into IFC for the selected objects, and what does that conversion do to material layer and profile sets?",
+      "relevant_chunk_ids": [
+        "19d947ff-13c9-9dba-6e0d-9bd78ea5e221"
+      ],
+      "metadata": {
+        "source_page": 543,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Use Manually Save Representation; it writes the selected objects’ current Blender meshes into IFC, and tessellation conversion removes material layer and profile sets.",
+        "evidence": "Writes the selected objects' current Blender meshes into IFC. Converting to a tessellation removes material layer and profile",
+        "synthetic": true,
+        "stratum": 50,
+        "chunk_index": 2352,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you load the BCF header IFC file into the current session, and what happens to the current IFC and BCF sessions afterward?",
+      "relevant_chunk_ids": [
+        "538a91d5-9388-8902-d986-0a8f71d8477b"
+      ],
+      "metadata": {
+        "source_page": 554,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Use the Load BCF Header IFC File command; it loads the extracted header IFC file into the session, but the current IFC and BCF sessions will not be saved and the BCF file will be reloaded if it exists on disk.",
+        "evidence": "Extract BCF Header IFC file and load it in current session. Warning. Current IFC and BCF sessions won't be saved,",
+        "synthetic": true,
+        "stratum": 51,
+        "chunk_index": 2395,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the beam controls table, what does the Axis setting determine?",
+      "relevant_chunk_ids": [
+        "9d21169b-ac37-ab72-58ef-e66c67be5c66"
+      ],
+      "metadata": {
+        "source_page": 575,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It sets where the profile sits on the beam’s line, meaning its cardinal point.",
+        "evidence": "Where the profile sits on the beam's line: its cardinal point",
+        "synthetic": true,
+        "stratum": 52,
+        "chunk_index": 2472,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which Bonsai command removes the selected elements from both the IFC file and the viewport, and what keyboard shortcut runs it?",
+      "relevant_chunk_ids": [
+        "25963f18-e8dc-15fb-d1d4-1f65166e07b0"
+      ],
+      "metadata": {
+        "source_page": 586,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "IFC Delete removes the selected elements from both the IFC file and the viewport, and the shortcut is X/Delete.",
+        "evidence": "Deletes the selected elements from the IFC file as well as the Viewport. ++x++",
+        "synthetic": true,
+        "stratum": 53,
+        "chunk_index": 2510,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which Bonsai command adds a BCF topic?",
+      "relevant_chunk_ids": [
+        "d72cc0a2-fc53-e62b-d24e-6b3378361dc8"
+      ],
+      "metadata": {
+        "source_page": 600,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "bim.add_bcf_topic",
+        "evidence": "Add BCF Topic\nbim.add_bcf_topic",
+        "synthetic": true,
+        "stratum": 54,
+        "chunk_index": 2563,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which Bonsai command do you use to turn on the mode for assigning constraints?",
+      "relevant_chunk_ids": [
+        "d31e50f5-0585-34b3-89af-f6ced4401d61"
+      ],
+      "metadata": {
+        "source_page": 609,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "bim.enable_assigning_constraint",
+        "evidence": "Enable Assigning Constraint\nbim.enable_assigning_constraint",
+        "synthetic": true,
+        "stratum": 55,
+        "chunk_index": 2590,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which Bonsai command lets you switch from Object mode to Item mode so you can edit IFC items?",
+      "relevant_chunk_ids": [
+        "3326f6eb-6a9f-2499-c2c0-bf21b6d581d0"
+      ],
+      "metadata": {
+        "source_page": 626,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "IFC Mode Set Object, which switches from Object to Item to Edit mode.",
+        "evidence": "Switch from Object to Item to Edit mode",
+        "synthetic": true,
+        "stratum": 56,
+        "chunk_index": 2649,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does the Resize To Storey operator do to an object's origin, position, and height relative to its storey?",
+      "relevant_chunk_ids": [
+        "0238f4b1-a06c-89ee-823c-b964fa699011"
+      ],
+      "metadata": {
+        "source_page": 635,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "It moves the object's origin to the bottom, places it at its storey elevation, and scales it to the storey height.",
+        "evidence": "Change object's origin to the bottom, move object to it's storey elevation and scale",
+        "synthetic": true,
+        "stratum": 57,
+        "chunk_index": 2679,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which Bonsai operator would you use to turn off editing for a resource’s quantity?",
+      "relevant_chunk_ids": [
+        "d75fcfe7-5106-4232-7b5f-7cd650752d01"
+      ],
+      "metadata": {
+        "source_page": 656,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "bim.disable_editing_resource_quantity",
+        "evidence": "Disable Editing Resource Quantity bim.disable_editing_resource_quantity",
+        "synthetic": true,
+        "stratum": 58,
+        "chunk_index": 2755,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In IfcTester, what does the Color Failed Entities action do to objects that pass or fail the checks?",
+      "relevant_chunk_ids": [
+        "47dfa78d-19e0-f058-457d-7d5c8a957a08"
+      ],
+      "metadata": {
+        "source_page": 671,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "It colors entities that fail every test red, and entities that fail only some tests yellow.",
+        "evidence": "Colors all entities red that failed each test and color all entities yellow that failed some tests",
+        "synthetic": true,
+        "stratum": 59,
+        "chunk_index": 2808,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    }
+  ],
+  "dropped": {
+    "copies_chunk_phrase": 2,
+    "evidence_not_in_chunk": 6
+  }
+}

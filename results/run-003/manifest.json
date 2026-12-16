@@ -1,0 +1,29 @@
+{
+  "run_id": "run-003",
+  "created": "2026-12-16T22:13:00+00:00",
+  "pdf_sha256": "4efcba7607a32004dd3296cf8b687b13b5c0bb83208eb2ebfbf4fad27dcd995c",
+  "parser": "pymupdf",
+  "qa_model": "gpt-5.4-mini",
+  "qa_prompt_version": "qa_v1",
+  "qa_sampler": "per_stratum_halves_v3",
+  "embedding_models": [
+    "text-embedding-3-small",
+    "text-embedding-3-large"
+  ],
+  "chunking_configs": [
+    "pymupdf_fixed_size_chunk_size256_overlap50",
+    "pymupdf_fixed_size_chunk_size512_overlap100",
+    "pymupdf_sentence_sent5_overlap1",
+    "pymupdf_semantic_maxtok300",
+    "pymupdf_structured_maxchars800"
+  ],
+  "hybrid_alpha": 0.7,
+  "k_values": [
+    1,
+    3,
+    5,
+    10,
+    20
+  ],
+  "notes": "sentence_engine=spacy; token_counter=tiktoken"
+}

@@ -126,3 +126,27 @@ MAP 0.896, NDCG@5 0.922.
   setups with MRR 0.90. The brief's primary metric is MRR. Re-run the loop with the brief's rule
   (D-PLAN.110): highest MRR among setups with Recall@5 >= 0.90. Still tune half only; the held-out
   half has not been run.
+
+### Iteration 7: run-003 with the brief's keep rule, and the held-out half (round 1 result)
+- **Date**: 2026-12-16
+- **Change**: Loop re-run with the brief's keep rule (D-PLAN.110), then the held-out half once.
+- **Result, tune half (report card)**: baseline `embed-3-small_sentence_5_1_hybrid` MRR 0.908,
+  Recall@5 0.933; structure-aware chunking 0.839 (dropped); context line 0.851 (dropped); RRF 0.851
+  (dropped); ms-marco reranker 0.866 (dropped); bge-reranker-base 0.916, Recall@5 0.967 (kept; the
+  MRR gain is about a fifth of a question, and each search goes from 3.5 ms to 1.3 s on CPU).
+- **Result, held-out half (the reported row, round 1)**: `embed-3-small_sentence_5_1_hybrid` +
+  `bge-reranker-base`: Recall@5 0.900 (met), MRR 0.807 (missed), MAP 0.807 (met), NDCG@5 0.823
+  (missed); MRR with one relevant chunk 0.782. Chapters slice (20 questions): Recall@5 1.00, MRR
+  0.91. Reference slice (10): Recall@5 0.70, MRR 0.61.
+- **All 60 questions (after the held-out run, for the report card only)**: the final setup Recall@5
+  0.933, MRR 0.862; the dropped structure-aware setup (`embed-3-large_structured_800_hybrid`)
+  Recall@5 0.983, MRR 0.911, NDCG@5 0.929, which its tune half (MRR 0.839) did not show. With 30
+  questions a half and a different question set per chunker, a setup's score moves by several
+  questions between halves; the round-1 choices rest on that noise.
+- **Diagnosis (tune half only, the guide's step 12)**: of the final setup's 4 tune misses, the top
+  result answers the question in at least one (the IFC header pencil: chapter 5 says it in other
+  words than the Reference), and partly in two more; one is a real miss (rank 7). The exact-quote
+  rule catches verbatim repeats but not the chapter-versus-Reference paraphrases, which dominate the
+  Reference slice.
+- **Decision**: MP3 does not meet the targets in round 1; this row stands as round 1's result and
+  the held-out half is not tuned on. Next round to be decided (D-PLAN.111).
