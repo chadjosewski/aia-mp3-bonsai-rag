@@ -47,7 +47,7 @@ class QASettings(BaseModel):
     workers: int = 4
     # "evidence_match": a question's relevant chunks are its source chunk plus every chunk of the same
     # configuration that contains its exact evidence quote (D-PLAN.108). "single_chunk": the source only.
-    relevance: str = "evidence_match"
+    relevance: str = "evidence_match"  # or "judged" (D-PLAN.111) or "single_chunk"
 
 
 class RetrievalSettings(BaseModel):
@@ -55,6 +55,16 @@ class RetrievalSettings(BaseModel):
     hybrid_alpha: float = 0.7  # weight of the vector score in hybrid retrieval
     hybrid_pool: int = 50  # candidates taken from each method before fusion
     keep_rule: str = "brief_mrr"  # "brief_mrr" (D-PLAN.110) or "guide_recall" (the search guide's rule)
+
+
+class JudgeSettings(BaseModel):
+    """Pooled relevance judging (D-PLAN.111). Model, key and endpoint default to [llm]'s."""
+
+    model: str = ""
+    prompt_version: str = "judge_v1"
+    pool_depth: int = 10  # per grid setup: chunks ranked above the source, or its top 10
+    workers: int = 4
+    spotcheck_n: int = 20
 
 
 class RerankSettings(BaseModel):
@@ -79,6 +89,7 @@ class Settings(BaseModel):
     qa: QASettings = Field(default_factory=QASettings)
     retrieval: RetrievalSettings = Field(default_factory=RetrievalSettings)
     rerank: RerankSettings = Field(default_factory=RerankSettings)
+    judge: JudgeSettings = Field(default_factory=JudgeSettings)
 
     @model_validator(mode="after")
     def _one_parser(self):

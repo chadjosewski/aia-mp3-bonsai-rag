@@ -198,7 +198,7 @@ class QAGenerator:
                      items=items, dropped=dropped)
 
 
-def relevant_sets(qa: QASet, chunks: list[Chunk], rule: str) -> list[set[str]]:
+def relevant_sets(qa: QASet, chunks: list[Chunk], rule: str, labels: dict | None = None) -> list[set[str]]:
     """Ground truth per question under a relevance rule.
 
     single_chunk: the chunk the question was generated from.
@@ -209,6 +209,18 @@ def relevant_sets(qa: QASet, chunks: list[Chunk], rule: str) -> list[set[str]]:
     """
     if rule == "single_chunk":
         return [set(i.relevant_chunk_ids) for i in qa.items]
+    if rule == "judged":
+        # evidence_match plus every pooled chunk the judge found to answer the question (D-PLAN.111)
+        base = relevant_sets(qa, chunks, "evidence_match")
+        if labels is None:
+            raise SystemExit("the 'judged' ground truth needs labels: run `mp3 label` first")
+        out = []
+        for i, (item, rel) in enumerate(zip(qa.items, base)):
+            lab = labels.get(str(i))
+            if lab is None or lab.get("question") != item.question:
+                raise SystemExit(f"no judge labels for question {item.question!r}: run `mp3 label` first")
+            out.append(rel | {cid for cid, v in lab["verdicts"].items() if v == "yes"})
+        return out
     if rule != "evidence_match":
         raise ValueError(f"unknown relevance rule {rule}")
     texts = [(c.id, _norm(c.text)) for c in chunks]

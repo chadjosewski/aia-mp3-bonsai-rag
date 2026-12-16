@@ -150,3 +150,17 @@ MAP 0.896, NDCG@5 0.922.
   Reference slice.
 - **Decision**: MP3 does not meet the targets in round 1; this row stands as round 1's result and
   the held-out half is not tuned on. Next round to be decided (D-PLAN.111).
+
+### Iteration 8: round 2 (run-004), planned
+- **Date**: 2026-12-16
+- **Change** (D-PLAN.111): fresh questions (seed 29), 100 per chunking configuration, alternating
+  into a tune half and a held-out half of 50; ground truth `judged`: the source chunk, every chunk
+  holding the exact evidence quote, and every pooled chunk an LLM judge (`gpt-5.4-mini`,
+  `judge_v1`) finds answers the question on its own. The pool is fixed before any decision: per
+  question, the chunks the five grid setups of its configuration rank above the source (or in their
+  top 10). The judge is blind to which candidate is the source (shuffled in as a control). Chad
+  spot-checks 20 tune-half verdicts blind before the loop. The loop, keep rule (D-PLAN.110) and
+  held-out-once rule are unchanged.
+- **Hypothesis**: Half the round-1 Reference misses were paraphrases of the answer elsewhere in the
+  book; judged labels score them as hits, and 50-question halves halve the noise of round 1.
+- **Pool size estimate** (from run-003's questions): 2.4 to 5.3 candidates per question.

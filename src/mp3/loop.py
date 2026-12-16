@@ -108,6 +108,33 @@ class Context:
         self.rerankers = rerankers or {}  # name -> Reranker (built lazily by the caller)
         self.cache = EmbeddingCache(settings.cache_dir)
         self._bm25, self._vec = {}, {}
+        self.labels = {}  # chunking -> {question: {"verdicts": {chunk_id: yes|partly|no}, ...}}
+        for name in sets:
+            path = self.run_dir / "labels" / f"{name}.json"
+            if path.exists():
+                self.labels[name] = json.loads(path.read_text(encoding="utf-8"))
+
+    def rank(self, st: Setup, idx: list[int], depth: int | None = None) -> tuple[list[list[str]], list[float]]:
+        """Rankings (chunk ids, best first) for the questions at positions idx, and time per query."""
+        _, chunks = self.sets[st.chunking]
+        qa = self.qa[st.chunking]
+        items = [qa.items[i] for i in idx]
+        qvecs = None
+        if st.embedding_model:
+            allv, _ = self.cache.embed(self.embedders[st.embedding_model], [it.question for it in qa.items])
+            qvecs = allv[idx]
+        r = self.retriever(st)
+        depth = depth or max(self.s.retrieval.k_values + [st.top_n])
+        text = {c.id: c.text for c in chunks}
+        rankings, times = [], []
+        for j, it in enumerate(items):
+            t0 = time.perf_counter()
+            hits = r.search(it.question, depth if not st.reranker else st.top_n, None if qvecs is None else qvecs[j])
+            if st.reranker:
+                hits = self.rerankers[st.reranker].rerank(it.question, [(cid, text[cid]) for cid, _ in hits])
+            times.append(time.perf_counter() - t0)
+            rankings.append([cid for cid, _ in hits])
+        return rankings, times
 
     def questions(self, chunking: str, half: str):
         items = self.qa[chunking].items
@@ -146,27 +173,12 @@ class Context:
         idx = self.questions(st.chunking, half)
         items = [qa.items[i] for i in idx]
         rule = self.s.qa.relevance
-        rel_all = relevant_sets(qa, chunks, rule)
+        rel_all = relevant_sets(qa, chunks, rule, self.labels.get(st.chunking))
         one_all = relevant_sets(qa, chunks, "single_chunk")
         relevant, single = [rel_all[i] for i in idx], [one_all[i] for i in idx]
-        questions = [it.question for it in items]
-        qvecs = None
-        if st.embedding_model:
-            allv, _ = self.cache.embed(self.embedders[st.embedding_model], [it.question for it in qa.items])
-            qvecs = allv[idx]
-        r = self.retriever(st)
-        depth = max(self.s.retrieval.k_values + [st.top_n])
-        text = {c.id: c.text for c in chunks}
-        rankings, times = [], []
-        for j, q in enumerate(questions):
-            t0 = time.perf_counter()
-            hits = r.search(q, depth if not st.reranker else st.top_n, None if qvecs is None else qvecs[j])
-            if st.reranker:
-                hits = self.rerankers[st.reranker].rerank(q, [(cid, text[cid]) for cid, _ in hits])
-            times.append(time.perf_counter() - t0)
-            rankings.append([cid for cid, _ in hits])
+        rankings, times = self.rank(st, idx)
         ks = self.s.retrieval.k_values
-        alt = rule == "evidence_match"
+        alt = rule in ("evidence_match", "judged")
         m = Metrics(**evaluate(zip(rankings, relevant), ks, alternatives=alt), avg_retrieval_time=float(np.mean(times)))
         m1 = Metrics(**evaluate(zip(rankings, single), ks), avg_retrieval_time=float(np.mean(times)))
         slices = {}
