@@ -1,0 +1,1220 @@
+{
+ "0": {
+  "question": "Why does Bonsai treat the IFC file itself as the model instead of just seeing it as an export file?",
+  "source": "257a6ec0-fc69-bc40-b90d-3c93f1a8acb0",
+  "source_verdict": "yes",
+  "verdicts": {
+   "66fe0ceb-1c77-fe8d-cf97-e70c52e5699b": "no",
+   "f7ad791f-bb44-f81f-03d8-858804fccb40": "partly",
+   "ea84c474-8bf4-adb8-5e32-2cdeba081883": "no",
+   "e1813749-93ee-3f6a-4ff0-9cc7ace82493": "yes",
+   "f404ec97-20cc-9b54-5882-36aa1f9f32aa": "no",
+   "01888006-ed8d-3e7f-73c7-f237eaa280ec": "no",
+   "53a3f24a-4fdc-98a3-7a84-99849378e51d": "partly",
+   "75ea91e2-0f01-260c-a530-c1f78006d7ea": "no",
+   "2090da5e-37fe-ef80-53b3-75b11f346327": "no",
+   "ab643065-c620-cc78-f2af-2718dbf75e4d": "yes",
+   "b914268f-67d1-85ee-1909-0553040c003e": "no",
+   "80911fb4-46f5-7695-1aa8-10b8e233ca21": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "1": {
+  "question": "How do you save a Bonsai project to a cloud location instead of locally?",
+  "source": "2c558714-94a8-9372-7518-da7051e64de3",
+  "source_verdict": "yes",
+  "verdicts": {
+   "b2f4042a-0f64-339f-084b-a61ba43b1311": "no",
+   "fcb065e3-ee66-910c-5278-cf6b98f56a47": "no",
+   "cc8b6c62-f0aa-7203-d3da-bedc254f8a51": "no",
+   "7d3b3bb0-1fde-9fc0-d9c7-feb729ad0ecc": "no",
+   "f7ad791f-bb44-f81f-03d8-858804fccb40": "no",
+   "f404ec97-20cc-9b54-5882-36aa1f9f32aa": "no",
+   "9d70712a-3a3e-a632-08c3-7bcd47e999d1": "no",
+   "071661b3-558a-edef-d125-791b61b9f0fa": "no",
+   "9b7c8001-d03c-1372-73d2-e135838d9576": "no",
+   "e59d035b-2ab2-418e-9704-6bf7b50a753f": "no",
+   "7a96c8ec-b32f-72ae-0253-30a72e3a315b": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "2": {
+  "question": "How do you inspect the volume of selected BIM elements in Blender, and what does the Viewer report?",
+  "source": "2e6bc50d-bd1c-b261-1b6f-8764d8c45cfb",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "3": {
+  "question": "How do you set up the Autodesk cloud connector in the Viewer so it can work with Autodesk Docs or Forma?",
+  "source": "5929f90f-baf9-7574-ff0a-45950c8c5d6b",
+  "source_verdict": "yes",
+  "verdicts": {
+   "0ab66b78-d1a8-0190-300d-0313d67da9ab": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "4": {
+  "question": "How can I make Bonsai remind me to save my IFC file every ten minutes while I'm learning?",
+  "source": "e3106e6e-4f72-37c6-9990-d94458cf296b",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "5": {
+  "question": "How do you get Bonsai to show the size of a stair flight with a box and its three axis dimensions?",
+  "source": "4c1cfec5-5102-2814-e1dc-31a8f25edbd5",
+  "source_verdict": "yes",
+  "verdicts": {
+   "bf553b2a-762a-cdd9-10bf-7879fa32a2d7": "no",
+   "e8e26cb4-2b60-33ed-260c-13f855db6806": "no",
+   "46639f11-df4d-3f09-5d7c-41cb16a566f4": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "6": {
+  "question": "When working on IFC data in Blender, what does Ctrl+N do, and what options appear in the menu Bonsai opens?",
+  "source": "b53ee8d5-d1b8-329b-ddca-083ef5fb8ead",
+  "source_verdict": "yes",
+  "verdicts": {
+   "9b426c9d-0551-bf52-d05f-4cc532bd1788": "no",
+   "488ecada-e15b-95e5-7518-474a27944096": "no",
+   "24fc89f2-b7fc-fb12-d879-35f21e6c2f05": "no",
+   "53a3f24a-4fdc-98a3-7a84-99849378e51d": "no",
+   "3d5b8c1e-6023-b888-aa9b-a68190dee7ad": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "7": {
+  "question": "In Bonsai\u2019s Quality and Coordination sub-tab, which panel is used for running quick model checks and low-level inspection tools like IFC Tester and Diff?",
+  "source": "7c7566bf-4389-0fda-685d-f95d5b2c3b1e",
+  "source_verdict": "yes",
+  "verdicts": {
+   "9e76bc47-1aea-3f83-df2a-7ebbf386e7a7": "no",
+   "beedd889-4d94-1ca5-2deb-39b55e5866e0": "partly",
+   "fd958558-e99d-8a9e-45a0-64c26cd03dea": "no",
+   "e4970cb4-49a5-b598-d691-08e602926582": "no",
+   "7d921a24-0da1-0f56-36e4-c337435c0622": "no",
+   "aff23c86-f902-8c22-cd6b-61f400e74166": "no",
+   "2c832c66-7ef5-ad61-a02d-82097c2ee97f": "yes",
+   "b33f7f01-5c0f-63cd-c1de-40f0fb4c485e": "no",
+   "c8e75159-196d-719e-c9e7-053ff4463a8b": "partly",
+   "f0fbf30c-08cc-3384-a96d-acf4603d5494": "partly",
+   "9afd0354-9619-da0c-921d-cdbc43ae6d32": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "8": {
+  "question": "How do you move, rotate, or scale an object precisely in Blender while working with Bonsai?",
+  "source": "3c97171c-16eb-74e5-b129-290b9c54d006",
+  "source_verdict": "yes",
+  "verdicts": {
+   "7ef588ce-bade-92e6-e9d3-e76b17b1b114": "no"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "9": {
+  "question": "How do you make the clip box fit everything in a single storey or building in Bonsai?",
+  "source": "70d2c5aa-d009-fc73-74d1-15deffe215b7",
+  "source_verdict": "yes",
+  "verdicts": {
+   "4e7381e4-0530-d96e-a8b9-2a86e546b774": "yes"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "10": {
+  "question": "Where in Project Overview do you open the spatial decomposition view, and what does it contain?",
+  "source": "a34dd95c-ddff-26b4-ab8c-6a3e75809836",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "11": {
+  "question": "How do you give an object an IFC class and set its name to C-01 in the Object Attributes panel?",
+  "source": "008deb8b-4f5c-581d-8feb-0dbaad0fd331",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "12": {
+  "question": "Why should I avoid using the online IFC viewer for a client\u2019s model?",
+  "source": "1d93ee27-fbc8-5e93-5069-aa305ad7b001",
+  "source_verdict": "yes",
+  "verdicts": {
+   "b2f4042a-0f64-339f-084b-a61ba43b1311": "no",
+   "f404ec97-20cc-9b54-5882-36aa1f9f32aa": "yes"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "13": {
+  "question": "If I change the default length unit in the units settings, does Bonsai convert the model values or just change how they\u2019re labeled?",
+  "source": "6176090b-673c-fc2c-88aa-268764a0b5eb",
+  "source_verdict": "yes",
+  "verdicts": {
+   "eaced1ca-ad6a-c2e8-905f-38af14942df2": "no",
+   "55b740d2-ca0b-77ba-c032-c5c26b547631": "no",
+   "ec6b22c8-4d15-f33d-6993-c65fc182dbe2": "no",
+   "1103b12d-2a1e-85dd-b20c-e3ba6045e0f8": "yes",
+   "1d2ff848-18ce-e6db-321b-070b1135297f": "no",
+   "f9c6465d-2dd0-9035-9156-a22675f93130": "no",
+   "cd112e67-b5cc-92f7-01d5-24674f197fcf": "no",
+   "fe8b0c14-2c10-31ca-ed11-e1751dc13d5a": "partly",
+   "859d7eb5-9af9-34c2-16b0-28cd4ba04b00": "partly",
+   "95ef32f6-a9c3-7070-9919-24f093b29e06": "partly",
+   "b0c78abf-8e2d-2416-198d-08c9f21c49ea": "no",
+   "62ee75f4-c6a5-8dcc-4624-48f044ef3362": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "14": {
+  "question": "How do you enter aggregate mode so you can edit the parts of one assembly without affecting anything else?",
+  "source": "67e3f1b7-4afe-465a-381c-0404237724f7",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "15": {
+  "question": "How do you nest an element inside a host in the Object Information panel?",
+  "source": "02ad1051-c181-384a-d353-deea35f4f73d",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "16": {
+  "question": "In the Georeferencing Control, what option is the only one available for georeferencing in IFC4?",
+  "source": "90d1b0b0-63bf-646b-2691-0d4cb2f803ba",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "17": {
+  "question": "If you receive an IFC2X3 model that is not georeferenced, what should you verify before linking it to your own project?",
+  "source": "b75fbbbc-5c29-b4d2-1a1a-928476d10dc5",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "18": {
+  "question": "In Bonsai, how is a wall\u2019s thickness represented in IFC instead of being set directly on the wall object?",
+  "source": "d5d133d3-1f70-1ba9-fb73-b8d99cf7819c",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "19": {
+  "question": "How do you copy the four ground-floor walls to Levels 1 and 2 so they keep the same position relative to each storey?",
+  "source": "2a0a39ab-4aa3-26b2-d125-8c7e417d29a2",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "20": {
+  "question": "In Bonsai, how are columns and beams represented differently from walls and slabs, and what does their type store?",
+  "source": "9f9cfe1b-65e4-e7ca-6bf6-2c9ffcff6d90",
+  "source_verdict": "yes",
+  "verdicts": {
+   "eae37412-d389-a563-cd69-aeac9d507e86": "no",
+   "84895a97-b8ed-bfb5-3714-e82a08be5ff2": "no",
+   "c6f5c179-cbd6-26da-7679-721068dddc9d": "no",
+   "02abe379-b99a-8f92-e15f-670543b8beb7": "no",
+   "9227f4d5-a9f1-04b0-b38d-2d26ca028ca8": "partly",
+   "9846f927-109e-cd8a-25c6-6436a4a75f21": "no"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "21": {
+  "question": "How do you set up the BE-300x500 beam\u2019s properties and place it in the model?",
+  "source": "27bac887-21f1-be41-c990-970688f0c3dd",
+  "source_verdict": "yes",
+  "verdicts": {
+   "cc838568-2bd7-0323-883d-1ad0f095dbad": "partly",
+   "7de03251-6ba1-c4cc-cbda-64b9f74a7c36": "no",
+   "02abe379-b99a-8f92-e15f-670543b8beb7": "no",
+   "aa67ad31-52e7-8da1-689a-b8610345d3bd": "partly"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "22": {
+  "question": "What does the Apply Void tool do when you have both a wall and a door or window selected?",
+  "source": "3331e3b3-608a-d65c-e989-1efc31a17c97",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "23": {
+  "question": "In the stair settings, what does the tread run control, and what is its default value?",
+  "source": "e1a2d5bc-5c25-d904-8238-e844a8362b03",
+  "source_verdict": "yes",
+  "verdicts": {
+   "2fdeacff-b20a-407c-c2d2-067e343029fc": "no",
+   "3a3acdcb-f208-2b1c-327d-477d3e2990f0": "no",
+   "b4e81813-69dd-4b89-8d2a-955171915a71": "no",
+   "bf553b2a-762a-cdd9-10bf-7879fa32a2d7": "yes",
+   "cf106668-4513-b829-34fa-053dca3aa1a8": "partly"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "24": {
+  "question": "In object materials, what DirectionSense should the covering have so the finish builds upward from the storey?",
+  "source": "7873bd6a-aa0a-d09b-1483-c703d053e1ac",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "25": {
+  "question": "How are the spaces named and numbered in the example, and what naming convention does it follow?",
+  "source": "ff5a134b-10f0-81fa-ff82-77cfb3c61d95",
+  "source_verdict": "yes",
+  "verdicts": {
+   "d47185d0-a7c2-f91e-f479-5debb3e0650c": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "26": {
+  "question": "How do you run a quantity take-off for a wall or slab, and what happens if nothing is selected first?",
+  "source": "51205a58-bc1c-a39e-4137-ce1394fc475d",
+  "source_verdict": "yes",
+  "verdicts": {
+   "96540d14-5486-372e-3b6b-4de4a3666188": "partly",
+   "0cddcd21-0f57-712d-4929-10895a826e5b": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "27": {
+  "question": "Why does the Booleans plus button stay greyed out, or show a warning that at least two objects are required?",
+  "source": "f597f7a7-5dd8-eafc-2902-eaab88e52f45",
+  "source_verdict": "yes",
+  "verdicts": {
+   "1354769d-f74e-da35-9c4f-73f592f951e2": "partly",
+   "61baf4fb-7f70-be03-cd16-9d44eee68aeb": "no",
+   "78240968-cf5e-6235-c4ae-fc87031807ca": "no",
+   "1dd86834-3718-acf2-a0c5-722becf2edab": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "28": {
+  "question": "In Quality Control\u2019s Purge Data tools, what does the option for unused openings in selected objects remove?",
+  "source": "28d522c1-30b3-b22a-986b-f23bb81e0578",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "29": {
+  "question": "Where can you add property sets if a property applies to just one layer or profile instead of the whole material?",
+  "source": "fb275cbc-366b-b290-7547-70b5d721e55c",
+  "source_verdict": "yes",
+  "verdicts": {
+   "11fef40a-69c8-83d4-ec2b-2974e9578543": "yes",
+   "13eae59b-5d5e-d869-6f05-9f2635c70533": "no",
+   "3cb3c262-7de8-35b7-792f-0c3eb28497d7": "yes",
+   "54f0b954-bf7f-ed88-c764-86c9a463a12e": "partly"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "30": {
+  "question": "When adding properties in Bonsai, how does it decide what data type to store based on what you enter?",
+  "source": "4fb0c3c9-f72b-5c6e-6a2d-472e7e798a06",
+  "source_verdict": "yes",
+  "verdicts": {
+   "c6fb9331-d40f-31b1-0523-fc7cef1ca978": "no",
+   "ab643065-c620-cc78-f2af-2718dbf75e4d": "no",
+   "c58a3750-7c08-1c75-32e9-928b7d835feb": "yes",
+   "06c94e2f-e4ca-775a-d7eb-232f1423859f": "no",
+   "f57613ea-da0a-78ac-35d0-d9c151f4a4fe": "no",
+   "2853a0b4-ac71-eb48-950f-0eabb1b4e491": "yes",
+   "c6f5c179-cbd6-26da-7679-721068dddc9d": "no",
+   "447d12e1-5284-7ce9-8e45-d65aed225341": "no",
+   "e687642e-0e2a-65f0-7d5c-f911ff3ea1a8": "no",
+   "f7f7abe1-91ae-270b-c027-b054bc58cc7c": "no",
+   "25bc6301-749e-16f8-4305-98f5ae3b9937": "no",
+   "28903c3d-be09-ab84-9d70-0437d32f65bf": "no"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "31": {
+  "question": "Why doesn\u2019t a wall property set show up when I\u2019m working on a slab, and what should I check if my custom template is missing?",
+  "source": "dd1e8db7-919f-d2e1-7fd6-b06468830609",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "32": {
+  "question": "How do you set up a search group to find the wall whose fire rating is REI 120 in the 23-classification.ifc file?",
+  "source": "fe0910b4-18a7-6dc5-f856-6c52be606864",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "33": {
+  "question": "When using the bulk editor, what should you verify about each new row before applying the changes?",
+  "source": "495af120-07bb-db64-6e10-9f6534efd5e7",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "34": {
+  "question": "Why might Bonsai say that 11 elements were changed when I only selected 10 in the bulk editor?",
+  "source": "f4872362-32e1-8bb2-e60c-f3f88d858680",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "35": {
+  "question": "How do you create a south-facing elevation drawing for the reference building, and what camera placement and size should you use?",
+  "source": "787db3d3-d35c-efc1-ff5e-c3b8fa793d7c",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "36": {
+  "question": "If an SVG drawing keeps opening in the wrong application, how can I change which program Bonsai uses to open .svg files?",
+  "source": "4deca325-6b41-a585-3b16-f1ef4b59b0d7",
+  "source_verdict": "yes",
+  "verdicts": {
+   "13a88c32-97b8-8409-a2ef-78c7ef59ab85": "yes",
+   "bd0b76cb-9a42-45f9-4e63-a6b2317145c2": "partly",
+   "3e879388-4570-d553-01c1-3094a0619874": "no",
+   "df2dcb1e-33d4-ca2b-f6cd-6278d65276bb": "yes",
+   "f9cde959-4800-3218-37bd-feb0e17c8c1f": "yes",
+   "2256330b-b1d1-6b35-20e3-a038a3e12b92": "partly",
+   "7a96c8ec-b32f-72ae-0253-30a72e3a315b": "no",
+   "c3c8ed79-52df-0773-b16d-2d24c211b323": "no",
+   "842193d8-d133-bd9e-6c38-097cea543d2d": "partly",
+   "0fb32aa2-b4a2-3cb7-a3c0-8005cec4c24c": "yes"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "37": {
+  "question": "How can I switch new drawings to the office CSS standard without changing each drawing's EPset_Drawing settings manually?",
+  "source": "4f7b1952-eec3-6a5d-8a99-27a4b56231fa",
+  "source_verdict": "yes",
+  "verdicts": {
+   "196769b4-5645-c526-6a35-c03b66ff17fc": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "38": {
+  "question": "Why might a drawing stay unchanged after I edit its stylesheet, and what should I verify about the stylesheet path?",
+  "source": "1fb82aed-17ef-4d0c-b2a8-b08dbc6e4695",
+  "source_verdict": "yes",
+  "verdicts": {
+   "4f7b1952-eec3-6a5d-8a99-27a4b56231fa": "partly",
+   "caafe871-fdd4-a2dc-86cf-eeed077f85db": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "39": {
+  "question": "How do you export the mixed door and window schedule in Spreadsheet Import/Export, and what IFC property pattern is used for fire ratings?",
+  "source": "7668eb11-7e01-39bf-af97-9b377b171030",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "40": {
+  "question": "How should the quantity settings be imported from the repository file for these measurements?",
+  "source": "15dfcc83-df1e-9292-a765-74ce552c38c8",
+  "source_verdict": "yes",
+  "verdicts": {
+   "bce5a75d-7695-14d8-93ad-9fd726c95808": "no",
+   "106d2bdd-872a-adb1-e262-1d8768143a97": "no",
+   "352e0367-e68d-7493-29bb-f91721f54358": "no",
+   "456abff5-fdc2-0d89-2bdd-038e8616e97a": "no",
+   "31a2793d-d85a-af10-0b51-02b56b02001f": "no",
+   "fb481d29-ed97-f27a-5a8d-feb0214151a8": "no",
+   "daea528d-3445-6009-fa40-55205efd399a": "no",
+   "cbd5de55-609f-415e-6d01-f5bf5ad1ec97": "no",
+   "eb2cf5d6-9081-0f63-bda0-50dc502da90e": "no",
+   "e59d035b-2ab2-418e-9704-6bf7b50a753f": "no"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "41": {
+  "question": "How do you turn a CSV into a linked cost schedule in Bonsai instead of creating a rate library?",
+  "source": "01ce1692-d5f0-cecf-712f-24da0353f77d",
+  "source_verdict": "yes",
+  "verdicts": {
+   "56480c3e-c69b-8294-8a00-ba3bda8052ae": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "42": {
+  "question": "How do you set up the masonry crew in Construction Scheduling so it contains both the bricklayers and the material, and what predefined type should the labour resource use?",
+  "source": "ff5797f7-0d52-9c56-91e7-95a1b59a4e20",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "43": {
+  "question": "How do you create a 4D snapshot of the model for a specific date in the Animation Tools panel?",
+  "source": "7cae22d0-7054-6f14-fb26-aca6b0c71079",
+  "source_verdict": "yes",
+  "verdicts": {
+   "21ccc028-6ed6-0e65-d1b8-2cf046ba25c0": "partly"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "44": {
+  "question": "Why might the load case show up empty after I add activities, and how do I fix the missing link to the analysis model?",
+  "source": "dc3ab1b2-09cd-f0c2-ec94-7336a159ad73",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "45": {
+  "question": "How do you set the location for a solar access or shadow study when the site doesn\u2019t already have latitude and longitude in Bonsai?",
+  "source": "74b99225-4cdf-87be-4de8-cac93187aac7",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "46": {
+  "question": "How do you set the flow direction for a duct port and propagate it along the connected path in Bonsai?",
+  "source": "a093dcb0-a184-85a2-ce90-c198a879143d",
+  "source_verdict": "yes",
+  "verdicts": {
+   "b5ef9666-df1c-53de-c634-30457ee8d604": "partly",
+   "af3354b2-00fb-9fc2-aadb-980df66a9136": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "47": {
+  "question": "In the COBie export workflow, what kinds of maintainable items are included, and which common structural elements are left out?",
+  "source": "c9da35cd-d852-cbe0-670e-9411858f508f",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "48": {
+  "question": "How do you set the project origin and organize the loaded models into groups in the Models panel?",
+  "source": "36394df7-ce58-b3ab-e8fc-a3d88cd1d09a",
+  "source_verdict": "yes",
+  "verdicts": {
+   "7c9f691f-4a86-8a4b-7a36-ad9b470c7f06": "no"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "49": {
+  "question": "When planning to merge models, what should each discipline do with its spatial elements\u2019 GlobalIds?",
+  "source": "edebffab-97c3-553d-a06c-4b9330e03a24",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "50": {
+  "question": "In the clash set settings, what does the \"Check All\" option do, and when does it apply?",
+  "source": "136bbf83-1aef-68f0-fca2-859626fc6f14",
+  "source_verdict": "yes",
+  "verdicts": {
+   "26ca003b-2dee-0a77-c8cf-e0ccc2853696": "no",
+   "0089b198-cf85-1b34-0eb0-625cf9b307b7": "no",
+   "21d65e59-84bb-fa40-3cf1-a683b942729f": "no",
+   "bbd1e3f4-1a7a-dcbe-8672-793ae204a64a": "no",
+   "50dcf836-d8e1-6669-9644-c5691a2f5125": "no",
+   "b7ff0bfd-c8a2-9097-2fd5-cc28a8474644": "no",
+   "05de372d-c4aa-0d71-e809-51b3e8aaf1bf": "no",
+   "17e92c86-df54-de52-8725-0a6526b5cbb6": "no",
+   "ad4fa787-9467-04d1-3824-1de7724e1308": "no",
+   "0b8f547d-b2f0-8229-7e50-c101c58e32a4": "no",
+   "a3e112f9-2aee-6b0a-9fa6-3818845cc73e": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "51": {
+  "question": "How do you turn the lone clash topic in the loaded BCF project into an actionable issue, and what title and description should you enter?",
+  "source": "7de03251-6ba1-c4cc-cbda-64b9f74a7c36",
+  "source_verdict": "yes",
+  "verdicts": {
+   "3bc931a7-0583-e07c-2df1-9fed44cfcaa2": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "52": {
+  "question": "How should I handle a Bonsai reference model if I need to use it in other software like Revit or Archicad, and what IFC version should I send?",
+  "source": "ea84c474-8bf4-adb8-5e32-2cdeba081883",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "53": {
+  "question": "Where does the window U-value in the CSV come from when reporting windows from the IFC file?",
+  "source": "2c253831-cd39-c166-5e91-5c5314897265",
+  "source_verdict": "yes",
+  "verdicts": {
+   "aca3ef19-3efa-7121-e210-abc193ad0ef0": "yes",
+   "35d9e5b7-173a-4d22-652c-8cf3900b594c": "partly"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "54": {
+  "question": "How does the script avoid creating duplicate KMU_Daylight property sets when it is run more than once?",
+  "source": "75591aad-ab11-5b85-a014-540276256452",
+  "source_verdict": "yes",
+  "verdicts": {
+   "b8fcd6a8-2561-b586-1bf0-5e10e907a358": "partly",
+   "7acf29d1-ab30-0748-5b91-fa12cd9e5375": "no",
+   "064866a4-0feb-1c32-06dd-aade245150e3": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "55": {
+  "question": "How does Bonsai turn a function\u2019s type hints into UI controls, and what happens with a `Literal[\"A\", \"B\"]` hint?",
+  "source": "686d474b-4c38-b8c7-60d0-ae0bacbcde6d",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "56": {
+  "question": "What do you need to set up before running the solar render so the sky matches the intended location, date, and time?",
+  "source": "fa1f35a2-0902-4141-56ab-2f6d4989aae5",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "57": {
+  "question": "How do you link an external Blender material file to the IFC style and keep the relative path when saving it?",
+  "source": "e6618591-d6fa-004a-8356-2e515be59cba",
+  "source_verdict": "yes",
+  "verdicts": {
+   "655510ac-66aa-7635-64e9-07a5809459f3": "partly"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "58": {
+  "question": "In the advanced IFC project open panel, what does the Filter Mode setting control before loading project elements?",
+  "source": "932c646c-35b0-fb23-e8be-0c0b26af7667",
+  "source_verdict": "yes",
+  "verdicts": {
+   "488ecada-e15b-95e5-7518-474a27944096": "no",
+   "54c83839-f4d0-260d-7e53-f133e994d3f5": "yes",
+   "9125bbe5-e11b-ecbb-4b8c-0ebd2109a121": "partly",
+   "088b2259-7c6c-3a08-2126-ccc326be7bcb": "no",
+   "4ea5dac4-ab27-7959-1289-bc1cdb3450c0": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "59": {
+  "question": "In the Search panel, what does the control that selects by GUID do?",
+  "source": "c57bd1ef-9ec9-af68-cca3-2c45a51ffc29",
+  "source_verdict": "yes",
+  "verdicts": {
+   "6c4f38d3-c404-8caf-3c7b-ac4e357485aa": "yes"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "60": {
+  "question": "In the Project Library panel, what are the available library choices for the Library file control?",
+  "source": "f8fe6533-0a54-d221-83e2-1599475cafe9",
+  "source_verdict": "yes",
+  "verdicts": {
+   "46f77579-bc0a-b93f-bf2d-84d05d1ca9b9": "no",
+   "92a151a6-27c3-845d-c106-851226010b5a": "no",
+   "c9e46d5d-da43-ff61-1d1e-d9444da48855": "no",
+   "2933c703-5069-fe0d-18d5-7c9207a33004": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "61": {
+  "question": "Where does Bonsai store property set templates so they can be loaded when a project opens?",
+  "source": "3dc876f4-3371-fef4-4ffc-a69c84425750",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "62": {
+  "question": "What setting lets you choose whether a property template uses a specific primary measure type?",
+  "source": "11ecb0a2-4851-4792-fa53-f4f34999512a",
+  "source_verdict": "yes",
+  "verdicts": {
+   "495af120-07bb-db64-6e10-9f6534efd5e7": "no",
+   "052ffec0-2896-3346-240f-cba682c792e8": "no",
+   "89b0e910-ce7c-4fc2-0f0e-17a3c87763ac": "no",
+   "e6fa12ee-7315-d04e-68ec-20a63fdbc2dc": "no"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "63": {
+  "question": "Which operator is used to remove an IfcApplication in the Applications panel, and what safety restriction applies?",
+  "source": "e9c0cce0-0877-6d1e-5b19-d377db4c4a58",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "64": {
+  "question": "If I\u2019ve modeled a mesh in Blender and it isn\u2019t an IFC object yet, how do I turn it into an IFC element and give it the mesh as its body geometry?",
+  "source": "8103bfb5-7536-d380-4f4f-4bd8ec8e5cfb",
+  "source_verdict": "yes",
+  "verdicts": {
+   "c200cd9b-e61b-37a2-75b8-d2f6ded45a95": "no",
+   "e89e6d43-ac33-9c36-85d9-caead5b62bb6": "yes"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "65": {
+  "question": "In the Properties panel, how do you copy one property's value to all currently selected elements?",
+  "source": "2853a0b4-ac71-eb48-950f-0eabb1b4e491",
+  "source_verdict": "yes",
+  "verdicts": {
+   "f64051bd-f57a-56d0-c927-c75530e70574": "no",
+   "7867bb84-58b0-db4e-121b-e7d96a6b8a77": "no",
+   "7885e914-e014-4ea0-1151-0e1f584363d4": "no",
+   "236f9971-cd27-017f-4df1-4d7657a64ec0": "partly"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "66": {
+  "question": "Where can I see the classification codes that are assigned directly to an element in Blender, and are the codes on its type shown there too?",
+  "source": "d531998d-5b31-a302-c159-51b4ed8d4888",
+  "source_verdict": "yes",
+  "verdicts": {
+   "d29b79c7-5552-cc4c-9949-1d5d638b40b8": "no",
+   "2dbc56b2-1a6c-966e-65af-41ae37389094": "no",
+   "cbab467e-7a6c-1e7a-6324-ed803955b5d6": "no",
+   "97aa132d-ce84-381e-d265-3419a1cf70a2": "yes",
+   "ef1e7a0e-2031-e4d0-dab8-0eb42974043b": "no",
+   "f99f82c9-51b7-952f-d01b-49849b0b784a": "no",
+   "554855df-92ac-945b-2771-42bedb682a3b": "no",
+   "5ec79a46-fdd8-b673-3534-1f11022cfabd": "no"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "67": {
+  "question": "How do you select every element in a group, including any nested groups, from the group list?",
+  "source": "73400023-8fd5-51b7-99a5-c37a3ef0adb2",
+  "source_verdict": "yes",
+  "verdicts": {
+   "ef692c61-9049-e422-1f9e-e2b5eede98c6": "yes",
+   "5783e6a4-5857-8277-0335-508fac2ac0dd": "no",
+   "90a57919-4d0e-9857-3670-1ab5d6a831a4": "no",
+   "02ef5129-c2f0-01a0-ad9a-48932bc73354": "no",
+   "8a439490-e852-3abe-b9d0-bd1f0092e6e3": "yes",
+   "28526b58-5b18-2698-40eb-871216d11569": "no",
+   "a0b222e8-3228-c82b-b650-7d950289ae47": "partly"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "68": {
+  "question": "How do you write a moved object's new position back into the IFC file in Bonsai?",
+  "source": "211487ff-edf9-03c3-b85c-81c6d0d02d60",
+  "source_verdict": "yes",
+  "verdicts": {
+   "c6f5c179-cbd6-26da-7679-721068dddc9d": "partly",
+   "e1813749-93ee-3f6a-4ff0-9cc7ace82493": "no",
+   "ea84c474-8bf4-adb8-5e32-2cdeba081883": "no",
+   "6f72cc38-d6ee-dccb-c72e-2cb3e998a444": "no",
+   "57a46cef-f91e-e1ea-68df-226eec7c7c81": "partly",
+   "66fe0ceb-1c77-fe8d-cf97-e70c52e5699b": "no",
+   "03872bac-d56a-9d1b-321e-81d0d4b31791": "no",
+   "f7ad791f-bb44-f81f-03d8-858804fccb40": "no",
+   "75ea91e2-0f01-260c-a530-c1f78006d7ea": "no",
+   "7ef588ce-bade-92e6-e9d3-e76b17b1b114": "no",
+   "53a3f24a-4fdc-98a3-7a84-99849378e51d": "no",
+   "759c1bd5-0fdc-bbe4-ed68-3a60b32bbf94": "no",
+   "bdbadef4-ed66-56a0-623c-4dfe69de4035": "no"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "69": {
+  "question": "How do you refresh a space boundary\u2019s geometry from the mesh, and what kind of mesh is required for it?",
+  "source": "8d7b1533-6568-7424-10b4-93affd667219",
+  "source_verdict": "yes",
+  "verdicts": {
+   "27f5d9fd-1a95-e1a4-cb22-b347fff0d4b5": "no",
+   "aace2fe1-91fe-162b-8318-9d85e9520e88": "no",
+   "10006f10-475b-85c1-9cb0-2799e02386e4": "no",
+   "3f5e00d5-0f02-d92a-b9e3-f195e92aa281": "yes",
+   "add16992-a0c8-4c0f-2e41-0602aca74394": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "70": {
+  "question": "In the stair settings, which control lets you give the first and last treads their own widths instead of using the standard tread run?",
+  "source": "cf106668-4513-b829-34fa-053dca3aa1a8",
+  "source_verdict": "yes",
+  "verdicts": {
+   "05d49589-aef8-4e11-2c4b-3a0b05123784": "yes"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "71": {
+  "question": "Which Bonsai control do I use to add a parametric roof to the currently active IFC object?",
+  "source": "51435789-f22e-2275-0388-d353711f502b",
+  "source_verdict": "yes",
+  "verdicts": {
+   "94ef058f-6680-84bd-a7ba-724a1efd0725": "yes"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "72": {
+  "question": "In the style controls, what does the Save UV To Style button do?",
+  "source": "af3690e9-133f-78f0-6de1-4db26c22e3b9",
+  "source_verdict": "yes",
+  "verdicts": {
+   "d2508a0f-7491-be93-270f-4518f398a30d": "yes",
+   "c114c7dc-63f1-4e6c-30cb-9341977c3516": "yes",
+   "cfef8294-5470-b078-b830-2d97f1b6b120": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "73": {
+  "question": "In the Named Profiles list, what does the Users count tell you about a highlighted profile?",
+  "source": "0f79adf8-b813-9181-024e-1e1c07af569a",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "74": {
+  "question": "What message appears in the panel if the active scene camera is not a Bonsai drawing camera?",
+  "source": "4617202c-4ab6-017f-25cb-03a9ebf34dc9",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "75": {
+  "question": "In the Services and Systems flow controls for a control element, what is this tool used to connect to the flow element it manages?",
+  "source": "eeee2537-175c-9ade-cb0f-889412df8053",
+  "source_verdict": "yes",
+  "verdicts": {
+   "b5ef9666-df1c-53de-c634-30457ee8d604": "yes"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "76": {
+  "question": "How do you use the Pick button to set location coordinates for the sun controls?",
+  "source": "1775e727-0b33-59a3-5744-396a85da25f4",
+  "source_verdict": "yes",
+  "verdicts": {
+   "5a785131-ce65-fbf8-d6d1-fdf3094b96f6": "yes"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "77": {
+  "question": "Where do you set the structural boundary condition for an individual connection, rather than using the shared library of support conditions?",
+  "source": "86352b85-9e3e-b177-32ae-b9b72f518f24",
+  "source_verdict": "yes",
+  "verdicts": {
+   "08302fa8-1c10-fd1f-597a-7d580b9f2453": "yes",
+   "57659363-90c2-b91f-df48-ef073991a953": "partly",
+   "9c0d3df6-d6f6-a206-3ce1-2eb1614be423": "partly",
+   "ce739e31-6af6-ee79-4f97-6480f5762c7a": "no",
+   "24f63f2d-c7c5-9704-b737-c6b69b553395": "no",
+   "1246f014-8114-9025-c856-3fb2acad497f": "partly",
+   "0e6694aa-28de-f4f1-d540-7f1a9f6220f5": "partly",
+   "2e455435-795f-7151-2875-1daeddcbd0a1": "yes"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "78": {
+  "question": "In the resources list, how do you create a subcontract resource that sits at the top level rather than inside another resource?",
+  "source": "eb3562e4-289f-8e10-fff1-5e2f47a7d8a5",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "79": {
+  "question": "How do you copy a property set so it is only linked to the selected objects instead of remaining shared?",
+  "source": "df3a6250-fffe-7fca-749e-3a1f4d354938",
+  "source_verdict": "yes",
+  "verdicts": {
+   "0c5442f7-5b57-6c85-eeca-aea9d9c10d3e": "yes",
+   "de4d04ff-790c-e570-1a25-9b4c60e6653c": "no",
+   "dbd6b7af-1bf1-6b46-aae9-881f029ea15e": "yes",
+   "3cb3c262-7de8-35b7-792f-0c3eb28497d7": "no",
+   "be22f60f-b742-2066-0b5c-83256367c5e9": "yes",
+   "5f30304b-366f-b39d-4b58-87e5303af419": "yes",
+   "b387f3a8-978c-21f7-0f0a-71badc3b7020": "yes",
+   "236f9971-cd27-017f-4df1-4d7657a64ec0": "no",
+   "b0c3a1df-9ee6-1892-9748-13fb85977c8b": "partly",
+   "b2bde7f4-c333-beca-c0a6-c650ee0e2968": "no",
+   "131315d3-d218-02be-cd7b-905291a5cd7e": "yes",
+   "1376b516-43bf-9bba-1d08-a3d8f4d69c6c": "yes"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "80": {
+  "question": "How do you create a work schedule by bringing in task data from a CSV file?",
+  "source": "03eb5eac-0856-5533-3e9a-a75e0e338e59",
+  "source_verdict": "yes",
+  "verdicts": {
+   "94f3275c-f68a-5459-c66d-5cf4c8896445": "yes",
+   "5ce3ed31-a38e-d55e-6b25-2b7eac76ba89": "no",
+   "148c8965-b885-ddf6-9de9-ffea7b4d5e81": "partly",
+   "1ef48016-aa72-85cf-82f4-a66bb17f0459": "no",
+   "cbd5de55-609f-415e-6d01-f5bf5ad1ec97": "no",
+   "755af70e-1f17-a121-f5b3-e14ab5a63f8b": "no",
+   "2090da5e-37fe-ef80-53b3-75b11f346327": "no",
+   "cbd91617-fe2c-bcea-7ae5-8d06da187739": "no",
+   "cdc20dba-b247-3701-e027-c7f3e9579d22": "yes",
+   "bce5a75d-7695-14d8-93ad-9fd726c95808": "no",
+   "fb3001a6-89f7-9c4e-31bb-1bf353546d0a": "no",
+   "f278caa2-1e68-984c-5432-ea9e995a830c": "yes",
+   "20759a75-ece7-b693-a806-6bf2e893fd95": "no",
+   "28fd121c-b8b4-4c96-bf81-ffd31f063c76": "no",
+   "e53f0f7c-5521-8f13-e1a6-ae3dd1eacf9c": "no",
+   "92c438b7-fc1c-cff4-b3f0-aaa53063b7a6": "no",
+   "66fe0ceb-1c77-fe8d-cf97-e70c52e5699b": "partly",
+   "4a13c7d0-4cf5-ed05-3f8b-8a73c37f8d08": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "81": {
+  "question": "What schedule field tells you the date when the actual progress values were recorded?",
+  "source": "b584210a-df6c-4dbb-7359-eb508282ca6c",
+  "source_verdict": "yes",
+  "verdicts": {
+   "03eb5eac-0856-5533-3e9a-a75e0e338e59": "no",
+   "58ca52ec-229f-d190-6f37-a1b3a139ee1f": "yes"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "82": {
+  "question": "Which recurrence options are available when adding a time period in the BIM panel?",
+  "source": "47449349-ac4c-33fb-5df7-2a81660ba0d7",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "83": {
+  "question": "How do you find the Blender objects that match a specific Brick Global ID in the Brick viewer?",
+  "source": "092e81d0-60d1-40ab-a927-6e06c1e227e6",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "84": {
+  "question": "In the IFC Tester panel, what does turning on the \"Generate HTML report\" option do?",
+  "source": "2c832c66-7ef5-ad61-a02d-82097c2ee97f",
+  "source_verdict": "yes",
+  "verdicts": {
+   "932c646c-35b0-fb23-e8be-0c0b26af7667": "no",
+   "a9707d96-9bea-fa1b-b619-4c92577f301a": "no",
+   "5dba40ce-c0ea-56d0-f9fd-29530c7de4b4": "yes",
+   "1ee0c7fb-e4d1-f79f-cfd0-6bc0b4b1ec17": "no",
+   "b33f7f01-5c0f-63cd-c1de-40f0fb4c485e": "no",
+   "f0fbf30c-08cc-3384-a96d-acf4603d5494": "no",
+   "5264c846-06e1-3e1d-54c4-be876354e92c": "no",
+   "844dd04f-d5ec-1a3e-48b1-7591e4d0d43b": "yes"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "85": {
+  "question": "In Smart Clash Manager, what does grouping nearby clashes achieve when many clashes occur along one duct?",
+  "source": "21d65e59-84bb-fa40-3cf1-a683b942729f",
+  "source_verdict": "yes",
+  "verdicts": {
+   "34c557a2-5cfd-0058-e717-2a95143699dc": "yes",
+   "05de372d-c4aa-0d71-e809-51b3e8aaf1bf": "yes",
+   "dd13271f-6eca-4f8a-d162-cd4487f2555f": "yes",
+   "0b8f547d-b2f0-8229-7e50-c101c58e32a4": "partly",
+   "bbd1e3f4-1a7a-dcbe-8672-793ae204a64a": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "86": {
+  "question": "In Bonsai, what does Spreadsheet Import/Export do, and what is it used for in Chapters 30 and 31?",
+  "source": "c1f47535-aebc-b560-3baf-b58ae4d79673",
+  "source_verdict": "yes",
+  "verdicts": {
+   "115bf220-1181-a2c2-05f1-bfb90085da98": "no",
+   "66fe0ceb-1c77-fe8d-cf97-e70c52e5699b": "no",
+   "afb1d8fb-0156-c192-5868-66e2ace95d7f": "no",
+   "92c438b7-fc1c-cff4-b3f0-aaa53063b7a6": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "87": {
+  "question": "How do you add a temporary section cutaway in Bonsai, and what does it use as the cutting plane?",
+  "source": "958dab74-3c4b-2815-9a49-b7176227b75c",
+  "source_verdict": "yes",
+  "verdicts": {
+   "3ef06b74-e52b-dc2e-3fae-232319b77b2d": "no",
+   "06c79511-5063-0341-a199-98326f8fa7bd": "no",
+   "00464815-ee3a-e084-1380-505981d6bc58": "partly"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "88": {
+  "question": "How do I connect two MEP elements in Bonsai, and what does that command do?",
+  "source": "4bed3d55-de1a-a780-1d9b-2ca5c5542e40",
+  "source_verdict": "yes",
+  "verdicts": {
+   "e249790b-fdeb-65b7-5122-962ab2816522": "yes",
+   "b0dcce33-d625-36c4-c6c1-5bca42c13126": "no",
+   "90b8f0c4-f983-eed3-6fd8-66ceffb9ba23": "yes",
+   "47725261-4297-e693-e0b6-c28360a9799a": "no",
+   "143a46cb-e9d7-dcd7-dbe5-7bad6304f4a4": "no",
+   "addc380b-c36e-f65f-847d-881032cab8b9": "yes",
+   "19761aae-1e36-ae40-b128-f66d9cb349df": "no"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "89": {
+  "question": "How do you make a linked model element disappear in the view, and what extra click hides the rest of its model?",
+  "source": "a717e9e2-9da6-43ca-8844-227655f40782",
+  "source_verdict": "yes",
+  "verdicts": {
+   "115713ac-47ec-cd33-8391-70cdf08784f8": "no",
+   "22e7cb58-aa82-45fa-0e34-455e664ea403": "no",
+   "7c9f691f-4a86-8a4b-7a36-ad9b470c7f06": "no",
+   "b3a24742-8c92-1818-4fc7-e05dd03ca583": "no",
+   "0810efb7-bbbb-d7fd-42e0-b629083cefdf": "no",
+   "1d90e634-8bfb-9c18-1e41-b67aed02234e": "no",
+   "1b7d6836-8c0e-2b10-c535-3309938e3f6a": "yes",
+   "eb41c2d2-d049-d85d-1804-9900d06cc8da": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "90": {
+  "question": "Which menu item should you use to create a new IFC project from scratch with metric meters as the project units?",
+  "source": "f4fa7e99-674d-a58a-ccf4-adcb6af8045e",
+  "source_verdict": "yes",
+  "verdicts": {
+   "3d5b8c1e-6023-b888-aa9b-a68190dee7ad": "yes",
+   "11e64e26-210d-052c-5584-d909c320bbe7": "yes"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "91": {
+  "question": "How do I make Bonsai handle .ifc files from the desktop, and what does that action do?",
+  "source": "851fe790-f0e6-000e-a784-cc5a2f9ea83c",
+  "source_verdict": "yes",
+  "verdicts": {
+   "9d70712a-3a3e-a632-08c3-7bcd47e999d1": "no",
+   "257a6ec0-fc69-bc40-b90d-3c93f1a8acb0": "no",
+   "ee96c9c8-384e-f581-e005-9351f981d2df": "no",
+   "7a96c8ec-b32f-72ae-0253-30a72e3a315b": "yes",
+   "9b426c9d-0551-bf52-d05f-4cc532bd1788": "no",
+   "e1813749-93ee-3f6a-4ff0-9cc7ace82493": "no",
+   "9a7cf344-d90f-9dc4-75d0-de9a64089a83": "partly",
+   "ded7a51c-5514-0803-d7a7-c9c7bb4c5aee": "no",
+   "488ecada-e15b-95e5-7518-474a27944096": "no",
+   "53a3f24a-4fdc-98a3-7a84-99849378e51d": "no",
+   "03872bac-d56a-9d1b-321e-81d0d4b31791": "no",
+   "cb237598-8aa8-c0fe-8a1d-21c145552642": "no",
+   "66fe0ceb-1c77-fe8d-cf97-e70c52e5699b": "no",
+   "d380892d-6e80-4038-5819-0887227c4a1b": "no",
+   "f7ad791f-bb44-f81f-03d8-858804fccb40": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "92": {
+  "question": "How do you quickly run a clash check without choosing a file to save first?",
+  "source": "8a74b95d-19ce-b345-86ba-b8907e3dfa0a",
+  "source_verdict": "yes",
+  "verdicts": {
+   "bbd1e3f4-1a7a-dcbe-8672-793ae204a64a": "no",
+   "05de372d-c4aa-0d71-e809-51b3e8aaf1bf": "no",
+   "1b10d489-0d79-483c-008c-faf3974f848b": "yes",
+   "3bc931a7-0583-e07c-2df1-9fed44cfcaa2": "no"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "93": {
+  "question": "How do I bring a cost schedule into Bonsai from a CSV file?",
+  "source": "168367df-691e-a7a6-a728-e8ea2e73f052",
+  "source_verdict": "yes",
+  "verdicts": {
+   "99a6d7ae-db76-d297-a49a-31193497225e": "no",
+   "115bf220-1181-a2c2-05f1-bfb90085da98": "no",
+   "e53f0f7c-5521-8f13-e1a6-ae3dd1eacf9c": "partly",
+   "8a2b7d15-caf8-054d-ad54-e6706991475d": "no",
+   "01ce1692-d5f0-cecf-712f-24da0353f77d": "yes",
+   "cbd91617-fe2c-bcea-7ae5-8d06da187739": "no",
+   "7f2952ff-24ab-a715-8f24-a360d7c52571": "yes",
+   "cbd5de55-609f-415e-6d01-f5bf5ad1ec97": "no",
+   "dbae9c01-6dca-9c5f-82cd-d5286ae4373b": "no",
+   "e87b5f6b-e159-a1e6-47a8-aacc168645d7": "partly",
+   "92c438b7-fc1c-cff4-b3f0-aaa53063b7a6": "no",
+   "fb3001a6-89f7-9c4e-31bb-1bf353546d0a": "partly",
+   "66fe0ceb-1c77-fe8d-cf97-e70c52e5699b": "yes",
+   "9e44d0ec-9e9a-b335-34e2-1a36ce81a1fc": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "94": {
+  "question": "What does the Update Representation operator do when writing selected objects\u2019 representations back to IFC, and what side effect can happen if it converts them to tessellation?",
+  "source": "e237c60b-6e7f-3102-6541-7051ca69d1e1",
+  "source_verdict": "yes",
+  "verdicts": {
+   "f5949668-315c-dd83-7b6f-796da5753a38": "yes",
+   "0d47d111-152e-a983-345a-438960752e0c": "yes",
+   "a6c40ed3-b83b-d1af-3498-c194aaaefddb": "yes",
+   "847c47ae-69a6-d710-a021-aef157ae6206": "no"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "95": {
+  "question": "How do I shift the Sun Path display so it lines up with the 3D cursor in Bonsai?",
+  "source": "b53dc730-911d-a289-7817-f32fd040bf44",
+  "source_verdict": "yes",
+  "verdicts": {
+   "c0852d1d-017b-56b5-4cf3-7ec875e1d960": "no",
+   "4e6d687d-2cd7-bf2b-d1f0-6a7fc860415e": "no",
+   "f2475892-605d-b018-d923-2ebf95cdd2ba": "no",
+   "ad0bb9de-93b2-8a80-461e-c8b8ccefb6ae": "no",
+   "ef474817-5880-0bfd-0515-facaa883c268": "no",
+   "1a4a567b-2c4f-5aed-c586-55d0c78f3b62": "no",
+   "1775e727-0b33-59a3-5744-396a85da25f4": "yes",
+   "87554ca2-2d96-d7ea-6133-1c597f45720a": "no",
+   "74b99225-4cdf-87be-4de8-cac93187aac7": "no",
+   "a5c0fb44-43da-10b9-6c1c-e21827d166a9": "yes",
+   "e0992991-81e4-3e26-11f1-30572b721ac1": "no",
+   "ac395daa-2f95-91e2-736c-8c8c7e68672b": "no",
+   "5a785131-ce65-fbf8-d6d1-fdf3094b96f6": "no",
+   "d0b38600-0c31-59b3-b8d4-dfe5bce73064": "no"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "96": {
+  "question": "Which Bonsai operator do I use to round off the corner where two walls meet, and what does it do?",
+  "source": "5983ee24-01ab-031e-4ecc-ef5fb33f33bb",
+  "source_verdict": "yes",
+  "verdicts": {
+   "19761aae-1e36-ae40-b128-f66d9cb349df": "no",
+   "9bbcb324-d7ad-8382-6a53-ae94f0d6013e": "no",
+   "e70c53b9-084f-d842-8b5a-713b3056ca07": "no",
+   "72e43887-146e-b05c-f16a-0e4ddc4a0367": "partly",
+   "e0992991-81e4-3e26-11f1-30572b721ac1": "no",
+   "06c79511-5063-0341-a199-98326f8fa7bd": "no",
+   "2ae957ff-b767-d476-3339-a086274a3718": "no",
+   "78240968-cf5e-6235-c4ae-fc87031807ca": "no",
+   "51b00a26-9170-75bc-e7a1-6f849d2b96e1": "partly",
+   "922fb47b-a43c-387d-8992-f486c1a1a40b": "no",
+   "33ac3a65-5e44-a4e9-ed41-7c152de767ca": "partly",
+   "6e901127-0b95-3637-98a0-15c114dee85a": "partly",
+   "cd416033-d114-13a8-e4e3-1a52a3d3edb6": "no",
+   "180a2813-15eb-648c-e268-6f1280f73f5b": "no",
+   "6ff757bc-69c1-9d79-c9e5-4364c9dc1670": "no",
+   "b0dcce33-d625-36c4-c6c1-5bca42c13126": "partly"
+  },
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "97": {
+  "question": "How do you append a library element without reusing materials, profiles, or styles with the same name?",
+  "source": "2efb6d85-5ba4-9b20-81fd-56ca9125e378",
+  "source_verdict": "yes",
+  "verdicts": {
+   "81e976f8-471a-84b4-59b9-ff46928aa3b1": "yes",
+   "c66b6652-d223-d35a-d6f3-269b3691eb1d": "no",
+   "1b007ead-f2cb-f07b-840b-c7aea2e4c8fc": "yes"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "98": {
+  "question": "Which command lets you enable editing for work schedule attributes in Bonsai?",
+  "source": "beb71f73-b2e8-469c-b8cf-39797f8c0268",
+  "source_verdict": "yes",
+  "verdicts": {},
+  "half": "tune",
+  "judge": "gpt-5.4-mini:judge_v1"
+ },
+ "99": {
+  "question": "How do you update all style entries in the IFC file to match the current style type?",
+  "source": "c166e024-fbc9-d883-8f4a-47a1e88c981e",
+  "source_verdict": "yes",
+  "verdicts": {
+   "69cc9cf8-7d72-8920-8ec4-db13a2601a35": "no",
+   "39a8b38c-354c-a3e9-fa4c-628be243edf9": "yes",
+   "bf61b3a6-b37b-f0aa-bf2f-a383887adc19": "yes"
+  },
+  "half": "heldout",
+  "judge": "gpt-5.4-mini:judge_v1"
+ }
+}
