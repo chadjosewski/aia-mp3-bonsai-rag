@@ -1,0 +1,410 @@
+﻿id,question,reference_answer,passage,your_verdict
+1,"If the same property set is shared by several elements, what happens when you change it on one of them?","It updates that property set for every linked element, not only the active one.","If you've selected a type, this
+reads Type Properties.
+Inherited Type Properties, with a chain icon: sets on the element's type, which
+apply to every occurrence. You can't remove them from here. Change them on the
+type.
+Each set's box has these controls:
+Control
+What it does
+Triangle
+Expands or collapses the set
+A number (only
+on shared sets)
+How many elements share this exact set. Changing a shared set changes it for all
+of them. Click the number to give the selected elements their own copy first
+(Unshare",
+2,"How do I connect two MEP elements in Bonsai, and what does that command do?",It connects the two selected elements using their nearest ports and adjusts them.,"Bonsai
+shortens the segments, inserts a 90° bend, and connects the bend's ports to both of
+them. It also creates a fitting type, Bend, that later bends reuse.
+Element
+Length
+East run
+12.50 m
+Bend
+90°, 400 × 200
+South run
+5.50 m
+The Duct Tool has more for editing a run: Extend (Shift+E) to the 3D cursor, Add
+Transition between two sizes, Add Bend, and Add Obstruction for a cap.",
+3,How do you use the offset tool to move selected objects in relation to their reference line?,Use the Offset Walls tool to offset selected objects from their reference line.,"Wall Edit Tools in full
+Select a wall and the Wall Tool's settings change to Wall Edit Tools. The same tools
+work in the tool header, and each has a shortcut that works with the pointer over the
+Viewport.
+Parameter Adjustments. Change a value and click the refresh button beside it to
+apply it to the selected walls:
+Setting
+What it changes
+Height
+The walls' height
+Length
+The walls' length, measured from their start
+Slope
+How far the walls lean
+Offset
+Which face lies on the reference line: Exterior, Centreline or Interior
+Operations:
+Operation
+Shortcut
+What it does
+Extend
+Shift+E
+Extends or shortens the wall to the 3D cursor
+Extend Height
+Ctrl+E
+Extends the wall's height to the 3D cursor's height
+Trim
+Shift+T
+Joins two selected walls at a corner
+Unjoin Walls
+Shift+U
+Removes the joins from the selected walls
+Merge
+Shift+M
+Merges two walls in line into one.",
+4,Which Bonsai command do you use to bring resource data in from a CSV file?,bim.import_resources,"Import resources from
+a .csv file
+Load Resources
+bim.load_resources
+—
+Remove Resource
+bim.remove_resource
+—
+Remove Resource
+Quantity
+bim.remove_resource_quantity
+—
+Remove Usage
+Constraint
+bim.remove_usage_constraint
+—
+Unassign
+Resource
+bim.unassign_resource
+Unassign resource from
+the selected objects
+root
+Label
+Identifier
+Tooltip
+Add
+Element
+bim.add_element
+Add an IFC physical product, construction type, and
+more
+Assign IFC
+Class
+bim.assign_class
+Assign the IFC Class to the selected non-ifc objects.",
+5,Which Bonsai operator is used to visualise a work schedule date range?,bim.visualise_work_schedule_date_range,"Let Bonsai work it out
+Back in Resources, with Bricklayers highlighted, click the calculator beside
+Schedule Work (Calculate Resource Work). Bonsai adds up the NetSideArea of
+the task's four walls (175.4 m2) and divides by the rate: 175.4 ÷ 20 = about 8.8
+days of work.
+Set Schedule Usage to 2: two gangs of bricklayers.
+In Task ICOM, click the calculator beside Resources (Calculate Task
+Duration). Bonsai divides each labour or equipment resource's work by its usage
+and takes the longest: 8.8 ÷ 2 = 4.4 days, rounded up to whole days, 5.
+Click Re-calculate Schedule to move the dates (Chapter 33). A40 now finishes a
+week earlier, and so does everything after it on the critical path.
+A working day is 8 hours unless the schedule's Pset_WorkControlCommon.WorkDayDuration
+says otherwise.",
+6,"In the schedule controls, what does the Unassigned button do?",It selects every element no cost item counts.,"Schedule tools: Export spreadsheet (CSV, XLSX or ODS to a folder), Generate
+spreadsheet browser (opens the schedule in Bonsai's web interface in your
+browser), Assigned (selects every element the schedule counts) and Unassigned
+(selects every element no cost item counts).
+Settings: Project Currency shows the currency, with an X to remove it, or No
+currency set with a currency drop-down (or Custom and an ISO 4217 code) and
++. Schedule Columns adds named columns: each column is a category, so an
+item can carry a separate value per column, such as Labour and Material.
+3.
+•
+•
+•
+
+Cost Item Tools.",
+7,Which Bonsai command is used to assign an object as an aggregate to selected IFC elements?,bim.aggregate_assign_object,"with IFC-
+aware versions. Over the 3D Viewport, in Object Mode:
+Key
+In Bonsai
+G
+IFC Move. Behaves like Blender's G, and also picks up every part of an
+assembly, so a stair moves with its railings
+Shift+D
+IFC Duplicate: copies the selected elements as new IFC elements, each with
+a new GlobalId, then moves them
+Alt+D
+IFC Duplicate Linked: copies that share their shape with the original
+Ctrl+Shift+D
+IFC Duplicate and Move Linked Aggregate: copies a whole assembly so
+that the copies stay linked to it
+1.
+2.
+3.",
+8,"What does the Update Representation operator do when writing selected objects’ representations back to IFC, and what side effect can happen if it converts them to tessellation?","It writes the selected objects’ representations to IFC, and tessellation conversion also removes material layer/profile set assignments.","Converting
+to tesellation will also unassign
+material layer/profile sets. A star in
+the operator name indicates that
+active object representation in IFC
+is not yet synced with Blender.
+ALT+CLICK to apply openings to
+the mesh
+bim.update_representation
+Convert To
+Rectangle
+Extrusion
+Write selected objects
+representations to IFC. Converting
+to tesellation will also unassign
+material layer/profile sets. A star in
+the operator name indicates that
+active object representation in IFC
+is not yet synced with Blender.
+ALT+CLICK to apply openings to
+the mesh
+bim.update_representation
+Convert To Circle
+Extrusion
+Write selected objects
+representations to IFC. Converting
+to tesellation will also unassign
+material layer/profile sets. A star in
+the operator name indicates that
+active object representation in IFC
+is not yet synced with Blender.
+ALT+CLICK to apply openings to
+the mesh
+bim.update_representation
+bim.update_representation
+
+Button
+Tooltip
+Operator
+Convert To
+Arbitrary
+Extrusion
+Write selected objects
+representations to IFC. Converting
+to tesellation will also unassign
+material layer/profile sets. A star in
+the operator name indicates that
+active object representation in IFC
+is not yet synced with Blender.",
+9,Which Bonsai command is used to assign an object as an aggregate to selected IFC elements?,bim.aggregate_assign_object,"an element that should become a part of this one. Also
+assigned straight away
+3
+Assign Object To
+Aggregation (tick)
+Does the same as picking, for the field you've filled. Greyed out
+until one is
+4
+Cancel (X)
+Leaves the aggregate as it was
+Buttons and settings
+Button
+Tooltip
+Operator
+Assign Object To
+Aggregation
+Assign object as an aggregate to the selected
+IFC elements. If called from Object
+Aggregates UI, then either 'Relating Whole'
+or 'Related Part' must be provided. If called
+directly, active object",
+10,Why should I avoid using the online IFC viewer for a client’s model?,"Because it uploads the file to the viewer’s server, so the model is not kept local.","Bonsai Web
+is for them. As announced on bonsaibim.org, it's meant to:
+Open IFC models in the browser, with nothing to install and no plug-ins, on
+desktops, tablets and phones.
+Let people orbit, pan and inspect a model: the basics of looking, not editing.
+Share by link. Send someone a web address and they see the model.
+Keep the model on the reader's computer. The page says models are read on
+the reader's own device, in the browser, and never uploaded.
+That last point matters for professional work. Most free web viewers upload your file to
+someone else's server first, which is why Chapter 6 warns against using one for a
+client's model. A viewer that reads the file on your own device doesn't have that
+problem.
+How it works
+Bonsai Web is the Viewer's engine compiled for the browser. The code is in the
+IfcOpenShell repository beside the Viewer's, and the 0.9.0post1 source shows how the
+pieces fit:
+WebAssembly. The same C++ viewport as the desktop Viewer is compiled to
+WebAssembly, a format browsers run at close to native speed. That's how it can
+read a model on your device instead of on a server.
+WebGPU.",
+11,Which Bonsai recipe moves Revit classifications from occurrences to their types?,FixRevitClassificationCodeTypes,"the ones you want. Each ticked property
+then gets a field below the list, a drop-down if the bSDD gives allowed values. Fill
+them in.
+Click Add bSDD Properties. Bonsai adds the values to the property sets the
+bSDD names, creating each set if the element doesn't have it yet.
+1.
+2.
+3.
+4.
+1.
+2.
+◦
+◦
+3.
+4.
+
+The classification panels in full
+Classifications (project setup)
+Project Overview › Project Setup › Classifications manages the classification systems in
+the project. Its Source drop-down chooses where a new",
+12,How can I make a container the default one that new elements will be placed in?,Use Set Default Container to mark it as the default container for new elements.,"none is set, it says
+Warning: No Default Container
+Refresh (circling
+arrows)
+Reloads the container list, if it's out of date
+Class drop-down and +
+Adds a new spatial element inside the active container, such as a storey
+inside a building. It asks for a name
+Set Default
+Makes the active container the default for new elements
+Object icon (Select
+Container)
+Selects the container itself in the Viewport. Shift-click adds it to the
+selection, Alt-click removes it
+X (Delete Container)
+Deletes the active container.",
+13,How do you use the offset tool to move selected objects in relation to their reference line?,Use the Offset Walls tool to offset selected objects from their reference line.,"Each segment keeps its label, and the angle at the corner is shown:
+•
+•
+1.
+2.
+3.
+4.
+5.
+1.
+
+Steer the line while you measure or draw
+These keys work in the Measure tool and in every tool that draws a polyline: walls,
+slabs and profiles (Chapter 12).
+Key
+What it does
+X, Y, Z
+Locks the next segment to that axis. Press the key again to unlock. The Wall and
+Slab tools have X and Y only
+Shift+X,
+Shift+Y,
+Shift+Z
+Draws on the plane at right angles to that axis, through the last point: Shift+Z for
+a horizontal plane at that height, Shift+X or Shift+Y for a vertical one.",
+14,What options does the New IFC Project tool give you when starting a project in Bonsai?,"It can start a project from a template such as metric, imperial, a demo building, or the New Project Wizard.","Project
+The same, with millimetres
+New Imperial (ft)
+Project
+The same, with feet
+New Demo
+Project
+An IFC4 project in millimetres, started from Bonsai's demo template, which
+comes with ready-made types to model with
+New Project
+Wizard
+Starts a fresh session",
+15,"If the render stops working after restarting Blender, what should you do before trying again?",Export the geometry for simulation first.,"trivial, but it fixes a surprising number of first-run
+problems.
+1.
+2.
+3.
+1.
+
+Check the Blender version. Bonsai 0.9.0post1 needs Blender 5.1 or 5.2. A
+newer or older Blender may refuse to install it or install it and then fail.
+Try a clean environment. Other add-ons can conflict with Bonsai. Find your
+Blender configuration folder, rename the folder for your version (for example 5.2
+to 5.2_backup), restart Blender, and install Bonsai again. If that works, re-enable
+your other add-ons one at a time to find",
+16,"In the clash set settings, what does the ""Check All"" option do, and when does it apply?","It keeps checking every triangle to find the worst clash point, instead of stopping at the first one, and it applies to intersection and clearance tests.","3.
+4.
+1.
+2.
+•
+•
+•
+
+Grouping
+On a real project, one duct run can cause hundreds of clashes. Smart Clash Manager,
+in the Clash Manager panel, groups nearby clashes into one issue each. At this version
+it needs the Python package scikit-learn, which isn't installed with Bonsai, and fails
+with No module named 'sklearn' without it. Listed as E-18. 39.1 Smart clash grouping
+shows how to install it, and what the grouping makes of the reference building's
+clashes.
+Saving the setup
+The import and export icons next to Add Clash Set save the clash sets themselves,
+without results, as a JSON file. Keep one in the project folder, so every check runs the
+same way.
+From clashes to issues
+A clash list says where; it doesn't say who or what next. Choose a .bcf file instead of
+.json as the export path, and every clash becomes a BCF topic, with a viewpoint, that
+the team can comment on and track. Chapter 40 does that.
+The clash panels in full
+Clash Sets
+Control
+What it does
+Add Clash Set,
+import, export
+Adds a set; loads or saves all sets as JSON
+The list
+The clash sets.",
+17,Which Bonsai command fills a patch query from the currently selected elements?,bim.patch_query_from_selected,"does.
+Running it from Bonsai
+The Patch panel lists only the recipes in IfcPatch's own recipes folder, inside Bonsai's
+installation. To add yours:
+Find the folder: in Blender's Python Console, run
+python import ifcpatch, os;",
+18,How do I print a chosen cost schedule to PDF in Bonsai?,Use the Export Cost Schedule to PDF command to print the selected cost schedule as a PDF.,"The cost panels in full
+Cost Schedules
+With no schedule open, the top row reads N Cost Schedules Found (or No Cost
+Schedules found.), with Export All Schedules and a printer icon (Export Cost
+Schedule to PDF) when there are any, + to add a schedule and the import icon for a
+CSV. Each schedule row shows name[type] and:
+Button
+What it does
+List
+Opens the schedule's items for editing
+Pencil
+Edits the schedule's attributes, such as Name, PredefinedType
+and Status
+Duplicate (Copy Cost
+Schedule)
+Copies the schedule with its items
+X
+Deletes the schedule
+While a schedule is open, the panel shows Currently editing: name[type], a cross to
+close it, and:
+Linked CSV: the CSV file it was imported from, with a refresh icon to re-read it
+and an X to unlink it, or No CSV file found and an import icon.",
+19,"If the same property set is shared by several elements, what happens when you change it on one of them?","It updates that property set for every linked element, not only the active one.","parametric sets show a red warning when you edit
+them. Change those values in the tool that made the element instead, such as the stair
+or railing settings.
+Property sets elsewhere. The same set boxes appear wherever IFC allows property
+sets:
+Panel
+Where
+For
+Material Property Sets
+Under Materials, while
+a material is being
+edited
+A material (Chapter 21)
+Material Set Item
+Property Sets
+Under Object Materials
+One layer, profile or constituent while it's
+being edited. Otherwise it reads No
+Material Set Item",
+20,"When should I open a big IFC in Bonsai Viewer instead of Studio, and what does the Viewer do differently with the model?","Use Bonsai Viewer when you only need to inspect a large model; it keeps its own cache, streams geometry from the graphics card as you move, and simplifies small elements.","The first time it opens an IFC file it writes a compact
+cache beside it (a .ifcview file). Every later open reads the cache instead, and
+geometry streams in as you look around.
+•
+
+It handles size. It draws from the GPU in chunks, keeps the visible parts loaded
+and streams the rest, and simplifies elements that are small on screen. Models
+too big for Studio are the point.
+It federates. One Viewer project holds any number of models, grouped,
+positioned by their georeferencing, and saved as a small project file you can hand
+to someone else.
+It's read-only. It never changes an IFC file. You can't break a consultant's model
+by looking at it.
+Use Studio to change a model and the Viewer to review the set.",
