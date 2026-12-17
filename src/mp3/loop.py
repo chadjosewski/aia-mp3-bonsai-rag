@@ -323,6 +323,18 @@ def improve(ctx: Context, grid: list[Scored], reranker_models: list[str]) -> dic
     return result
 
 
+def write_best_config(res: Path, heldout_out: dict) -> Path:
+    """The brief's separate best-configuration summary, from the reported (held-out) row."""
+    from .schemas import BestConfiguration
+
+    m = heldout_out["heldout"]
+    best = BestConfiguration(metric="mrr (held-out half)", experiment_id=heldout_out["final"], score=m["mrr"],
+                             meets_targets=heldout_out["meets_targets"])
+    path = res / "best_config.json"
+    path.write_text(best.model_dump_json(indent=2), encoding="utf-8")
+    return path
+
+
 def heldout(ctx: Context, force: bool = False) -> dict:
     """Score the final setup on the held-out half, once; also every card setup on all questions."""
     res = ctx.run_dir / "results"
@@ -342,6 +354,7 @@ def heldout(ctx: Context, force: bool = False) -> dict:
            "forced_rerun": bool(previous), "previous_runs": ([previous] + previous.get("previous_runs", []))
            if previous else []}
     lock.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    write_best_config(res, out)
     m = h.metrics
     console.print(f"[bold]Held-out half, {final.id}[/bold]: Recall@5 {m.recall_at_k['5']:.3f}  MRR {m.mrr:.3f}  "
                   f"MAP {m.map_score:.3f}  NDCG@5 {m.ndcg_at_k['5']:.3f}  (MRR 1-chunk "
