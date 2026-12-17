@@ -222,3 +222,10 @@ MAP 0.896, NDCG@5 0.922.
   reranker 0.839 (215 ms), bge-reranker-base 0.880 (1.3 s).
 - **Decision**: Final setup `embed-3-large_semantic_300_hybrid_a0.7`, with no reranker. Next: the
   held-out half, once.
+
+### Iteration 14: run-004 held-out half (round 2 result)
+- **Date**: 2026-12-16
+- **Result** (run once, 50 held-out questions): `embed-3-large_semantic_300_hybrid_a0.7`: Recall@5
+  1.000, MRR 0.932, MAP 0.932, NDCG@5 0.949. Every target is met. Chapters slice (29) MRR 0.917,
+  Reference slice (21) MRR 0.952, both Recall@5 1.00. With one relevant chunk (no judge) MRR 0.821.
+- **Decision**: This held-out row is MP3's reported result. The held-out half is not run again.
