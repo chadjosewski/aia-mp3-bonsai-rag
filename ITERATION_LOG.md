@@ -178,3 +178,13 @@ MAP 0.896, NDCG@5 0.922.
   `judge_v2` (every specific the answer names must be in the passage; doubt goes to partly), labels
   the same pool; a fresh blind spot check of 20 new pairs decides whether its labels are used
   (D-PLAN.111 addendum). `judge_v1` labels and spot check are kept under `labels/judge_v1/`.
+
+### Iteration 10: judge_v2 labels (run-004)
+- **Date**: 2026-12-16
+- **Result**: `judge_v2` over the same pool. Questions with a second "yes" chunk per configuration
+  (v1 in brackets): fixed 256/50 23 (27), fixed 512/100 39 (45), sentence 30 (33), semantic 33 (37),
+  structured 27 (30). The source control judged "yes" for 86, 91, 94, 98 and 99 of 100: lower for the
+  smaller chunks, where a 256- or 512-character chunk often cuts off a specific the answer names
+  (v2 then says partly). The source chunk stays relevant in every scoring rule.
+- **Next step**: Chad's second blind spot check (20 new pairs); the loop runs on `judge_v2` labels
+  only if it holds. The v2 answer key is committed after the check, so the repository cannot unblind it.
