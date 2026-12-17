@@ -188,3 +188,15 @@ MAP 0.896, NDCG@5 0.922.
   (v2 then says partly). The source chunk stays relevant in every scoring rule.
 - **Next step**: Chad's second blind spot check (20 new pairs); the loop runs on `judge_v2` labels
   only if it holds. The v2 answer key is committed after the check, so the repository cannot unblind it.
+
+### Iteration 11: Chad's blind spot check of judge_v2
+- **Date**: 2026-12-16
+- **Result**: 20 new tune-half pairs (none from the first sheet): agreement 0.90, kappa 0.80
+  (judge_v1: 0.80, 0.60). The judge said yes on all 8 of Chad's yes, and not-yes on 10 of his 12
+  not-yes. Both disagreements are still the judge saying yes where Chad said partly (row 1, an
+  identifier whose row is cut off at the top) or no (row 7, a passage on material sets for a
+  question about property sets), so the remaining error still leans toward crediting a passage.
+- **Decision**: The `judge_v2` labels are used for run-004 (D-PLAN.112: the check held). Every
+  result also reports the one-chunk score, which no judge touches, and the README states the
+  judge's measured lean (2 of 12 not-yes pairs credited).
+- **Next step**: the loop on the tune half, then the held-out half once.
