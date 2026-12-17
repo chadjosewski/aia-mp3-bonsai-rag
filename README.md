@@ -165,12 +165,13 @@ hypothesis, result, decision and next step. In short:
 
 - **Which chunking worked best, and why?** Semantic chunks (mean MRR 0.857 across setups): they
   keep a section's explanation together where fixed-size chunks cut it, and stay short enough for
-  BM25 to rank them. Fixed 256-character chunks were the weakest for vectors alone.
+  BM25 to rank them. Fixed 512-character chunks were the weakest with vectors alone (MRR 0.712
+  and 0.691).
 - **Did hybrid retrieval help?** Clearly. Hybrid averages 0.878 MRR against 0.826 for BM25 and 0.782
-  for vectors. BM25 alone beats vectors alone on this book, because questions name exact interface
-  labels ("Load Project", `IfcWall`) that keyword search matches and embeddings blur.
+  for vectors. BM25 alone beats vectors alone on this book. The likely reason, not measured: the book's
+  questions name exact panel, button and IFC class names, which keyword search matches.
 - **Did the larger embedding model help?** For vectors alone, yes (+0.058 MRR); inside the hybrid,
-  barely (+0.005), because BM25 carries the exact-name matches.
+  barely (+0.005).
 - **Did reranking help?** No. Both open-source cross-encoders lowered MRR and cost 80 to 500 times
   the search time; they are trained on web passages, not on settings tables.
 - **Are the metrics trustworthy?** They are checked against hand-worked examples in the tests, and
