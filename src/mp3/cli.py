@@ -100,25 +100,32 @@ def main(argv: list[str] | None = None) -> None:
         qa_sets = grid.load_qa(run_dir, sets)
         ctx = Context(s, run_dir, sets, qa_sets, _embedders(s))
         pools = build_pools(ctx, grid_setups(s, sets, s.embedding.models), s.judge.pool_depth)
-        (run_dir / "labels").mkdir(parents=True, exist_ok=True)
-        (run_dir / "labels" / "pools.json").write_text(json.dumps(pools, indent=1), encoding="utf-8")
+        ldir = run_dir / "labels" / s.judge.prompt_version
+        ldir.mkdir(parents=True, exist_ok=True)
+        pool_path = run_dir / "labels" / "pools.json"
+        if pool_path.exists():  # the pool is fixed once; every judge version labels the same pool
+            pools = json.loads(pool_path.read_text(encoding="utf-8"))
+        else:
+            pool_path.write_text(json.dumps(pools, indent=1), encoding="utf-8")
         judge = Judge(s.judge.model or s.llm.model, require_env(s.llm.api_key_env), s.llm.base_url,
                       s.judge.prompt_version, s.llm.max_retries, s.llm.timeout_s, s.judge.workers)
         out = {}
-        with open(run_dir / "labels" / "judge_errors.log", "a", encoding="utf-8") as log:
+        with open(ldir / "judge_errors.log", "a", encoding="utf-8") as log:
             for name, (cfg, chunks) in sets.items():
                 labels = judge.label_config(name, qa_sets[name], chunks, pools[name],
-                                            run_dir / "labels" / f"{name}.json", log=lambda m: log.write(m + "\n"))
+                                            ldir / f"{name}.json", log=lambda m: log.write(m + "\n"))
                 out[name] = summary(labels)
                 print(f"{name}: {out[name]}")
-        (run_dir / "labels" / "summary.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+        (ldir / "summary.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     if a.cmd == "spotcheck":
         from .spotcheck import score_sheet, write_sheet
 
+        ldir = run_dir / "labels" / s.judge.prompt_version
         if a.score:
-            print(json.dumps(score_sheet(run_dir, Path(a.score)), indent=2))
+            print(json.dumps(score_sheet(ldir, Path(a.score)), indent=2))
         else:
-            print(write_sheet(run_dir, sets, grid.load_qa(run_dir, sets), s.judge.spotcheck_n, s.qa.seed))
+            print(write_sheet(ldir, sets, grid.load_qa(run_dir, sets), s.judge.spotcheck_n, s.qa.seed,
+                              exclude_dirs=[d for d in (run_dir / "labels").iterdir() if d.is_dir() and d != ldir]))
     if a.cmd in ("grid", "loop", "heldout"):
         from .loop import Context, heldout, improve, run_grid
 

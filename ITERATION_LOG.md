@@ -164,3 +164,17 @@ MAP 0.896, NDCG@5 0.922.
 - **Hypothesis**: Half the round-1 Reference misses were paraphrases of the answer elsewhere in the
   book; judged labels score them as hits, and 50-question halves halve the noise of round 1.
 - **Pool size estimate** (from run-003's questions): 2.4 to 5.3 candidates per question.
+
+### Iteration 9: run-004 questions, judge_v1 labels and Chad's first spot check
+- **Date**: 2026-12-16
+- **Result**: 100 questions per configuration (drops 14 to 26 per set: copied phrase, evidence not in
+  chunk, one id mismatch). Judge `judge_v1` over the fixed pool: 309 to 469 candidates per
+  configuration; the source (shuffled in, unmarked) judged "yes" for 95 to 100 of 100 questions; a
+  second "yes" chunk for 27 to 45 questions per configuration. Chad's blind check of 20 tune-half
+  pairs: agreement 0.80, kappa 0.60; the judge said yes on all 6 of Chad's yes, and not-yes on 10 of
+  14 of his not-yes. All four disagreements are the judge saying yes where Chad said no or partly;
+  two credit a passage that describes a button but lacks the `bim.*` identifier the answer names.
+- **Decision**: The judge is lenient in the direction that inflates the scores. A stricter prompt,
+  `judge_v2` (every specific the answer names must be in the passage; doubt goes to partly), labels
+  the same pool; a fresh blind spot check of 20 new pairs decides whether its labels are used
+  (D-PLAN.111 addendum). `judge_v1` labels and spot check are kept under `labels/judge_v1/`.

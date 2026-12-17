@@ -61,6 +61,6 @@ models = ["cross-encoder/ms-marco-MiniLM-L-6-v2", "BAAI/bge-reranker-base"]  # t
 top_n = 20
 
 [judge]                     # pooled relevance labels (D-PLAN.111); model defaults to [llm] model
-prompt_version = "judge_v1"
+prompt_version = "judge_v2"   # v1 was too lenient (spot check 1: agreement 0.80, kappa 0.60)
 pool_depth = 10
 spotcheck_n = 20

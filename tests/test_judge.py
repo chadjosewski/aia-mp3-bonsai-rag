@@ -53,7 +53,8 @@ def test_pools_labels_ground_truth_and_spotcheck(tmp_path, small_pdf):  # noqa: 
     assert all(src[k] not in c and len(c) <= 15 for k, c in pools[name].items())  # 3 setups x depth 5
 
     judge = StubJudge()
-    path = run_dir / "labels" / f"{name}.json"
+    ldir = run_dir / "labels" / "judge_stub"
+    path = ldir / f"{name}.json"
     labels = judge.label_config(name, qa[name], sets[name][1], pools[name], path)
     assert judge.calls == 20 and all(v["source_verdict"] == "yes" for v in labels.values())
     again = judge.label_config(name, qa[name], sets[name][1], pools[name], path)  # resumable: no new calls
@@ -66,10 +67,10 @@ def test_pools_labels_ground_truth_and_spotcheck(tmp_path, small_pdf):  # noqa: 
     exact = relevant_sets(qa[name], sets[name][1], "evidence_match")
     assert all(e <= j for e, j in zip(exact, judged))
 
-    sheet = write_sheet(run_dir, sets, qa, 6, seed=1)
+    sheet = write_sheet(ldir, sets, qa, 6, seed=1)
     rows = list(csv.DictReader(open(sheet, encoding="utf-8-sig")))
     assert rows and "judge" not in rows[0] and all(r["your_verdict"] == "" for r in rows)
-    key = json.loads((run_dir / "labels" / "spotcheck_key.json").read_text(encoding="utf-8"))
+    key = json.loads((ldir / "spotcheck_key.json").read_text(encoding="utf-8"))
     assert all(key[r["id"]]["judge"] in ("yes", "partly", "no") for r in rows)
     for r in rows:  # agree with the judge on every pair
         r["your_verdict"] = key[r["id"]]["judge"]
@@ -78,4 +79,12 @@ def test_pools_labels_ground_truth_and_spotcheck(tmp_path, small_pdf):  # noqa: 
         w = csv.DictWriter(f, fieldnames=list(rows[0]))
         w.writeheader()
         w.writerows(rows)
-    assert score_sheet(run_dir, filled)["agreement"] == 1.0
+    assert score_sheet(ldir, filled)["agreement"] == 1.0
+    # a second sheet (another judge version) leaves out every pair already checked
+    ldir2 = run_dir / "labels" / "judge_stub2"
+    ldir2.mkdir()
+    (ldir2 / f"{name}.json").write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+    write_sheet(ldir2, sets, qa, 6, seed=1, exclude_dirs=[ldir])
+    key2 = json.loads((ldir2 / "spotcheck_key.json").read_text(encoding="utf-8"))
+    first = {(r["question"], r["chunk_id"]) for r in key.values()}
+    assert not first & {(r["question"], r["chunk_id"]) for r in key2.values()}

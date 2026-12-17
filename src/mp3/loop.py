@@ -110,7 +110,7 @@ class Context:
         self._bm25, self._vec = {}, {}
         self.labels = {}  # chunking -> {question: {"verdicts": {chunk_id: yes|partly|no}, ...}}
         for name in sets:
-            path = self.run_dir / "labels" / f"{name}.json"
+            path = self.run_dir / "labels" / settings.judge.prompt_version / f"{name}.json"
             if path.exists():
                 self.labels[name] = json.loads(path.read_text(encoding="utf-8"))
 

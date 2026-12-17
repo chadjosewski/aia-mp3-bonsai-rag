@@ -14,25 +14,33 @@ import random
 from pathlib import Path
 
 
-def write_sheet(run_dir: Path, sets, qa_sets, n: int, seed: int) -> Path:
-    rng = random.Random(f"spotcheck|{seed}")
+def write_sheet(label_dir: Path, sets, qa_sets, n: int, seed: int, exclude_dirs=()) -> Path:
+    """label_dir: runs/<run>/labels/<judge version>. Pairs already on an earlier sheet are left out."""
+    rng = random.Random(f"spotcheck|{seed}|{label_dir.name}")
+    seen = set()
+    for d in exclude_dirs:
+        k = Path(d) / "spotcheck_key.json"
+        if k.exists():
+            seen |= {(r["config"], r["question"], r["chunk_id"]) for r in json.loads(k.read_text(encoding="utf-8")).values()}
     yes, other = [], []
     for name, (cfg, chunks) in sets.items():
         text = {c.id: c.text for c in chunks}
-        labels = json.loads((run_dir / "labels" / f"{name}.json").read_text(encoding="utf-8"))
+        labels = json.loads((label_dir / f"{name}.json").read_text(encoding="utf-8"))
         items = qa_sets[name].items
         for key, lab in labels.items():
             if lab.get("half") != "tune":
                 continue
             q = lab["question"]
             for cid, v in lab["verdicts"].items():
+                if (name, q, cid) in seen:
+                    continue
                 row = {"config": name, "question": q, "reference_answer": items[int(key)].metadata.get("answer", ""),
                        "chunk_id": cid, "passage": text[cid], "judge": v}
                 (yes if v == "yes" else other).append(row)
     pick = rng.sample(yes, min(n // 2, len(yes))) + rng.sample(other, min(n - min(n // 2, len(yes)), len(other)))
     rng.shuffle(pick)
-    out = run_dir / "labels" / "spotcheck.csv"
-    key = run_dir / "labels" / "spotcheck_key.json"
+    out = label_dir / "spotcheck.csv"
+    key = label_dir / "spotcheck_key.json"
     with open(out, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["id", "question", "reference_answer", "passage", "your_verdict"])
@@ -42,8 +50,8 @@ def write_sheet(run_dir: Path, sets, qa_sets, n: int, seed: int) -> Path:
     return out
 
 
-def score_sheet(run_dir: Path, sheet: Path) -> dict:
-    key = json.loads((run_dir / "labels" / "spotcheck_key.json").read_text(encoding="utf-8"))
+def score_sheet(label_dir: Path, sheet: Path) -> dict:
+    key = json.loads((label_dir / "spotcheck_key.json").read_text(encoding="utf-8"))
     with open(sheet, newline="", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     pairs = []
@@ -62,5 +70,5 @@ def score_sheet(run_dir: Path, sheet: Path) -> dict:
     out = {"pairs": n, "agreement": round(agree, 3), "kappa": round(kappa, 3),
            "judge_yes_when_chad_yes": f"{sum(on_yes)}/{len(on_yes)}",
            "judge_not_yes_when_chad_not_yes": f"{sum(on_no)}/{len(on_no)}"}
-    (run_dir / "labels" / "spotcheck_result.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
+    (label_dir / "spotcheck_result.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     return out
