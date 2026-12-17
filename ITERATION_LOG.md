@@ -200,3 +200,14 @@ MAP 0.896, NDCG@5 0.922.
   result also reports the one-chunk score, which no judge touches, and the README states the
   judge's measured lean (2 of 12 not-yes pairs credited).
 - **Next step**: the loop on the tune half, then the held-out half once.
+
+### Iteration 12: a second, local judge on spot check 2
+- **Date**: 2026-12-16
+- **Change**: Chad ran Qwen3.6-35B-A3B locally over the same 20 blind pairs.
+- **Result**: Qwen against Chad: agreement 0.90, kappa 0.80, differing on rows 1 and 7, the same two
+  rows as GPT-5.4 mini (`judge_v2`). Qwen against `judge_v2`: identical on every yes/not-yes call
+  (1.00), and the same three-way verdict on 19 of 20. (`labels/judge_v2/spotcheck_second_judge.md`)
+- **Decision**: The two disagreements are shared by two independent judges, which marks them as
+  borderline rows rather than a quirk of one model or prompt. A small local model judges as well as
+  the hosted one on this sample: evidence for running the judge locally in later work. Open: the
+  Qwen run's prompt and serving setup, for the record.
