@@ -1,0 +1,1652 @@
+[
+  {
+    "experiment_id": "fixed_size_chunk_size256_overlap50_bm25",
+    "embedding_model": null,
+    "chunking_method": "pymupdf_fixed_size_chunk_size256_overlap50",
+    "chunker": "fixed_size",
+    "retrieval_method": "bm25",
+    "retrieval_kind": "bm25",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.68,
+        "3": 0.8,
+        "5": 0.86,
+        "10": 0.9,
+        "20": 0.94
+      },
+      "precision_at_k": {
+        "1": 0.68,
+        "3": 0.26666666666666666,
+        "5": 0.172,
+        "10": 0.09,
+        "20": 0.047
+      },
+      "mrr": 0.7547142857142858,
+      "map_score": 0.7547142857142858,
+      "ndcg_at_k": {
+        "1": 0.68,
+        "3": 0.7504743802857167,
+        "5": 0.7745620237365661,
+        "10": 0.7878953570698995,
+        "20": 0.7978535251323849
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.006277821999101434
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.62,
+        "3": 0.78,
+        "5": 0.8,
+        "10": 0.88,
+        "20": 0.92
+      },
+      "precision_at_k": {
+        "1": 0.62,
+        "3": 0.26,
+        "5": 0.16,
+        "10": 0.08800000000000001,
+        "20": 0.046000000000000006
+      },
+      "mrr": 0.711547619047619,
+      "map_score": 0.711547619047619,
+      "ndcg_at_k": {
+        "1": 0.62,
+        "3": 0.7157115704285749,
+        "5": 0.7234486265732657,
+        "10": 0.750215401184474,
+        "20": 0.7601735692469596
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.006277821999101434
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_fixed_size_chunk_size256_overlap50_vector",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_fixed_size_chunk_size256_overlap50",
+    "chunker": "fixed_size",
+    "retrieval_method": "vector_text-embedding-3-small",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.64,
+        "3": 0.8,
+        "5": 0.9,
+        "10": 0.94,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.64,
+        "3": 0.26666666666666666,
+        "5": 0.18,
+        "10": 0.094,
+        "20": 0.049
+      },
+      "mrr": 0.7395555555555555,
+      "map_score": 0.7395555555555555,
+      "ndcg_at_k": {
+        "1": 0.64,
+        "3": 0.7330929753571458,
+        "5": 0.774407681130931,
+        "10": 0.7862095775705684,
+        "20": 0.7957629825445075
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.004638638000324135
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.56,
+        "3": 0.74,
+        "5": 0.82,
+        "10": 0.88,
+        "20": 0.92
+      },
+      "precision_at_k": {
+        "1": 0.56,
+        "3": 0.24666666666666665,
+        "5": 0.16400000000000003,
+        "10": 0.08800000000000001,
+        "20": 0.046000000000000006
+      },
+      "mrr": 0.669888888888889,
+      "map_score": 0.669888888888889,
+      "ndcg_at_k": {
+        "1": 0.56,
+        "3": 0.665711570428575,
+        "5": 0.7001656950744463,
+        "10": 0.7190917352562441,
+        "20": 0.7286451402301833
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.004638638000324135
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_fixed_size_chunk_size256_overlap50_hybrid_a0.7",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_fixed_size_chunk_size256_overlap50",
+    "chunker": "fixed_size",
+    "retrieval_method": "hybrid_text-embedding-3-small",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.84,
+        "3": 0.9,
+        "5": 0.9,
+        "10": 0.92,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.84,
+        "3": 0.3,
+        "5": 0.18,
+        "10": 0.09200000000000001,
+        "20": 0.049
+      },
+      "mrr": 0.87791341991342,
+      "map_score": 0.87791341991342,
+      "ndcg_at_k": {
+        "1": 0.84,
+        "3": 0.8778557852142874,
+        "5": 0.8778557852142874,
+        "10": 0.8849799289564478,
+        "20": 0.9006779483656667
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.008681188000045949
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.74,
+        "3": 0.84,
+        "5": 0.86,
+        "10": 0.9,
+        "20": 0.96
+      },
+      "precision_at_k": {
+        "1": 0.74,
+        "3": 0.28,
+        "5": 0.172,
+        "10": 0.09,
+        "20": 0.04800000000000001
+      },
+      "mrr": 0.8001038961038961,
+      "map_score": 0.8001038961038961,
+      "ndcg_at_k": {
+        "1": 0.74,
+        "3": 0.8004743802857166,
+        "5": 0.8082114364304074,
+        "10": 0.8206593996234318,
+        "20": 0.8363574190326507
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.008681188000045949
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_fixed_size_chunk_size256_overlap50_vector",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_fixed_size_chunk_size256_overlap50",
+    "chunker": "fixed_size",
+    "retrieval_method": "vector_text-embedding-3-large",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.74,
+        "3": 0.86,
+        "5": 0.94,
+        "10": 0.98,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.74,
+        "3": 0.2866666666666666,
+        "5": 0.188,
+        "10": 0.098,
+        "20": 0.049
+      },
+      "mrr": 0.8186904761904762,
+      "map_score": 0.8186904761904762,
+      "ndcg_at_k": {
+        "1": 0.74,
+        "3": 0.8104743802857166,
+        "5": 0.844928504931588,
+        "10": 0.8579044691339693,
+        "20": 0.8579044691339693
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.006448693999700481
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.66,
+        "3": 0.82,
+        "5": 0.88,
+        "10": 0.94,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.66,
+        "3": 0.2733333333333333,
+        "5": 0.17600000000000002,
+        "10": 0.094,
+        "20": 0.049
+      },
+      "mrr": 0.7568956043956043,
+      "map_score": 0.7568956043956043,
+      "ndcg_at_k": {
+        "1": 0.66,
+        "3": 0.7530929753571458,
+        "5": 0.7789335688415494,
+        "10": 0.799033676786091,
+        "20": 0.8096914305753813
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.006448693999700481
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_fixed_size_chunk_size256_overlap50_hybrid_a0.7",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_fixed_size_chunk_size256_overlap50",
+    "chunker": "fixed_size",
+    "retrieval_method": "hybrid_text-embedding-3-large",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.84,
+        "3": 0.88,
+        "5": 0.9,
+        "10": 0.96,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.84,
+        "3": 0.29333333333333333,
+        "5": 0.18,
+        "10": 0.09600000000000002,
+        "20": 0.05
+      },
+      "mrr": 0.8748542188805346,
+      "map_score": 0.8748542188805346,
+      "ndcg_at_k": {
+        "1": 0.84,
+        "3": 0.8652371901428583,
+        "5": 0.8729742462875492,
+        "10": 0.8930743542320908,
+        "20": 0.9024100967626189
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.009001246000116226
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.76,
+        "3": 0.88,
+        "5": 0.88,
+        "10": 0.94,
+        "20": 0.96
+      },
+      "precision_at_k": {
+        "1": 0.76,
+        "3": 0.29333333333333333,
+        "5": 0.17600000000000002,
+        "10": 0.094,
+        "20": 0.04800000000000001
+      },
+      "mrr": 0.8259920634920636,
+      "map_score": 0.8259920634920636,
+      "ndcg_at_k": {
+        "1": 0.76,
+        "3": 0.8330929753571458,
+        "5": 0.8330929753571458,
+        "10": 0.8527356062261937,
+        "20": 0.8574437844935264
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.009001246000116226
+    }
+  },
+  {
+    "experiment_id": "fixed_size_chunk_size512_overlap100_bm25",
+    "embedding_model": null,
+    "chunking_method": "pymupdf_fixed_size_chunk_size512_overlap100",
+    "chunker": "fixed_size",
+    "retrieval_method": "bm25",
+    "retrieval_kind": "bm25",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.78,
+        "3": 0.96,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.78,
+        "3": 0.32,
+        "5": 0.2,
+        "10": 0.1,
+        "20": 0.05
+      },
+      "mrr": 0.879,
+      "map_score": 0.879,
+      "ndcg_at_k": {
+        "1": 0.78,
+        "3": 0.8935673556428624,
+        "5": 0.9099179429490211,
+        "10": 0.9099179429490211,
+        "20": 0.9099179429490211
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0037536180003371554
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.6,
+        "3": 0.86,
+        "5": 0.96,
+        "10": 0.98,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.6,
+        "3": 0.2866666666666666,
+        "5": 0.19200000000000003,
+        "10": 0.098,
+        "20": 0.05
+      },
+      "mrr": 0.7582857142857142,
+      "map_score": 0.7582857142857142,
+      "ndcg_at_k": {
+        "1": 0.6,
+        "3": 0.764041735928579,
+        "5": 0.8062329167191412,
+        "10": 0.8128995833858079,
+        "20": 0.8180187438820041
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0037536180003371554
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_fixed_size_chunk_size512_overlap100_vector",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_fixed_size_chunk_size512_overlap100",
+    "chunker": "fixed_size",
+    "retrieval_method": "vector_text-embedding-3-small",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.6,
+        "3": 0.8,
+        "5": 0.84,
+        "10": 0.94,
+        "20": 0.96
+      },
+      "precision_at_k": {
+        "1": 0.6,
+        "3": 0.26666666666666666,
+        "5": 0.168,
+        "10": 0.094,
+        "20": 0.04800000000000001
+      },
+      "mrr": 0.7119047619047619,
+      "map_score": 0.7119047619047619,
+      "ndcg_at_k": {
+        "1": 0.6,
+        "3": 0.7157115704285749,
+        "5": 0.7329386327515107,
+        "10": 0.7655572278229399,
+        "20": 0.7709619909114862
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0035389719998056533
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.44,
+        "3": 0.72,
+        "5": 0.8,
+        "10": 0.88,
+        "20": 0.92
+      },
+      "precision_at_k": {
+        "1": 0.44,
+        "3": 0.24,
+        "5": 0.16,
+        "10": 0.08800000000000001,
+        "20": 0.046000000000000006
+      },
+      "mrr": 0.5952380952380952,
+      "map_score": 0.5952380952380952,
+      "ndcg_at_k": {
+        "1": 0.44,
+        "3": 0.6035673556428623,
+        "5": 0.6362685302551797,
+        "10": 0.6620498267815376,
+        "20": 0.6728593529586303
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0035389719998056533
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_fixed_size_chunk_size512_overlap100_hybrid_a0.7",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_fixed_size_chunk_size512_overlap100",
+    "chunker": "fixed_size",
+    "retrieval_method": "hybrid_text-embedding-3-small",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.8,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.8,
+        "3": 0.33333333333333326,
+        "5": 0.2,
+        "10": 0.1,
+        "20": 0.05
+      },
+      "mrr": 0.8866666666666667,
+      "map_score": 0.8866666666666667,
+      "ndcg_at_k": {
+        "1": 0.8,
+        "3": 0.915711570428575,
+        "5": 0.915711570428575,
+        "10": 0.915711570428575,
+        "20": 0.915711570428575
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.005113186000089627
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.66,
+        "3": 0.92,
+        "5": 0.98,
+        "10": 1.0,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.66,
+        "3": 0.30666666666666664,
+        "5": 0.196,
+        "10": 0.1,
+        "20": 0.05
+      },
+      "mrr": 0.7928888888888889,
+      "map_score": 0.7928888888888889,
+      "ndcg_at_k": {
+        "1": 0.66,
+        "3": 0.8135673556428624,
+        "5": 0.8385314741104889,
+        "10": 0.8445520740237685,
+        "20": 0.8445520740237685
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.005113186000089627
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_fixed_size_chunk_size512_overlap100_vector",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_fixed_size_chunk_size512_overlap100",
+    "chunker": "fixed_size",
+    "retrieval_method": "vector_text-embedding-3-large",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.52,
+        "3": 0.82,
+        "5": 0.92,
+        "10": 0.98,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.52,
+        "3": 0.2733333333333333,
+        "5": 0.18400000000000002,
+        "10": 0.098,
+        "20": 0.05
+      },
+      "mrr": 0.691,
+      "map_score": 0.691,
+      "ndcg_at_k": {
+        "1": 0.52,
+        "3": 0.6988045457857207,
+        "5": 0.740119251559506,
+        "10": 0.7614916827859872,
+        "20": 0.7664916827859872
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.004598746000556275
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.42,
+        "3": 0.72,
+        "5": 0.84,
+        "10": 0.92,
+        "20": 0.96
+      },
+      "precision_at_k": {
+        "1": 0.42,
+        "3": 0.24,
+        "5": 0.168,
+        "10": 0.09200000000000001,
+        "20": 0.04800000000000001
+      },
+      "mrr": 0.595922502334267,
+      "map_score": 0.595922502334267,
+      "ndcg_at_k": {
+        "1": 0.42,
+        "3": 0.5961859507142915,
+        "5": 0.6461141876495446,
+        "10": 0.6730497417138117,
+        "20": 0.6832507541337207
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.004598746000556275
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_fixed_size_chunk_size512_overlap100_hybrid_a0.7",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_fixed_size_chunk_size512_overlap100",
+    "chunker": "fixed_size",
+    "retrieval_method": "hybrid_text-embedding-3-large",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.8,
+        "3": 0.98,
+        "5": 0.98,
+        "10": 1.0,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.8,
+        "3": 0.32666666666666666,
+        "5": 0.196,
+        "10": 0.1,
+        "20": 0.05
+      },
+      "mrr": 0.8825,
+      "map_score": 0.8825,
+      "ndcg_at_k": {
+        "1": 0.8,
+        "3": 0.905711570428575,
+        "5": 0.905711570428575,
+        "10": 0.9120208679642894,
+        "20": 0.9120208679642894
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.005592975999898045
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.66,
+        "3": 0.88,
+        "5": 0.98,
+        "10": 1.0,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.66,
+        "3": 0.29333333333333333,
+        "5": 0.196,
+        "10": 0.1,
+        "20": 0.05
+      },
+      "mrr": 0.7903333333333333,
+      "map_score": 0.7903333333333333,
+      "ndcg_at_k": {
+        "1": 0.66,
+        "3": 0.7935673556428624,
+        "5": 0.8366350114502016,
+        "10": 0.8424163079765594,
+        "20": 0.8424163079765594
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.005592975999898045
+    }
+  },
+  {
+    "experiment_id": "sentence_sent5_overlap1_bm25",
+    "embedding_model": null,
+    "chunking_method": "pymupdf_sentence_sent5_overlap1",
+    "chunker": "sentence",
+    "retrieval_method": "bm25",
+    "retrieval_kind": "bm25",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.68,
+        "3": 0.84,
+        "5": 0.92,
+        "10": 0.96,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.68,
+        "3": 0.28,
+        "5": 0.18400000000000002,
+        "10": 0.09600000000000002,
+        "20": 0.05
+      },
+      "mrr": 0.7791319966583125,
+      "map_score": 0.7791319966583125,
+      "ndcg_at_k": {
+        "1": 0.68,
+        "3": 0.775711570428575,
+        "5": 0.8084127450408922,
+        "10": 0.8211000116208386,
+        "20": 0.8311323389725801
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.002939506000839174
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.54,
+        "3": 0.78,
+        "5": 0.84,
+        "10": 0.92,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.54,
+        "3": 0.26,
+        "5": 0.168,
+        "10": 0.09200000000000001,
+        "20": 0.049
+      },
+      "mrr": 0.6779653299916458,
+      "map_score": 0.6779653299916458,
+      "ndcg_at_k": {
+        "1": 0.54,
+        "3": 0.6835673556428624,
+        "5": 0.7076549990937119,
+        "10": 0.7337757069515333,
+        "20": 0.7488080343032748
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.002939506000839174
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_sentence_sent5_overlap1_vector",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_sentence_sent5_overlap1",
+    "chunker": "sentence",
+    "retrieval_method": "vector_text-embedding-3-small",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.62,
+        "3": 0.84,
+        "5": 0.88,
+        "10": 0.96,
+        "20": 0.96
+      },
+      "precision_at_k": {
+        "1": 0.62,
+        "3": 0.28,
+        "5": 0.17600000000000002,
+        "10": 0.09600000000000002,
+        "20": 0.04800000000000001
+      },
+      "mrr": 0.750357142857143,
+      "map_score": 0.750357142857143,
+      "ndcg_at_k": {
+        "1": 0.62,
+        "3": 0.7588045457857207,
+        "5": 0.7760316081086563,
+        "10": 0.8016261673824668,
+        "20": 0.8016261673824668
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.003584998000296764
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.48,
+        "3": 0.76,
+        "5": 0.82,
+        "10": 0.9,
+        "20": 0.92
+      },
+      "precision_at_k": {
+        "1": 0.48,
+        "3": 0.2533333333333333,
+        "5": 0.16400000000000003,
+        "10": 0.09,
+        "20": 0.046000000000000006
+      },
+      "mrr": 0.6341111111111111,
+      "map_score": 0.6341111111111111,
+      "ndcg_at_k": {
+        "1": 0.48,
+        "3": 0.6488045457857207,
+        "5": 0.6728921892365701,
+        "10": 0.6975519841345585,
+        "20": 0.702956747223105
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.003584998000296764
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_sentence_sent5_overlap1_hybrid_a0.7",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_sentence_sent5_overlap1",
+    "chunker": "sentence",
+    "retrieval_method": "hybrid_text-embedding-3-small",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.72,
+        "3": 0.98,
+        "5": 0.98,
+        "10": 0.98,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.72,
+        "3": 0.32666666666666666,
+        "5": 0.196,
+        "10": 0.098,
+        "20": 0.05
+      },
+      "mrr": 0.8379166666666668,
+      "map_score": 0.8379166666666668,
+      "ndcg_at_k": {
+        "1": 0.72,
+        "3": 0.8735673556428624,
+        "5": 0.8735673556428624,
+        "10": 0.8735673556428624,
+        "20": 0.8784603664852269
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.004733936000120593
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.6,
+        "3": 0.92,
+        "5": 0.94,
+        "10": 0.96,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.6,
+        "3": 0.30666666666666664,
+        "5": 0.188,
+        "10": 0.09600000000000002,
+        "20": 0.05
+      },
+      "mrr": 0.750357142857143,
+      "map_score": 0.750357142857143,
+      "ndcg_at_k": {
+        "1": 0.6,
+        "3": 0.7861859507142915,
+        "5": 0.7947994818757594,
+        "10": 0.801466148542426,
+        "20": 0.811252170227155
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.004733936000120593
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_sentence_sent5_overlap1_vector",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_sentence_sent5_overlap1",
+    "chunker": "sentence",
+    "retrieval_method": "vector_text-embedding-3-large",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.78,
+        "3": 0.92,
+        "5": 0.98,
+        "10": 0.98,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.78,
+        "3": 0.30666666666666664,
+        "5": 0.196,
+        "10": 0.098,
+        "20": 0.049
+      },
+      "mrr": 0.8616666666666667,
+      "map_score": 0.8616666666666667,
+      "ndcg_at_k": {
+        "1": 0.78,
+        "3": 0.8657115704285749,
+        "5": 0.8915521639129785,
+        "10": 0.8915521639129785,
+        "20": 0.8915521639129785
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.004407243999739876
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.62,
+        "3": 0.8,
+        "5": 0.9,
+        "10": 0.92,
+        "20": 0.94
+      },
+      "precision_at_k": {
+        "1": 0.62,
+        "3": 0.26666666666666666,
+        "5": 0.18,
+        "10": 0.09200000000000001,
+        "20": 0.047
+      },
+      "mrr": 0.7290000000000001,
+      "map_score": 0.7290000000000001,
+      "ndcg_at_k": {
+        "1": 0.62,
+        "3": 0.7257115704285749,
+        "5": 0.7679027512191372,
+        "10": 0.7750268949612976,
+        "20": 0.7804316580498439
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.004407243999739876
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_sentence_sent5_overlap1_hybrid_a0.7",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_sentence_sent5_overlap1",
+    "chunker": "sentence",
+    "retrieval_method": "hybrid_text-embedding-3-large",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.76,
+        "3": 0.96,
+        "5": 0.96,
+        "10": 0.98,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.76,
+        "3": 0.32,
+        "5": 0.19200000000000003,
+        "10": 0.098,
+        "20": 0.049
+      },
+      "mrr": 0.86,
+      "map_score": 0.86,
+      "ndcg_at_k": {
+        "1": 0.76,
+        "3": 0.8835673556428624,
+        "5": 0.8835673556428624,
+        "10": 0.8906914993850228,
+        "20": 0.8906914993850228
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.004531882000446785
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.6,
+        "3": 0.86,
+        "5": 0.92,
+        "10": 0.98,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.6,
+        "3": 0.2866666666666666,
+        "5": 0.18400000000000002,
+        "10": 0.098,
+        "20": 0.049
+      },
+      "mrr": 0.7434126984126983,
+      "map_score": 0.7434126984126983,
+      "ndcg_at_k": {
+        "1": 0.6,
+        "3": 0.7561859507142915,
+        "5": 0.782026544198695,
+        "10": 0.8018379545208018,
+        "20": 0.8018379545208018
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.004531882000446785
+    }
+  },
+  {
+    "experiment_id": "semantic_maxtok300_bm25",
+    "embedding_model": null,
+    "chunking_method": "pymupdf_semantic_maxtok300",
+    "chunker": "semantic",
+    "retrieval_method": "bm25",
+    "retrieval_kind": "bm25",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.78,
+        "3": 0.88,
+        "5": 0.94,
+        "10": 0.96,
+        "20": 0.96
+      },
+      "precision_at_k": {
+        "1": 0.78,
+        "3": 0.29333333333333333,
+        "5": 0.188,
+        "10": 0.09600000000000002,
+        "20": 0.04800000000000001
+      },
+      "mrr": 0.8340000000000001,
+      "map_score": 0.8340000000000001,
+      "ndcg_at_k": {
+        "1": 0.78,
+        "3": 0.8326185950714291,
+        "5": 0.8575827135390557,
+        "10": 0.8647068572812161,
+        "20": 0.8647068572812161
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0015711159998318181
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.62,
+        "3": 0.8,
+        "5": 0.9,
+        "10": 0.92,
+        "20": 0.94
+      },
+      "precision_at_k": {
+        "1": 0.62,
+        "3": 0.26666666666666666,
+        "5": 0.18,
+        "10": 0.09200000000000001,
+        "20": 0.047
+      },
+      "mrr": 0.7171515151515152,
+      "map_score": 0.7171515151515152,
+      "ndcg_at_k": {
+        "1": 0.62,
+        "3": 0.7178557852142875,
+        "5": 0.7582940159712956,
+        "10": 0.7654181597134562,
+        "20": 0.7709970186264787
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0015711159998318181
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_semantic_maxtok300_vector",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_semantic_maxtok300",
+    "chunker": "semantic",
+    "retrieval_method": "vector_text-embedding-3-small",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.72,
+        "3": 0.86,
+        "5": 0.92,
+        "10": 0.98,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.72,
+        "3": 0.2866666666666666,
+        "5": 0.18400000000000002,
+        "10": 0.098,
+        "20": 0.049
+      },
+      "mrr": 0.8040555555555555,
+      "map_score": 0.8040555555555555,
+      "ndcg_at_k": {
+        "1": 0.72,
+        "3": 0.8030929753571457,
+        "5": 0.8280570938247723,
+        "10": 0.8461682878001242,
+        "20": 0.8461682878001242
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0033778140001231804
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.54,
+        "3": 0.74,
+        "5": 0.84,
+        "10": 0.96,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.54,
+        "3": 0.24666666666666665,
+        "5": 0.168,
+        "10": 0.09600000000000002,
+        "20": 0.049
+      },
+      "mrr": 0.669,
+      "map_score": 0.669,
+      "ndcg_at_k": {
+        "1": 0.54,
+        "3": 0.6583301655000041,
+        "5": 0.7005213462905664,
+        "10": 0.7372698828252812,
+        "20": 0.7418232877992201
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0033778140001231804
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_semantic_maxtok300_hybrid_a0.7",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_semantic_maxtok300",
+    "chunker": "semantic",
+    "retrieval_method": "hybrid_text-embedding-3-small",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.8,
+        "3": 0.92,
+        "5": 0.96,
+        "10": 0.98,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.8,
+        "3": 0.30666666666666664,
+        "5": 0.19200000000000003,
+        "10": 0.098,
+        "20": 0.049
+      },
+      "mrr": 0.8728571428571429,
+      "map_score": 0.8728571428571429,
+      "ndcg_at_k": {
+        "1": 0.8,
+        "3": 0.875711570428575,
+        "5": 0.8929386327515106,
+        "10": 0.8996052994181772,
+        "20": 0.8996052994181772
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0023657560007995927
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.7,
+        "3": 0.9,
+        "5": 0.94,
+        "10": 0.98,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.7,
+        "3": 0.3,
+        "5": 0.188,
+        "10": 0.098,
+        "20": 0.049
+      },
+      "mrr": 0.8015238095238095,
+      "map_score": 0.8015238095238095,
+      "ndcg_at_k": {
+        "1": 0.7,
+        "3": 0.8157115704285749,
+        "5": 0.8329386327515107,
+        "10": 0.845386595944535,
+        "20": 0.845386595944535
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0023657560007995927
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_semantic_maxtok300_vector",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_semantic_maxtok300",
+    "chunker": "semantic",
+    "retrieval_method": "vector_text-embedding-3-large",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.84,
+        "3": 0.88,
+        "5": 0.94,
+        "10": 0.96,
+        "20": 0.96
+      },
+      "precision_at_k": {
+        "1": 0.84,
+        "3": 0.29333333333333333,
+        "5": 0.188,
+        "10": 0.09600000000000002,
+        "20": 0.04800000000000001
+      },
+      "mrr": 0.8740000000000001,
+      "map_score": 0.8740000000000001,
+      "ndcg_at_k": {
+        "1": 0.84,
+        "3": 0.8626185950714291,
+        "5": 0.8875827135390557,
+        "10": 0.8947068572812161,
+        "20": 0.8947068572812161
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.003486617999878945
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.7,
+        "3": 0.82,
+        "5": 0.9,
+        "10": 0.94,
+        "20": 0.96
+      },
+      "precision_at_k": {
+        "1": 0.7,
+        "3": 0.2733333333333333,
+        "5": 0.18,
+        "10": 0.094,
+        "20": 0.04800000000000001
+      },
+      "mrr": 0.775719298245614,
+      "map_score": 0.775719298245614,
+      "ndcg_at_k": {
+        "1": 0.7,
+        "3": 0.7678557852142874,
+        "5": 0.8005569598266048,
+        "10": 0.8148052473109257,
+        "20": 0.8194328115741208
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.003486617999878945
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_semantic_maxtok300_hybrid_a0.7",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_semantic_maxtok300",
+    "chunker": "semantic",
+    "retrieval_method": "hybrid_text-embedding-3-large",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.84,
+        "3": 0.96,
+        "5": 0.98,
+        "10": 0.98,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.84,
+        "3": 0.32,
+        "5": 0.196,
+        "10": 0.098,
+        "20": 0.049
+      },
+      "mrr": 0.8983333333333333,
+      "map_score": 0.8983333333333333,
+      "ndcg_at_k": {
+        "1": 0.84,
+        "3": 0.9104743802857166,
+        "5": 0.9190879114471845,
+        "10": 0.9190879114471845,
+        "20": 0.9190879114471845
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.002653672000014922
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.7,
+        "3": 0.94,
+        "5": 0.98,
+        "10": 0.98,
+        "20": 0.98
+      },
+      "precision_at_k": {
+        "1": 0.7,
+        "3": 0.3133333333333333,
+        "5": 0.196,
+        "10": 0.098,
+        "20": 0.049
+      },
+      "mrr": 0.809,
+      "map_score": 0.809,
+      "ndcg_at_k": {
+        "1": 0.7,
+        "3": 0.8357115704285749,
+        "5": 0.8520621577347336,
+        "10": 0.8520621577347336,
+        "20": 0.8520621577347336
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.002653672000014922
+    }
+  },
+  {
+    "experiment_id": "structured_maxchars800_bm25",
+    "embedding_model": null,
+    "chunking_method": "pymupdf_structured_maxchars800",
+    "chunker": "structured",
+    "retrieval_method": "bm25",
+    "retrieval_kind": "bm25",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.82,
+        "3": 0.92,
+        "5": 0.96,
+        "10": 0.98,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.82,
+        "3": 0.30666666666666664,
+        "5": 0.19200000000000003,
+        "10": 0.098,
+        "20": 0.05
+      },
+      "mrr": 0.8837619047619047,
+      "map_score": 0.8837619047619047,
+      "ndcg_at_k": {
+        "1": 0.82,
+        "3": 0.8830929753571458,
+        "5": 0.8994435626633045,
+        "10": 0.9065677064054648,
+        "20": 0.9116868669016612
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0020733479999762495
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.68,
+        "3": 0.84,
+        "5": 0.9,
+        "10": 0.96,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.68,
+        "3": 0.28,
+        "5": 0.18,
+        "10": 0.09600000000000002,
+        "20": 0.05
+      },
+      "mrr": 0.7868559218559219,
+      "map_score": 0.7868559218559219,
+      "ndcg_at_k": {
+        "1": 0.68,
+        "3": 0.7809487605714333,
+        "5": 0.8067893540558367,
+        "10": 0.8270582414534373,
+        "20": 0.8374303926503776
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0020733479999762495
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_structured_maxchars800_vector",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_structured_maxchars800",
+    "chunker": "structured",
+    "retrieval_method": "vector_text-embedding-3-small",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.68,
+        "3": 0.84,
+        "5": 0.84,
+        "10": 0.86,
+        "20": 0.96
+      },
+      "precision_at_k": {
+        "1": 0.68,
+        "3": 0.28,
+        "5": 0.168,
+        "10": 0.086,
+        "20": 0.04800000000000001
+      },
+      "mrr": 0.7602435064935065,
+      "map_score": 0.7602435064935065,
+      "ndcg_at_k": {
+        "1": 0.68,
+        "3": 0.7730929753571458,
+        "5": 0.7730929753571458,
+        "10": 0.7794022728928602,
+        "20": 0.8056913225536627
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0034845260003930887
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.58,
+        "3": 0.72,
+        "5": 0.76,
+        "10": 0.8,
+        "20": 0.94
+      },
+      "precision_at_k": {
+        "1": 0.58,
+        "3": 0.24,
+        "5": 0.15200000000000002,
+        "10": 0.08,
+        "20": 0.047
+      },
+      "mrr": 0.6728474025974026,
+      "map_score": 0.6728474025974026,
+      "ndcg_at_k": {
+        "1": 0.58,
+        "3": 0.665711570428575,
+        "5": 0.6820621577347336,
+        "10": 0.6958529681435607,
+        "20": 0.7328400372135819
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0034845260003930887
+    }
+  },
+  {
+    "experiment_id": "embed-3-small_structured_maxchars800_hybrid_a0.7",
+    "embedding_model": "text-embedding-3-small",
+    "chunking_method": "pymupdf_structured_maxchars800",
+    "chunker": "structured",
+    "retrieval_method": "hybrid_text-embedding-3-small",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.84,
+        "3": 0.96,
+        "5": 0.96,
+        "10": 0.98,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.84,
+        "3": 0.32,
+        "5": 0.19200000000000003,
+        "10": 0.098,
+        "20": 0.05
+      },
+      "mrr": 0.898008658008658,
+      "map_score": 0.898008658008658,
+      "ndcg_at_k": {
+        "1": 0.84,
+        "3": 0.9104743802857166,
+        "5": 0.9104743802857166,
+        "10": 0.9171410469523833,
+        "20": 0.9227199058654059
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.003136990000057267
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.7,
+        "3": 0.9,
+        "5": 0.94,
+        "10": 0.96,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.7,
+        "3": 0.3,
+        "5": 0.188,
+        "10": 0.09600000000000002,
+        "20": 0.05
+      },
+      "mrr": 0.8071851285968933,
+      "map_score": 0.8071851285968933,
+      "ndcg_at_k": {
+        "1": 0.7,
+        "3": 0.8209487605714333,
+        "5": 0.8364228728608148,
+        "10": 0.8430895395274816,
+        "20": 0.8534646477718668
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.003136990000057267
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_structured_maxchars800_vector",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_structured_maxchars800",
+    "chunker": "structured",
+    "retrieval_method": "vector_text-embedding-3-large",
+    "retrieval_kind": "vector",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": null,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.74,
+        "3": 0.86,
+        "5": 0.86,
+        "10": 0.94,
+        "20": 0.96
+      },
+      "precision_at_k": {
+        "1": 0.74,
+        "3": 0.2866666666666666,
+        "5": 0.172,
+        "10": 0.094,
+        "20": 0.04800000000000001
+      },
+      "mrr": 0.8072748538011696,
+      "map_score": 0.8072748538011696,
+      "ndcg_at_k": {
+        "1": 0.74,
+        "3": 0.8130929753571458,
+        "5": 0.8130929753571458,
+        "10": 0.8378003120653014,
+        "20": 0.8424278763284966
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.003811823999421904
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.64,
+        "3": 0.8,
+        "5": 0.84,
+        "10": 0.92,
+        "20": 0.94
+      },
+      "precision_at_k": {
+        "1": 0.64,
+        "3": 0.26666666666666666,
+        "5": 0.168,
+        "10": 0.09200000000000001,
+        "20": 0.047
+      },
+      "mrr": 0.7324653299916457,
+      "map_score": 0.7324653299916457,
+      "ndcg_at_k": {
+        "1": 0.64,
+        "3": 0.7357115704285749,
+        "5": 0.7520621577347336,
+        "10": 0.7763120173673954,
+        "20": 0.7809395816305905
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.003811823999421904
+    }
+  },
+  {
+    "experiment_id": "embed-3-large_structured_maxchars800_hybrid_a0.7",
+    "embedding_model": "text-embedding-3-large",
+    "chunking_method": "pymupdf_structured_maxchars800",
+    "chunker": "structured",
+    "retrieval_method": "hybrid_text-embedding-3-large",
+    "retrieval_kind": "hybrid",
+    "use_reranking": false,
+    "reranker": null,
+    "hybrid_alpha": 0.7,
+    "ground_truth": "judged; tune half",
+    "metrics": {
+      "recall_at_k": {
+        "1": 0.8,
+        "3": 0.98,
+        "5": 0.98,
+        "10": 1.0,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.8,
+        "3": 0.32666666666666666,
+        "5": 0.196,
+        "10": 0.1,
+        "20": 0.05
+      },
+      "mrr": 0.8861904761904762,
+      "map_score": 0.8861904761904762,
+      "ndcg_at_k": {
+        "1": 0.8,
+        "3": 0.9083301655000041,
+        "5": 0.9083301655000041,
+        "10": 0.9149968321666706,
+        "20": 0.9149968321666706
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0034154480005963704
+    },
+    "metrics_single_chunk": {
+      "recall_at_k": {
+        "1": 0.72,
+        "3": 0.92,
+        "5": 0.96,
+        "10": 1.0,
+        "20": 1.0
+      },
+      "precision_at_k": {
+        "1": 0.72,
+        "3": 0.30666666666666664,
+        "5": 0.19200000000000003,
+        "10": 0.1,
+        "20": 0.05
+      },
+      "mrr": 0.8266904761904762,
+      "map_score": 0.8266904761904762,
+      "ndcg_at_k": {
+        "1": 0.72,
+        "3": 0.8409487605714332,
+        "5": 0.8564228728608149,
+        "10": 0.8693988370631961,
+        "20": 0.8693988370631961
+      },
+      "total_queries": 50,
+      "avg_retrieval_time": 0.0034154480005963704
+    }
+  }
+]

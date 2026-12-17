@@ -211,3 +211,14 @@ MAP 0.896, NDCG@5 0.922.
   borderline rows rather than a quirk of one model or prompt. A small local model judges as well as
   the hosted one on this sample: evidence for running the judge locally in later work. Open: the
   Qwen run's prompt and serving setup, for the record.
+
+### Iteration 13: run-004 loop on the tune half (judge_v2 labels, brief's keep rule)
+- **Date**: 2026-12-16
+- **Result** (50 tune questions per configuration): 13 of the 25 grid setups meet all four targets.
+  Baseline (best of the brief's chunkers) `embed-3-large_semantic_300_hybrid` (alpha 0.7): Recall@5
+  0.980, MRR 0.898, MAP 0.898, NDCG@5 0.919, 2.7 ms per search; chapters slice (29) MRR 0.89,
+  Reference slice (21) MRR 0.90. Every change dropped: structure-aware chunking MRR 0.898 (equal,
+  Recall@5 0.960), context line 0.898 (equal MRR and Recall@5, so not kept), RRF 0.891, ms-marco
+  reranker 0.839 (215 ms), bge-reranker-base 0.880 (1.3 s).
+- **Decision**: Final setup `embed-3-large_semantic_300_hybrid_a0.7`, with no reranker. Next: the
+  held-out half, once.
