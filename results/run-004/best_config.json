@@ -1,0 +1,11 @@
+{
+  "metric": "mrr (held-out half)",
+  "experiment_id": "embed-3-large_semantic_maxtok300_hybrid_a0.7",
+  "score": 0.9316666666666668,
+  "meets_targets": {
+    "mrr": true,
+    "recall@5": true,
+    "map": true,
+    "ndcg@5": true
+  }
+}

@@ -1,0 +1,1211 @@
+{
+  "chunking_config": "pymupdf_structured_maxchars800",
+  "generator_model": "gpt-5.4-mini",
+  "prompt_version": "qa_v1",
+  "items": [
+    {
+      "question": "What is the point of IDS and BCF working together across different tools in Bonsai workflows?",
+      "relevant_chunk_ids": [
+        "b18e93eb-916f-6204-4437-9e1ada8d21d1"
+      ],
+      "metadata": {
+        "source_page": 3,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "conceptual",
+        "answer": "They let a consultant define requirements in one app, let you check the model in Bonsai, and then send the issues back in a format their software can open.",
+        "evidence": "The value of these standards is that they work between tools.",
+        "synthetic": true,
+        "stratum": 0,
+        "chunk_index": 9,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you set up the Autodesk connector in the Viewer so you can sign in and open a cloud project or model?",
+      "relevant_chunk_ids": [
+        "e5d68ce6-a8c1-4784-bf93-83c06ae62dc1"
+      ],
+      "metadata": {
+        "source_page": 18,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Create an Autodesk app to get a Client ID, enter it in the Autodesk connector settings, then use Open Cloud to sign in and choose a project or model.",
+        "evidence": "Create an application on the Autodesk developer portal and note its Client ID.",
+        "synthetic": true,
+        "stratum": 1,
+        "chunk_index": 53,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you update Bonsai in Blender when a new stable version is available?",
+      "relevant_chunk_ids": [
+        "b2ed32f2-22bb-9cf8-8db8-3fce6a1f403c"
+      ],
+      "metadata": {
+        "source_page": 28,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Open Blender’s Extensions preferences, click the Update button next to Bonsai if it appears, then restart Blender.",
+        "evidence": "Open Edit › Preferences › Get Extensions. If an update is available, an Update button appears next to Bonsai.",
+        "synthetic": true,
+        "stratum": 2,
+        "chunk_index": 85,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the selection decorations, what does the “Element Paths” option draw for walls or connected segments?",
+      "relevant_chunk_ids": [
+        "066fdb1e-af9d-e974-91b1-9393a454b2b2"
+      ],
+      "metadata": {
+        "source_page": 32,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "It traces the walls joined to the selection, or the duct and pipe segments connected through their fittings.",
+        "evidence": "Starting from the selection, the walls joined to it, wall to wall, or the duct and pipe segments connected",
+        "synthetic": true,
+        "stratum": 3,
+        "chunk_index": 100,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Where can Bonsai’s parametric handles show up in Blender’s header icons area?",
+      "relevant_chunk_ids": [
+        "d8a9befe-b49e-ac05-52b7-5fda8323d994"
+      ],
+      "metadata": {
+        "source_page": 50,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "They appear in the Show Gizmo section.",
+        "evidence": "Bonsai's parametric handles appear here too",
+        "synthetic": true,
+        "stratum": 4,
+        "chunk_index": 152,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why does Bonsai recommend using IFC materials and styles instead of Blender-only material changes?",
+      "relevant_chunk_ids": [
+        "ed7971d9-179e-da08-ab15-242fc7bf92f0"
+      ],
+      "metadata": {
+        "source_page": 54,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "conceptual",
+        "answer": "Because anything visible in the viewport should exist in the IFC, so Blender-only changes can make the screen and the IFC file disagree.",
+        "evidence": "Anything you see in the Viewport should be something that exists in the IFC.",
+        "synthetic": true,
+        "stratum": 5,
+        "chunk_index": 165,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What property set should you look for on a wall to find standard wall properties like thermal transmittance, and what does the panel show if you're viewing the type instead of an occurrence?",
+      "relevant_chunk_ids": [
+        "5cc19f0a-ac41-9d5f-135e-fb40e3e84ecd"
+      ],
+      "metadata": {
+        "source_page": 67,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "Look for Pset_WallCommon; if a type is selected, the panel shows Type Properties instead of Occurrence Properties.",
+        "evidence": "Look for Pset_WallCommon on a\nwall. The standard defines properties such as IsExternal and LoadBearing for it",
+        "synthetic": true,
+        "stratum": 6,
+        "chunk_index": 200,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the context list, how do you add a new sub-context like Body or FootPrint and choose its target view?",
+      "relevant_chunk_ids": [
+        "4ec92594-19e0-ccd7-6512-5ef8a976fbe3"
+      ],
+      "metadata": {
+        "source_page": 82,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Use the two drop-downs inside the box, then click the plus button to add it.",
+        "evidence": "Two drop- downs and + inside a box Adds a sub-context: pick an identifier",
+        "synthetic": true,
+        "stratum": 7,
+        "chunk_index": 252,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you turn a selected stair flight into part of a new stair in the Aggregates panel, and what class and name should the new whole use?",
+      "relevant_chunk_ids": [
+        "2a8fbfbb-4c8d-3200-25c3-89ca49a3df84"
+      ],
+      "metadata": {
+        "source_page": 86,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Select the flight, open Aggregates under Object Information, add an aggregate, then set the new whole to IfcStair named ST01.",
+        "evidence": "Click Add Aggregate (+). A dialog asks for the class and name of the new whole.",
+        "synthetic": true,
+        "stratum": 8,
+        "chunk_index": 265,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do I switch the Project Library to the demo library and open the wall types list?",
+      "relevant_chunk_ids": [
+        "2981a0c9-d2f5-1607-b010-a1461171f158"
+      ],
+      "metadata": {
+        "source_page": 102,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "In Project Overview under Project Setup, choose IFC4 Demo Library from the top drop-down, then open IfcTypeProduct and click IfcWallType.",
+        "evidence": "choose IFC4 Demo Library. To use a library file of\nyour own, choose Custom Library instead",
+        "synthetic": true,
+        "stratum": 9,
+        "chunk_index": 319,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Wall Tool, where do you change the active wall type, and what opens when you click the type picture or name?",
+      "relevant_chunk_ids": [
+        "50754488-d803-ab16-ad0a-d9e1a31697d4"
+      ],
+      "metadata": {
+        "source_page": 112,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "You change it from the active wall type control, and clicking the picture or name opens the Type Manager.",
+        "evidence": "Type picture, name and drop-down\nThe active wall type. Click the picture or name to open the Type Manager.",
+        "synthetic": true,
+        "stratum": 10,
+        "chunk_index": 350,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In a concrete frame, how should the slab, beam, and columns be modelled so the concrete isn't counted twice?",
+      "relevant_chunk_ids": [
+        "dc200d82-8a33-e161-d987-ebd62a5f2744"
+      ],
+      "metadata": {
+        "source_page": 124,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Make the slab continuous, have the beams stop at the slab, and let the columns stop at the beam.",
+        "evidence": "The usual rule for concrete frames is that slabs are continuous, beams stop at the slab, and columns stop at the beam.",
+        "synthetic": true,
+        "stratum": 11,
+        "chunk_index": 386,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "After drawing the beam, how do you move it up and assign it the right beam profile and material?",
+      "relevant_chunk_ids": [
+        "5241e75f-1675-d7cb-69d0-d69f18aaba62"
+      ],
+      "metadata": {
+        "source_page": 126,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Open Geometry and Materials › Placement, set Z to 3.78, then name it BE-300x500 and assign reinforced concrete with profile RC 300x500.",
+        "evidence": "open Geometry and Materials › Placement. Set Z to 3.78. Then give BE-300x500 its profile",
+        "synthetic": true,
+        "stratum": 12,
+        "chunk_index": 395,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "After creating the roof build-up, what should the default container be set back to?",
+      "relevant_chunk_ids": [
+        "e4dcf01e-ab77-dee1-2354-324fe3a0ab89"
+      ],
+      "metadata": {
+        "source_page": 144,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Ground Floor",
+        "evidence": "Set the default container back to Ground Floor.",
+        "synthetic": true,
+        "stratum": 13,
+        "chunk_index": 448,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you calculate quantity take-off for spaces, and what quantities are added to each space?",
+      "relevant_chunk_ids": [
+        "ffbbd39f-9d4a-63b6-0421-22fbf61aae2e"
+      ],
+      "metadata": {
+        "source_page": 151,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Show the spaces, select all three, then use Perform Quantity Take-off with the Wall Tool or Slab Tool active; each space gets Qto_SpaceBaseQuantities with net floor area, gross perimeter, and volume based on 3 m height.",
+        "evidence": "click Perform Quantity Take-off (Shift+Q). You can also use the same button",
+        "synthetic": true,
+        "stratum": 14,
+        "chunk_index": 471,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "If a building element isn’t covered by a Bonsai tool, what should you do with something like a shop counter or sculpture?",
+      "relevant_chunk_ids": [
+        "192c0009-478d-42a9-285e-25f7a5e652cd"
+      ],
+      "metadata": {
+        "source_page": 160,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "Model it with regular Blender tools and then tell IFC what it is.",
+        "evidence": "For those, you model the shape with ordinary Blender tools and tell IFC what it is.",
+        "synthetic": true,
+        "stratum": 15,
+        "chunk_index": 499,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When editing a material layer set, what does the tick button do, and what extra option appears for wall and slab layer sets to control how layers are positioned?",
+      "relevant_chunk_ids": [
+        "d9517c13-76b5-1d11-f9ee-ee019f2126e5"
+      ],
+      "metadata": {
+        "source_page": 172,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "The tick saves the changes, and for wall and slab layer sets you can enable Use Custom Offset to place the layers from a named reference instead of the raw offset.",
+        "evidence": "The tick saves the changes and the cross discards them. The\npanel then shows, from top to bottom:",
+        "synthetic": true,
+        "stratum": 16,
+        "chunk_index": 538,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you start saving an existing property set as a template when it doesn’t already have one?",
+      "relevant_chunk_ids": [
+        "c4a5cc2f-aa7a-59b2-366f-d41201c14ff6"
+      ],
+      "metadata": {
+        "source_page": 181,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Use the Save Pset As Template icon in the set’s header.",
+        "evidence": "a set with no template shows a Save Pset As Template icon in its header.",
+        "synthetic": true,
+        "stratum": 17,
+        "chunk_index": 570,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why might the panel’s list be empty when I try to use bSDD in Bonsai?",
+      "relevant_chunk_ids": [
+        "5c6c0a79-c76e-86d1-c81d-1ab4a42482ef"
+      ],
+      "metadata": {
+        "source_page": 191,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "troubleshooting",
+        "answer": "Bonsai couldn’t reach the bSDD.",
+        "evidence": "If the panel's list is empty, Bonsai couldn't reach the bSDD.",
+        "synthetic": true,
+        "stratum": 18,
+        "chunk_index": 604,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you start IfcTester’s IDS editor from the panel, and what appears there while it is running?",
+      "relevant_chunk_ids": [
+        "e8d2d5a9-bf70-3d60-edee-3312200531ef"
+      ],
+      "metadata": {
+        "source_page": 202,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Use Start IfcTester Webapp; it opens the IDS editor on this computer, and the panel shows its ports, a Stop button, and a globe icon to open it in your browser.",
+        "evidence": "Starts IfcTester's IDS editor on this computer. While it runs, the panel",
+        "synthetic": true,
+        "stratum": 19,
+        "chunk_index": 638,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In Drawing Underlay, how do you make the underlay use the viewport's rendered shading instead of Blender's normal render?",
+      "relevant_chunk_ids": [
+        "23d5afa1-c1dc-a3a5-ab1d-bcb6e93ed1e9"
+      ],
+      "metadata": {
+        "source_page": 212,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Choose the style whose Render Type is Viewport; it uses the viewport’s rendered shading.",
+        "evidence": "Render Type: Viewport, which uses the Viewport's Rendered shading",
+        "synthetic": true,
+        "stratum": 20,
+        "chunk_index": 670,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you change text editing settings for a selected annotation, and what happens when you use the pencil, the edit command, or the cross icon?",
+      "relevant_chunk_ids": [
+        "bcbfd956-cf3d-4440-f194-134da675c315"
+      ],
+      "metadata": {
+        "source_page": 218,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Use the pencil icon to open the settings, Edit Text to save them, and the cross to discard them.",
+        "evidence": "The pencil (Enable Editing Text) opens the settings. Edit Text saves them and the cross discards them.",
+        "synthetic": true,
+        "stratum": 21,
+        "chunk_index": 687,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you open a sheet’s layout SVG for editing, and what does the Add Reference button do on a sheet?",
+      "relevant_chunk_ids": [
+        "289fdb02-932c-a867-070f-ba8fa429ded2"
+      ],
+      "metadata": {
+        "source_page": 228,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Use Open Sheet Layout to edit the layout SVG; Add Reference inserts an SVG imported from elsewhere, such as a site plan.",
+        "evidence": "Open Sheet Layout\nOpens the layout SVG for editing",
+        "synthetic": true,
+        "stratum": 22,
+        "chunk_index": 722,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Costing and Scheduling tab, what does the “Manual Quantification” panel do?",
+      "relevant_chunk_ids": [
+        "ce3a316c-bd32-472b-d057-9c427aba24d9"
+      ],
+      "metadata": {
+        "source_page": 238,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "It writes a single quantity, measured one way, to the selected elements.",
+        "evidence": "Manual Quantification\nWrites one quantity, measured one way, to the selected elements",
+        "synthetic": true,
+        "stratum": 23,
+        "chunk_index": 751,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you set up task A’s calendar and duration, including the special start date for A10, when creating the shell and core schedule?",
+      "relevant_chunk_ids": [
+        "a3934336-7f2d-b2c0-ae59-2aa54bc25c25"
+      ],
+      "metadata": {
+        "source_page": 251,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Set task A’s calendar to a 5-day week, then for each task set its duration with the Task Time control; for A10, also set the schedule start to 2027-03-01.",
+        "evidence": "Click the calendar icon (the square, Task Calendar), choose 5-day week and confirm. Child tasks use their parent's calendar.",
+        "synthetic": true,
+        "stratum": 24,
+        "chunk_index": 795,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which structural load classes can you choose from the load library’s class drop-down?",
+      "relevant_chunk_ids": [
+        "32ef382d-e413-e8b3-d204-73b13e6ee88a"
+      ],
+      "metadata": {
+        "source_page": 261,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "IfcStructuralLoadLinearForce, IfcStructuralLoadSingleForce, IfcStructuralLoadPlanarForce, IfcStructuralLoadTemperature, and others.",
+        "evidence": "a class drop-down (IfcStructuralLoadLinearForce, IfcStructuralLoadSingleForce,\nIfcStructuralLoadPlanarForce, IfcStructuralLoadTemperature and others)",
+        "synthetic": true,
+        "stratum": 25,
+        "chunk_index": 826,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why might the relation list in Brickschema References only show labels, and what should I do about it?",
+      "relevant_chunk_ids": [
+        "6d65932d-a41c-0586-41f0-5b5df0d2e007"
+      ],
+      "metadata": {
+        "source_page": 273,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "troubleshooting",
+        "answer": "It’s the same bug as above; use the script instead.",
+        "evidence": "The relation list only offers label. The bug above. Use the script.",
+        "synthetic": true,
+        "stratum": 26,
+        "chunk_index": 863,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you load two IFC models in Bonsai Viewer so they line up in the same position?",
+      "relevant_chunk_ids": [
+        "0e4fab7b-115e-facb-7881-7514153d72d9"
+      ],
+      "metadata": {
+        "source_page": 281,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Start Bonsai Viewer, create a new project, and add both IFC files together through Add Model so they open aligned.",
+        "evidence": "Start Bonsai Viewer and click New Project.\nClick Add Model › Add IFC File and choose 37-federated.ifc and disciplines/kmu-\nmep.ifc together.",
+        "synthetic": true,
+        "stratum": 27,
+        "chunk_index": 887,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you export just the ground floor model for the shop fitter using IFCPatch, and what query should you use?",
+      "relevant_chunk_ids": [
+        "5487c30c-e83b-2b82-3dac-058f0c30c2ed"
+      ],
+      "metadata": {
+        "source_page": 286,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Use ExtractElements with Load from Memory enabled, filter by IfcElement where location is \"Ground Floor\", then save to patches/kmu-ground-floor.ifc and run IFCPatch.",
+        "evidence": "Choose ExtractElements, and tick Load from Memory: this recipe is safe from\nmemory.\nSet Query to IfcElement, location = \"Ground Floor\".",
+        "synthetic": true,
+        "stratum": 28,
+        "chunk_index": 905,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When someone opens a Bonsai IFC in another tool, what should they expect to receive for walls, slabs, columns, and beams?",
+      "relevant_chunk_ids": [
+        "035b3089-5626-0acc-e17b-c68861877489"
+      ],
+      "metadata": {
+        "source_page": 304,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "They come through as solids with the correct class, materials, and properties, but not as native editable elements with layered updates.",
+        "evidence": "Walls, slabs, columns and beams as solids with the right class, materials and",
+        "synthetic": true,
+        "stratum": 29,
+        "chunk_index": 968,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do I open the Python Console in Blender to inspect the loaded reference model with Bonsai?",
+      "relevant_chunk_ids": [
+        "b3ed4384-8500-c97f-0581-fd14277ffcf7"
+      ],
+      "metadata": {
+        "source_page": 310,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Open the Python Console from the Scripting workspace, or press Shift+F4 in any area.",
+        "evidence": "Open the Python Console (Scripting workspace, or Shift+F4 in any area)",
+        "synthetic": true,
+        "stratum": 30,
+        "chunk_index": 988,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How does Bonsai turn a Python function’s type hints into UI controls, and what happens if a value is annotated as a Literal?",
+      "relevant_chunk_ids": [
+        "26aeeed7-dd4d-d2f2-00ab-9f45b58c2dac"
+      ],
+      "metadata": {
+        "source_page": 321,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "conceptual",
+        "answer": "Type hints are turned into form fields: for example, a float default becomes a number field, and a Literal annotation becomes a drop-down list.",
+        "evidence": "Type hints become fields. target: float = 0.1 shows as a number field called",
+        "synthetic": true,
+        "stratum": 31,
+        "chunk_index": 1018,
+        "half": "heldout",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does the render scene setup script create for a complete render scene, and what are the main settings used for the camera?",
+      "relevant_chunk_ids": [
+        "a371a039-6780-b61f-3c39-5c4ee2b56338"
+      ],
+      "metadata": {
+        "source_page": 333,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "It creates the sky, sun, ground plane, and camera; the camera is set to eye height 1.6 m, level, with a 22 mm lens and Shift Y 0.2.",
+        "evidence": "The scene needs a sky, a sun, a ground plane and a camera.",
+        "synthetic": true,
+        "stratum": 32,
+        "chunk_index": 1061,
+        "half": "tune",
+        "part": "chapters",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Spatial Decomposition panel, what does the eye icon in the header control for spatial elements like sites, buildings, storeys, and spaces?",
+      "relevant_chunk_ids": [
+        "368c3b29-116c-5aa2-d060-40f73fa9d10b"
+      ],
+      "metadata": {
+        "source_page": 346,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "It shows or hides those spatial elements in the Viewport.",
+        "evidence": "Shows or hides the spatial elements themselves (sites, buildings, storeys and spaces) in the Viewport",
+        "synthetic": true,
+        "stratum": 33,
+        "chunk_index": 1098,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does clicking the question mark in the group header do in the grouping and filtering area?",
+      "relevant_chunk_ids": [
+        "9bb44b35-bedf-2933-46a4-0e3a1986bc0d"
+      ],
+      "metadata": {
+        "source_page": 349,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "It opens the IfcOpenShell documentation for the query syntax used by searches, saved searches, and colour queries.",
+        "evidence": "The ? in the group's header opens the IfcOpenShell documentation for the query syntax",
+        "synthetic": true,
+        "stratum": 34,
+        "chunk_index": 1107,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which IFC attribute in the Objective editing panel records how the parts of a constraint are combined?",
+      "relevant_chunk_ids": [
+        "c1ed1956-540e-9cdb-4988-398dc7baf745"
+      ],
+      "metadata": {
+        "source_page": 364,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "LogicalAggregator",
+        "evidence": "LogicalAggregator (how its parts combine), ObjectiveQualifier (what kind of objective",
+        "synthetic": true,
+        "stratum": 35,
+        "chunk_index": 1147,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you start georeferencing in Bonsai, and what operator removes it afterward?",
+      "relevant_chunk_ids": [
+        "8091a4f0-83b8-835b-1585-76283bd8843e"
+      ],
+      "metadata": {
+        "source_page": 371,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Use the Add Georeferencing tool to create it, and Remove Georeferencing to delete it.",
+        "evidence": "Add Georeferencing (icon)\nAdd a new georeference\nbim.add_georeferencing",
+        "synthetic": true,
+        "stratum": 36,
+        "chunk_index": 1165,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you copy the current value of one attribute to all the selected elements in Bonsai?",
+      "relevant_chunk_ids": [
+        "340b2849-9327-eb3b-dc94-f36a1f8a63dd"
+      ],
+      "metadata": {
+        "source_page": 384,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Use the Copy Attribute To Selection control from that attribute’s dropdown.",
+        "evidence": "Copies this one attribute's current value to every selected element",
+        "synthetic": true,
+        "stratum": 37,
+        "chunk_index": 1200,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the pset bulk editing panel, which operator is used to apply the changes after editing properties?",
+      "relevant_chunk_ids": [
+        "d5fb9464-876f-f81f-5108-85a88288a4fd"
+      ],
+      "metadata": {
+        "source_page": 404,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "bim.add_edit_custom_property",
+        "evidence": "Apply Changes\nbim.add_edit_custom_property",
+        "synthetic": true,
+        "stratum": 38,
+        "chunk_index": 1250,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Placement panel, what does the Location control adjust for an element?",
+      "relevant_chunk_ids": [
+        "8664df4c-f99a-56ee-ef29-ff1e6afe9c97"
+      ],
+      "metadata": {
+        "source_page": 415,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "Its position along the X, Y, and Z axes in project units.",
+        "evidence": "Location  The element's position along X, Y and Z, in project units.",
+        "synthetic": true,
+        "stratum": 39,
+        "chunk_index": 1277,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the connections panel, what does a connection show when it has a realising element such as a weld, bolt, or bracket?",
+      "relevant_chunk_ids": [
+        "c0f73757-072f-5dbf-cbc5-0911a3aa929c"
+      ],
+      "metadata": {
+        "source_page": 427,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "It lists the realising element under the connection, and that element shows which elements it connects.",
+        "evidence": "a connection that has a realising element (a weld, a bolt, a bracket) lists it under the",
+        "synthetic": true,
+        "stratum": 40,
+        "chunk_index": 1308,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "If I’ve installed Sverchok, what actions does the panel let me do for an IFC element’s node graph and geometry update?",
+      "relevant_chunk_ids": [
+        "4e13c719-e449-7a0f-e4ce-baaa8547ca5e"
+      ],
+      "metadata": {
+        "source_page": 432,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "It lets you create a new Sverchok graph, update the element’s data from Sverchok, delete the selected graph, and import or export the graph as JSON.",
+        "evidence": "With Sverchok installed, the panel offers Create New Sverchok Graph for the",
+        "synthetic": true,
+        "stratum": 41,
+        "chunk_index": 1321,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do I update the current Blender material so it matches the style type for every object in the scene?",
+      "relevant_chunk_ids": [
+        "31990c08-9eb5-f2f9-9d06-fe4f9bd90eba"
+      ],
+      "metadata": {
+        "source_page": 450,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Use the Active Style Type setting.",
+        "evidence": "Update current blender material to match style type for all objects in the scene",
+        "synthetic": true,
+        "stratum": 42,
+        "chunk_index": 1367,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you create a new sheet with a chosen titleblock in Bonsai, and what happens to its layout file?",
+      "relevant_chunk_ids": [
+        "7f6ab282-7dc4-59f6-3c71-e28827e58284"
+      ],
+      "metadata": {
+        "source_page": 455,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Use Add Sheet after selecting the titleblock; Bonsai creates the sheet and its layout file.",
+        "evidence": "Adds a sheet with that titleblock, and creates its layout file",
+        "synthetic": true,
+        "stratum": 43,
+        "chunk_index": 1382,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you assign a flow control to a flow element in the Assign Flow Control panel?",
+      "relevant_chunk_ids": [
+        "f3951c0b-9475-c734-8652-f8d469360e8d"
+      ],
+      "metadata": {
+        "source_page": 473,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Select the controls and the flow element, then click the assign button.",
+        "evidence": "Select the controls and the flow element, then click: the controls are assigned",
+        "synthetic": true,
+        "stratum": 44,
+        "chunk_index": 1429,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Structural Load Cases panel, what does the ghost button do for a load case?",
+      "relevant_chunk_ids": [
+        "e0e8e492-6d79-be37-933b-c6353b55a335"
+      ],
+      "metadata": {
+        "source_page": 484,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "It opens that load case’s load groups.",
+        "evidence": "Enable Editing Structural Load Case Groups (ghost) Opens its load groups (below)",
+        "synthetic": true,
+        "stratum": 45,
+        "chunk_index": 1457,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the proposed property tool, what value should you enter if you want to create a boolean property?",
+      "relevant_chunk_ids": [
+        "5646a40f-d5b0-73f4-524b-3863d56b5508"
+      ],
+      "metadata": {
+        "source_page": 500,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Enter either \"true\" or \"false\".",
+        "evidence": "- 'true', 'false' to add a boolean property",
+        "synthetic": true,
+        "stratum": 46,
+        "chunk_index": 1497,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which button lets you calculate a cost item's value from its assigned resources in Cost Item Quantities?",
+      "relevant_chunk_ids": [
+        "26cbd25f-e74a-cf4a-a599-993f37cd9580"
+      ],
+      "metadata": {
+        "source_page": 509,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "The Resource Value button.",
+        "evidence": "Calculate cost item value based on it's resources.",
+        "synthetic": true,
+        "stratum": 47,
+        "chunk_index": 1518,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the task link controls, what does the Assign Predecessor button do when you click it on another row, and how do you remove an existing dotted link?",
+      "relevant_chunk_ids": [
+        "6fbba0cc-b852-8ddb-3cf0-3d6fcfe15ba1"
+      ],
+      "metadata": {
+        "source_page": 516,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "It makes the selected task a predecessor of the highlighted one; click the dotted arrow again to remove the link.",
+        "evidence": "On every other row: makes that task a predecessor of the highlighted one. A dotted arrow means it already is; click it to remove the link",
+        "synthetic": true,
+        "stratum": 48,
+        "chunk_index": 1535,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which control shows the .ttl file path and what does it represent in the Brick project panel?",
+      "relevant_chunk_ids": [
+        "787afdc3-e8f9-0324-31d6-2ccf5322b687"
+      ],
+      "metadata": {
+        "source_page": 531,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "The File control shows the .ttl file’s path.",
+        "evidence": "1 File The .ttl file's path",
+        "synthetic": true,
+        "stratum": 49,
+        "chunk_index": 1572,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the IFC diff controls, what does the command for handling deleted elements do, and why does it require loading?",
+      "relevant_chunk_ids": [
+        "bca50100-3b68-b1b3-d5b5-84a8e9493c2c"
+      ],
+      "metadata": {
+        "source_page": 540,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "It selects deleted elements, which are not present in the open model, so they need to be loaded first.",
+        "evidence": "Selects those deleted. They aren't in the open model, so this needs Load",
+        "synthetic": true,
+        "stratum": 50,
+        "chunk_index": 1597,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you add a Bonsai operator to the Quick Favorites menu?",
+      "relevant_chunk_ids": [
+        "b5978189-092b-24ae-f17e-5be6e024ec6a"
+      ],
+      "metadata": {
+        "source_page": 564,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Right-click the operator and choose Add to Quick Favorites.",
+        "evidence": "right-click and\nchoose Add to Quick Favorites to put it in the menu",
+        "synthetic": true,
+        "stratum": 51,
+        "chunk_index": 1652,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How does the Apply Void tool decide which shapes to use for cutting openings in walls, slabs, or roofs, and do you need a specific selection order?",
+      "relevant_chunk_ids": [
+        "47497e09-48be-b03d-03b8-fe12010480f4"
+      ],
+      "metadata": {
+        "source_page": 571,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "It uses the selected shape objects, and the selection order does not matter.",
+        "evidence": "Cuts openings in a wall, slab, or roof using selected shape objects",
+        "synthetic": true,
+        "stratum": 52,
+        "chunk_index": 1667,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In Item Mode, what kind of item can you add for a wall or slab that is built from layers, and why is that the only option?",
+      "relevant_chunk_ids": [
+        "ccb92967-8ad9-857a-071a-1f72fb7bacad"
+      ],
+      "metadata": {
+        "source_page": 587,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "A Half Space Solid, because the wall or slab’s shape comes from its layers.",
+        "evidence": "a wall or slab built from layers takes only a Half Space Solid, since its shape comes from its layers.",
+        "synthetic": true,
+        "stratum": 53,
+        "chunk_index": 1705,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which Bonsai operator assigns the active object as an aggregate, and what extra fields are needed when it’s launched from the Object Aggregates UI?",
+      "relevant_chunk_ids": [
+        "83f8b32a-3da2-1ae7-bbd5-55c475f67ebe"
+      ],
+      "metadata": {
+        "source_page": 599,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "procedural",
+        "answer": "Use bim.aggregate_assign_object; from the Object Aggregates UI, you need either Relating Whole or Related Part.",
+        "evidence": "Assign object as an aggregate to the\nselected IFC elements. If called from\nObject Aggregates UI, then either\n'Relating Whole' or 'Related Part' must",
+        "synthetic": true,
+        "stratum": 54,
+        "chunk_index": 1743,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which debug command copies information to the clipboard for bug reports?",
+      "relevant_chunk_ids": [
+        "3865574e-e1cb-d7f3-e882-8634e33f63e2"
+      ],
+      "metadata": {
+        "source_page": 613,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "Copy Debug Information.",
+        "evidence": "bim.copy_debug_information Copies debugging information to your clipboard for use in bug reports",
+        "synthetic": true,
+        "stratum": 55,
+        "chunk_index": 1778,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "If I paste BIM objects from the internal clipboard, what happens to their IFC data, and what should I use instead if I want to keep it?",
+      "relevant_chunk_ids": [
+        "bf5a523e-51b3-f716-8cdb-c9ad441ed341"
+      ],
+      "metadata": {
+        "source_page": 626,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "troubleshooting",
+        "answer": "The pasted objects are unlinked from IFC, so some IFC data is lost; use IFC Duplicate Objects to keep the IFC data.",
+        "evidence": "pasted objects will be unliked from IFC, so some IFC data will be lost",
+        "synthetic": true,
+        "stratum": 56,
+        "chunk_index": 1805,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which Bonsai command imports the latitude and longitude from an IFC site?",
+      "relevant_chunk_ids": [
+        "d04dcfe4-d927-af25-ce37-574d176c3f12"
+      ],
+      "metadata": {
+        "source_page": 632,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "bim.import_lat_long",
+        "evidence": "Imports the latitude / longitude from an IfcSite",
+        "synthetic": true,
+        "stratum": 57,
+        "chunk_index": 1818,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which Bonsai command lets you load a colourscheme from an IFC group?",
+      "relevant_chunk_ids": [
+        "c2e83739-fed0-7ff8-9678-b6de499350bc"
+      ],
+      "metadata": {
+        "source_page": 658,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "bim.load_colourscheme",
+        "evidence": "Load Colourscheme  bim.load_colourscheme  Load colourscheme from an IFC group",
+        "synthetic": true,
+        "stratum": 58,
+        "chunk_index": 1870,
+        "half": "tune",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What is the command identifier for enabling editing of a structural analysis model in Bonsai?",
+      "relevant_chunk_ids": [
+        "b68e9526-b23d-87e0-42c1-7153197e32e4"
+      ],
+      "metadata": {
+        "source_page": 667,
+        "chunk_method": "structured",
+        "chunking_config": "pymupdf_structured_maxchars800",
+        "question_type": "factual",
+        "answer": "bim.enable_editing_structural_analysis_model",
+        "evidence": "Enable Editing Structural Analysis Model bim.enable_editing_structural_analysis_model",
+        "synthetic": true,
+        "stratum": 59,
+        "chunk_index": 1888,
+        "half": "heldout",
+        "part": "reference",
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    }
+  ],
+  "dropped": {
+    "evidence_not_in_chunk": 5,
+    "copies_chunk_phrase": 5
+  }
+}

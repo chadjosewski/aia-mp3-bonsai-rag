@@ -1,0 +1,162 @@
+{
+ "1": {
+  "config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "question": "If the same property set is shared by several elements, what happens when you change it on one of them?",
+  "reference_answer": "It updates that property set for every linked element, not only the active one.",
+  "chunk_id": "5e925e89-0e11-4c3a-5848-58e875ec3278",
+  "passage": "If you've selected a type, this\nreads Type Properties.\nInherited Type Properties, with a chain icon: sets on the element's type, which\napply to every occurrence. You can't remove them from here. Change them on the\ntype.\nEach set's box has these controls:\nControl\nWhat it does\nTriangle\nExpands or collapses the set\nA number (only\non shared sets)\nHow many elements share this exact set. Changing a shared set changes it for all\nof them. Click the number to give the selected elements their own copy first\n(Unshare",
+  "judge": "yes"
+ },
+ "2": {
+  "config": "pymupdf_semantic_maxtok300",
+  "question": "How do I connect two MEP elements in Bonsai, and what does that command do?",
+  "reference_answer": "It connects the two selected elements using their nearest ports and adjusts them.",
+  "chunk_id": "47725261-4297-e693-e0b6-c28360a9799a",
+  "passage": "Bonsai\nshortens the segments, inserts a 90\u00b0 bend, and connects the bend's ports to both of\nthem. It also creates a fitting type, Bend, that later bends reuse.\nElement\nLength\nEast run\n12.50 m\nBend\n90\u00b0, 400 \u00d7 200\nSouth run\n5.50 m\nThe Duct Tool has more for editing a run: Extend (Shift+E) to the 3D cursor, Add\nTransition between two sizes, Add Bend, and Add Obstruction for a cap.",
+  "judge": "no"
+ },
+ "3": {
+  "config": "pymupdf_structured_maxchars800",
+  "question": "How do you use the offset tool to move selected objects in relation to their reference line?",
+  "reference_answer": "Use the Offset Walls tool to offset selected objects from their reference line.",
+  "chunk_id": "bd53778f-eccd-9437-5972-23abacba6a80",
+  "passage": "Wall Edit Tools in full\nSelect a wall and the Wall Tool's settings change to Wall Edit Tools. The same tools\nwork in the tool header, and each has a shortcut that works with the pointer over the\nViewport.\nParameter Adjustments. Change a value and click the refresh button beside it to\napply it to the selected walls:\nSetting\nWhat it changes\nHeight\nThe walls' height\nLength\nThe walls' length, measured from their start\nSlope\nHow far the walls lean\nOffset\nWhich face lies on the reference line: Exterior, Centreline or Interior\nOperations:\nOperation\nShortcut\nWhat it does\nExtend\nShift+E\nExtends or shortens the wall to the 3D cursor\nExtend Height\nCtrl+E\nExtends the wall's height to the 3D cursor's height\nTrim\nShift+T\nJoins two selected walls at a corner\nUnjoin Walls\nShift+U\nRemoves the joins from the selected walls\nMerge\nShift+M\nMerges two walls in line into one.",
+  "judge": "partly"
+ },
+ "4": {
+  "config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "question": "Which Bonsai command do you use to bring resource data in from a CSV file?",
+  "reference_answer": "bim.import_resources",
+  "chunk_id": "7b056642-ed1c-808e-ff41-acb045732462",
+  "passage": "Import resources from\na .csv file\nLoad Resources\nbim.load_resources\n\u2014\nRemove Resource\nbim.remove_resource\n\u2014\nRemove Resource\nQuantity\nbim.remove_resource_quantity\n\u2014\nRemove Usage\nConstraint\nbim.remove_usage_constraint\n\u2014\nUnassign\nResource\nbim.unassign_resource\nUnassign resource from\nthe selected objects\nroot\nLabel\nIdentifier\nTooltip\nAdd\nElement\nbim.add_element\nAdd an IFC physical product, construction type, and\nmore\nAssign IFC\nClass\nbim.assign_class\nAssign the IFC Class to the selected non-ifc objects.",
+  "judge": "yes"
+ },
+ "5": {
+  "config": "pymupdf_structured_maxchars800",
+  "question": "Which Bonsai operator is used to visualise a work schedule date range?",
+  "reference_answer": "bim.visualise_work_schedule_date_range",
+  "chunk_id": "d6e84975-1965-f09a-a680-fa7435004286",
+  "passage": "Let Bonsai work it out\nBack in Resources, with Bricklayers highlighted, click the calculator beside\nSchedule Work (Calculate Resource Work). Bonsai adds up the NetSideArea of\nthe task's four walls (175.4 m2) and divides by the rate: 175.4 \u00f7 20 = about 8.8\ndays of work.\nSet Schedule Usage to 2: two gangs of bricklayers.\nIn Task ICOM, click the calculator beside Resources (Calculate Task\nDuration). Bonsai divides each labour or equipment resource's work by its usage\nand takes the longest: 8.8 \u00f7 2 = 4.4 days, rounded up to whole days, 5.\nClick Re-calculate Schedule to move the dates (Chapter 33). A40 now finishes a\nweek earlier, and so does everything after it on the critical path.\nA working day is 8 hours unless the schedule's Pset_WorkControlCommon.WorkDayDuration\nsays otherwise.",
+  "judge": "no"
+ },
+ "6": {
+  "config": "pymupdf_structured_maxchars800",
+  "question": "In the schedule controls, what does the Unassigned button do?",
+  "reference_answer": "It selects every element no cost item counts.",
+  "chunk_id": "30d338b8-dc73-98cf-1cb4-2f020b54dfb7",
+  "passage": "Schedule tools: Export spreadsheet (CSV, XLSX or ODS to a folder), Generate\nspreadsheet browser (opens the schedule in Bonsai's web interface in your\nbrowser), Assigned (selects every element the schedule counts) and Unassigned\n(selects every element no cost item counts).\nSettings: Project Currency shows the currency, with an X to remove it, or No\ncurrency set with a currency drop-down (or Custom and an ISO 4217 code) and\n+. Schedule Columns adds named columns: each column is a category, so an\nitem can carry a separate value per column, such as Labour and Material.\n3.\n\u2022\n\u2022\n\u2022\n\nCost Item Tools.",
+  "judge": "yes"
+ },
+ "7": {
+  "config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "question": "Which Bonsai command is used to assign an object as an aggregate to selected IFC elements?",
+  "reference_answer": "bim.aggregate_assign_object",
+  "chunk_id": "78206e1d-cfc5-f0ae-964c-9d9915737744",
+  "passage": "with IFC-\naware versions. Over the 3D Viewport, in Object Mode:\nKey\nIn Bonsai\nG\nIFC Move. Behaves like Blender's G, and also picks up every part of an\nassembly, so a stair moves with its railings\nShift+D\nIFC Duplicate: copies the selected elements as new IFC elements, each with\na new GlobalId, then moves them\nAlt+D\nIFC Duplicate Linked: copies that share their shape with the original\nCtrl+Shift+D\nIFC Duplicate and Move Linked Aggregate: copies a whole assembly so\nthat the copies stay linked to it\n1.\n2.\n3.",
+  "judge": "no"
+ },
+ "8": {
+  "config": "pymupdf_semantic_maxtok300",
+  "question": "What does the Update Representation operator do when writing selected objects\u2019 representations back to IFC, and what side effect can happen if it converts them to tessellation?",
+  "reference_answer": "It writes the selected objects\u2019 representations to IFC, and tessellation conversion also removes material layer/profile set assignments.",
+  "chunk_id": "0d47d111-152e-a983-345a-438960752e0c",
+  "passage": "Converting\nto tesellation will also unassign\nmaterial layer/profile sets. A star in\nthe operator name indicates that\nactive object representation in IFC\nis not yet synced with Blender.\nALT+CLICK to apply openings to\nthe mesh\nbim.update_representation\nConvert To\nRectangle\nExtrusion\nWrite selected objects\nrepresentations to IFC. Converting\nto tesellation will also unassign\nmaterial layer/profile sets. A star in\nthe operator name indicates that\nactive object representation in IFC\nis not yet synced with Blender.\nALT+CLICK to apply openings to\nthe mesh\nbim.update_representation\nConvert To Circle\nExtrusion\nWrite selected objects\nrepresentations to IFC. Converting\nto tesellation will also unassign\nmaterial layer/profile sets. A star in\nthe operator name indicates that\nactive object representation in IFC\nis not yet synced with Blender.\nALT+CLICK to apply openings to\nthe mesh\nbim.update_representation\nbim.update_representation\n\nButton\nTooltip\nOperator\nConvert To\nArbitrary\nExtrusion\nWrite selected objects\nrepresentations to IFC. Converting\nto tesellation will also unassign\nmaterial layer/profile sets. A star in\nthe operator name indicates that\nactive object representation in IFC\nis not yet synced with Blender.",
+  "judge": "yes"
+ },
+ "9": {
+  "config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "question": "Which Bonsai command is used to assign an object as an aggregate to selected IFC elements?",
+  "reference_answer": "bim.aggregate_assign_object",
+  "chunk_id": "cb98405a-0aa6-2925-29c6-5e81973b06bf",
+  "passage": "an element that should become a part of this one. Also\nassigned straight away\n3\nAssign Object To\nAggregation (tick)\nDoes the same as picking, for the field you've filled. Greyed out\nuntil one is\n4\nCancel (X)\nLeaves the aggregate as it was\nButtons and settings\nButton\nTooltip\nOperator\nAssign Object To\nAggregation\nAssign object as an aggregate to the selected\nIFC elements. If called from Object\nAggregates UI, then either 'Relating Whole'\nor 'Related Part' must be provided. If called\ndirectly, active object",
+  "judge": "yes"
+ },
+ "10": {
+  "config": "pymupdf_semantic_maxtok300",
+  "question": "Why should I avoid using the online IFC viewer for a client\u2019s model?",
+  "reference_answer": "Because it uploads the file to the viewer\u2019s server, so the model is not kept local.",
+  "chunk_id": "f404ec97-20cc-9b54-5882-36aa1f9f32aa",
+  "passage": "Bonsai Web\nis for them. As announced on bonsaibim.org, it's meant to:\nOpen IFC models in the browser, with nothing to install and no plug-ins, on\ndesktops, tablets and phones.\nLet people orbit, pan and inspect a model: the basics of looking, not editing.\nShare by link. Send someone a web address and they see the model.\nKeep the model on the reader's computer. The page says models are read on\nthe reader's own device, in the browser, and never uploaded.\nThat last point matters for professional work. Most free web viewers upload your file to\nsomeone else's server first, which is why Chapter 6 warns against using one for a\nclient's model. A viewer that reads the file on your own device doesn't have that\nproblem.\nHow it works\nBonsai Web is the Viewer's engine compiled for the browser. The code is in the\nIfcOpenShell repository beside the Viewer's, and the 0.9.0post1 source shows how the\npieces fit:\nWebAssembly. The same C++ viewport as the desktop Viewer is compiled to\nWebAssembly, a format browsers run at close to native speed. That's how it can\nread a model on your device instead of on a server.\nWebGPU.",
+  "judge": "yes"
+ },
+ "11": {
+  "config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "question": "Which Bonsai recipe moves Revit classifications from occurrences to their types?",
+  "reference_answer": "FixRevitClassificationCodeTypes",
+  "chunk_id": "c76f157c-3f76-9b81-d7da-1ec58cde4c51",
+  "passage": "the ones you want. Each ticked property\nthen gets a field below the list, a drop-down if the bSDD gives allowed values. Fill\nthem in.\nClick Add bSDD Properties. Bonsai adds the values to the property sets the\nbSDD names, creating each set if the element doesn't have it yet.\n1.\n2.\n3.\n4.\n1.\n2.\n\u25e6\n\u25e6\n3.\n4.\n\nThe classification panels in full\nClassifications (project setup)\nProject Overview \u203a Project Setup \u203a Classifications manages the classification systems in\nthe project. Its Source drop-down chooses where a new",
+  "judge": "no"
+ },
+ "12": {
+  "config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "question": "How can I make a container the default one that new elements will be placed in?",
+  "reference_answer": "Use Set Default Container to mark it as the default container for new elements.",
+  "chunk_id": "a5dd173e-6828-7a3c-c7e2-ef473bdcbc32",
+  "passage": "none is set, it says\nWarning: No Default Container\nRefresh (circling\narrows)\nReloads the container list, if it's out of date\nClass drop-down and +\nAdds a new spatial element inside the active container, such as a storey\ninside a building. It asks for a name\nSet Default\nMakes the active container the default for new elements\nObject icon (Select\nContainer)\nSelects the container itself in the Viewport. Shift-click adds it to the\nselection, Alt-click removes it\nX (Delete Container)\nDeletes the active container.",
+  "judge": "yes"
+ },
+ "13": {
+  "config": "pymupdf_structured_maxchars800",
+  "question": "How do you use the offset tool to move selected objects in relation to their reference line?",
+  "reference_answer": "Use the Offset Walls tool to offset selected objects from their reference line.",
+  "chunk_id": "a62a4122-fafe-789f-73d3-34668807cae5",
+  "passage": "Each segment keeps its label, and the angle at the corner is shown:\n\u2022\n\u2022\n1.\n2.\n3.\n4.\n5.\n1.\n\nSteer the line while you measure or draw\nThese keys work in the Measure tool and in every tool that draws a polyline: walls,\nslabs and profiles (Chapter 12).\nKey\nWhat it does\nX, Y, Z\nLocks the next segment to that axis. Press the key again to unlock. The Wall and\nSlab tools have X and Y only\nShift+X,\nShift+Y,\nShift+Z\nDraws on the plane at right angles to that axis, through the last point: Shift+Z for\na horizontal plane at that height, Shift+X or Shift+Y for a vertical one.",
+  "judge": "no"
+ },
+ "14": {
+  "config": "pymupdf_fixed_size_chunk_size256_overlap50",
+  "question": "What options does the New IFC Project tool give you when starting a project in Bonsai?",
+  "reference_answer": "It can start a project from a template such as metric, imperial, a demo building, or the New Project Wizard.",
+  "chunk_id": "60b31f10-18d6-871a-19b6-12ad7b994ebe",
+  "passage": "Project\nThe same, with millimetres\nNew Imperial (ft)\nProject\nThe same, with feet\nNew Demo\nProject\nAn IFC4 project in millimetres, started from Bonsai's demo template, which\ncomes with ready-made types to model with\nNew Project\nWizard\nStarts a fresh session",
+  "judge": "yes"
+ },
+ "15": {
+  "config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "question": "If the render stops working after restarting Blender, what should you do before trying again?",
+  "reference_answer": "Export the geometry for simulation first.",
+  "chunk_id": "c83c16c8-c2cc-1582-310c-570660ac2e29",
+  "passage": "trivial, but it fixes a surprising number of first-run\nproblems.\n1.\n2.\n3.\n1.\n\nCheck the Blender version. Bonsai 0.9.0post1 needs Blender 5.1 or 5.2. A\nnewer or older Blender may refuse to install it or install it and then fail.\nTry a clean environment. Other add-ons can conflict with Bonsai. Find your\nBlender configuration folder, rename the folder for your version (for example 5.2\nto 5.2_backup), restart Blender, and install Bonsai again. If that works, re-enable\nyour other add-ons one at a time to find",
+  "judge": "no"
+ },
+ "16": {
+  "config": "pymupdf_semantic_maxtok300",
+  "question": "In the clash set settings, what does the \"Check All\" option do, and when does it apply?",
+  "reference_answer": "It keeps checking every triangle to find the worst clash point, instead of stopping at the first one, and it applies to intersection and clearance tests.",
+  "chunk_id": "05de372d-c4aa-0d71-e809-51b3e8aaf1bf",
+  "passage": "3.\n4.\n1.\n2.\n\u2022\n\u2022\n\u2022\n\nGrouping\nOn a real project, one duct run can cause hundreds of clashes. Smart Clash Manager,\nin the Clash Manager panel, groups nearby clashes into one issue each. At this version\nit needs the Python package scikit-learn, which isn't installed with Bonsai, and fails\nwith No module named 'sklearn' without it. Listed as E-18. 39.1 Smart clash grouping\nshows how to install it, and what the grouping makes of the reference building's\nclashes.\nSaving the setup\nThe import and export icons next to Add Clash Set save the clash sets themselves,\nwithout results, as a JSON file. Keep one in the project folder, so every check runs the\nsame way.\nFrom clashes to issues\nA clash list says where; it doesn't say who or what next. Choose a .bcf file instead of\n.json as the export path, and every clash becomes a BCF topic, with a viewpoint, that\nthe team can comment on and track. Chapter 40 does that.\nThe clash panels in full\nClash Sets\nControl\nWhat it does\nAdd Clash Set,\nimport, export\nAdds a set; loads or saves all sets as JSON\nThe list\nThe clash sets.",
+  "judge": "no"
+ },
+ "17": {
+  "config": "pymupdf_fixed_size_chunk_size256_overlap50",
+  "question": "Which Bonsai command fills a patch query from the currently selected elements?",
+  "reference_answer": "bim.patch_query_from_selected",
+  "chunk_id": "26d19766-9ba8-b5cc-7426-473ffc598b62",
+  "passage": "does.\nRunning it from Bonsai\nThe Patch panel lists only the recipes in IfcPatch's own recipes folder, inside Bonsai's\ninstallation. To add yours:\nFind the folder: in Blender's Python Console, run\npython import ifcpatch, os;",
+  "judge": "no"
+ },
+ "18": {
+  "config": "pymupdf_structured_maxchars800",
+  "question": "How do I print a chosen cost schedule to PDF in Bonsai?",
+  "reference_answer": "Use the Export Cost Schedule to PDF command to print the selected cost schedule as a PDF.",
+  "chunk_id": "14457067-7045-d4b3-87b1-f36c585a5820",
+  "passage": "The cost panels in full\nCost Schedules\nWith no schedule open, the top row reads N Cost Schedules Found (or No Cost\nSchedules found.), with Export All Schedules and a printer icon (Export Cost\nSchedule to PDF) when there are any, + to add a schedule and the import icon for a\nCSV. Each schedule row shows name[type] and:\nButton\nWhat it does\nList\nOpens the schedule's items for editing\nPencil\nEdits the schedule's attributes, such as Name, PredefinedType\nand Status\nDuplicate (Copy Cost\nSchedule)\nCopies the schedule with its items\nX\nDeletes the schedule\nWhile a schedule is open, the panel shows Currently editing: name[type], a cross to\nclose it, and:\nLinked CSV: the CSV file it was imported from, with a refresh icon to re-read it\nand an X to unlink it, or No CSV file found and an import icon.",
+  "judge": "yes"
+ },
+ "19": {
+  "config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "question": "If the same property set is shared by several elements, what happens when you change it on one of them?",
+  "reference_answer": "It updates that property set for every linked element, not only the active one.",
+  "chunk_id": "b62becd6-8e2a-4dee-1d43-c72cd4c15755",
+  "passage": "parametric sets show a red warning when you edit\nthem. Change those values in the tool that made the element instead, such as the stair\nor railing settings.\nProperty sets elsewhere. The same set boxes appear wherever IFC allows property\nsets:\nPanel\nWhere\nFor\nMaterial Property Sets\nUnder Materials, while\na material is being\nedited\nA material (Chapter 21)\nMaterial Set Item\nProperty Sets\nUnder Object Materials\nOne layer, profile or constituent while it's\nbeing edited. Otherwise it reads No\nMaterial Set Item",
+  "judge": "no"
+ },
+ "20": {
+  "config": "pymupdf_structured_maxchars800",
+  "question": "When should I open a big IFC in Bonsai Viewer instead of Studio, and what does the Viewer do differently with the model?",
+  "reference_answer": "Use Bonsai Viewer when you only need to inspect a large model; it keeps its own cache, streams geometry from the graphics card as you move, and simplifies small elements.",
+  "chunk_id": "d0fca41a-6e92-8dbf-0713-e13c3fc0d525",
+  "passage": "The first time it opens an IFC file it writes a compact\ncache beside it (a .ifcview file). Every later open reads the cache instead, and\ngeometry streams in as you look around.\n\u2022\n\nIt handles size. It draws from the GPU in chunks, keeps the visible parts loaded\nand streams the rest, and simplifies elements that are small on screen. Models\ntoo big for Studio are the point.\nIt federates. One Viewer project holds any number of models, grouped,\npositioned by their georeferencing, and saved as a small project file you can hand\nto someone else.\nIt's read-only. It never changes an IFC file. You can't break a consultant's model\nby looking at it.\nUse Studio to change a model and the Viewer to review the set.",
+  "judge": "yes"
+ }
+}

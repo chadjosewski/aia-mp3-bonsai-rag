@@ -1,0 +1,509 @@
+{
+  "created": "2026-12-16T22:20:52+00:00",
+  "rule": "evidence_match",
+  "keep_rule": "Recall@5 up, or Recall@5 equal and MRR up (tune half)",
+  "card": [
+    {
+      "step": "1 Grid best (brief's chunkers)",
+      "setup": {
+        "chunking": "pymupdf_semantic_maxtok300",
+        "embedding_model": "text-embedding-3-small",
+        "method": "vector",
+        "fusion": "minmax",
+        "alpha": 0.7,
+        "context_line": false,
+        "reranker": null,
+        "top_n": 20
+      },
+      "id": "embed-3-small_semantic_maxtok300_vector",
+      "tune": {
+        "recall_at_k": {
+          "1": 0.7,
+          "3": 0.9666666666666667,
+          "5": 1.0,
+          "10": 1.0,
+          "20": 1.0
+        },
+        "precision_at_k": {
+          "1": 0.7,
+          "3": 0.3222222222222222,
+          "5": 0.2,
+          "10": 0.1,
+          "20": 0.05
+        },
+        "mrr": 0.8288888888888889,
+        "map_score": 0.8288888888888889,
+        "ndcg_at_k": {
+          "1": 0.7,
+          "3": 0.8595192840476249,
+          "5": 0.8724143776221095,
+          "10": 0.8724143776221095,
+          "20": 0.8724143776221095
+        },
+        "total_queries": 30,
+        "avg_retrieval_time": 0.00374219000004814
+      },
+      "tune_single_chunk": {
+        "recall_at_k": {
+          "1": 0.6666666666666666,
+          "3": 0.9333333333333333,
+          "5": 0.9666666666666667,
+          "10": 0.9666666666666667,
+          "20": 1.0
+        },
+        "precision_at_k": {
+          "1": 0.6666666666666666,
+          "3": 0.31111111111111106,
+          "5": 0.19333333333333336,
+          "10": 0.09666666666666668,
+          "20": 0.05
+        },
+        "mrr": 0.7919607843137254,
+        "map_score": 0.7919607843137254,
+        "ndcg_at_k": {
+          "1": 0.6666666666666666,
+          "3": 0.821821625595243,
+          "5": 0.8347167191697277,
+          "10": 0.8347167191697277,
+          "20": 0.842710468055332
+        },
+        "total_queries": 30,
+        "avg_retrieval_time": 0.00374219000004814
+      },
+      "slices": {
+        "chapters": {
+          "n": 18.0,
+          "recall@5": 1.0,
+          "mrr": 0.9074074074074073
+        },
+        "reference": {
+          "n": 12.0,
+          "recall@5": 1.0,
+          "mrr": 0.7111111111111111
+        }
+      },
+      "decision": "baseline"
+    },
+    {
+      "step": "2 Structure-aware chunking",
+      "setup": {
+        "chunking": "pymupdf_structured_maxchars800",
+        "embedding_model": "text-embedding-3-small",
+        "method": "hybrid",
+        "fusion": "minmax",
+        "alpha": 0.7,
+        "context_line": false,
+        "reranker": null,
+        "top_n": 20
+      },
+      "id": "embed-3-small_structured_maxchars800_hybrid_a0.7",
+      "tune": {
+        "recall_at_k": {
+          "1": 0.6666666666666666,
+          "3": 0.9666666666666667,
+          "5": 1.0,
+          "10": 1.0,
+          "20": 1.0
+        },
+        "precision_at_k": {
+          "1": 0.6666666666666666,
+          "3": 0.3222222222222222,
+          "5": 0.2,
+          "10": 0.1,
+          "20": 0.05
+        },
+        "mrr": 0.7972222222222223,
+        "map_score": 0.7972222222222223,
+        "ndcg_at_k": {
+          "1": 0.6666666666666666,
+          "3": 0.8341239671428611,
+          "5": 0.8484798524119742,
+          "10": 0.8484798524119742,
+          "20": 0.8484798524119742
+        },
+        "total_queries": 30,
+        "avg_retrieval_time": 0.004061273333354621
+      },
+      "tune_single_chunk": {
+        "recall_at_k": {
+          "1": 0.6333333333333333,
+          "3": 0.9333333333333333,
+          "5": 0.9666666666666667,
+          "10": 1.0,
+          "20": 1.0
+        },
+        "precision_at_k": {
+          "1": 0.6333333333333333,
+          "3": 0.31111111111111106,
+          "5": 0.19333333333333336,
+          "10": 0.1,
+          "20": 0.05
+        },
+        "mrr": 0.7680555555555556,
+        "map_score": 0.7680555555555556,
+        "ndcg_at_k": {
+          "1": 0.6333333333333333,
+          "3": 0.8007906338095278,
+          "5": 0.8151465190786408,
+          "10": 0.8256620149714985,
+          "20": 0.8256620149714985
+        },
+        "total_queries": 30,
+        "avg_retrieval_time": 0.004061273333354621
+      },
+      "slices": {
+        "chapters": {
+          "n": 17.0,
+          "recall@5": 1.0,
+          "mrr": 0.857843137254902
+        },
+        "reference": {
+          "n": 13.0,
+          "recall@5": 1.0,
+          "mrr": 0.717948717948718
+        }
+      },
+      "decision": "dropped",
+      "note": "MRR change equals about 0.9 question(s) at rank 1"
+    },
+    {
+      "step": "3 Context line",
+      "setup": {
+        "chunking": "pymupdf_semantic_maxtok300",
+        "embedding_model": "text-embedding-3-small",
+        "method": "vector",
+        "fusion": "minmax",
+        "alpha": 0.7,
+        "context_line": true,
+        "reranker": null,
+        "top_n": 20
+      },
+      "id": "embed-3-small_semantic_maxtok300_vector_ctx",
+      "tune": {
+        "recall_at_k": {
+          "1": 0.5666666666666667,
+          "3": 0.8666666666666667,
+          "5": 1.0,
+          "10": 1.0,
+          "20": 1.0
+        },
+        "precision_at_k": {
+          "1": 0.5666666666666667,
+          "3": 0.28888888888888886,
+          "5": 0.2,
+          "10": 0.1,
+          "20": 0.05
+        },
+        "mrr": 0.7394444444444445,
+        "map_score": 0.7394444444444445,
+        "ndcg_at_k": {
+          "1": 0.5666666666666667,
+          "3": 0.7515812676190554,
+          "5": 0.8046224336116227,
+          "10": 0.8046224336116227,
+          "20": 0.8046224336116227
+        },
+        "total_queries": 30,
+        "avg_retrieval_time": 0.003627743333224013
+      },
+      "tune_single_chunk": {
+        "recall_at_k": {
+          "1": 0.5333333333333333,
+          "3": 0.8,
+          "5": 0.9666666666666667,
+          "10": 0.9666666666666667,
+          "20": 1.0
+        },
+        "precision_at_k": {
+          "1": 0.5333333333333333,
+          "3": 0.26666666666666666,
+          "5": 0.19333333333333336,
+          "10": 0.09666666666666668,
+          "20": 0.05
+        },
+        "mrr": 0.6997385620915033,
+        "map_score": 0.6997385620915033,
+        "ndcg_at_k": {
+          "1": 0.5333333333333333,
+          "3": 0.6972169425000068,
+          "5": 0.7646139937616871,
+          "10": 0.7646139937616871,
+          "20": 0.7726077426472915
+        },
+        "total_queries": 30,
+        "avg_retrieval_time": 0.003627743333224013
+      },
+      "slices": {
+        "chapters": {
+          "n": 18.0,
+          "recall@5": 1.0,
+          "mrr": 0.8277777777777778
+        },
+        "reference": {
+          "n": 12.0,
+          "recall@5": 1.0,
+          "mrr": 0.6069444444444444
+        }
+      },
+      "decision": "dropped",
+      "note": ""
+    },
+    {
+      "step": "4 Hybrid, reciprocal rank fusion",
+      "setup": {
+        "chunking": "pymupdf_semantic_maxtok300",
+        "embedding_model": "text-embedding-3-small",
+        "method": "hybrid",
+        "fusion": "rrf",
+        "alpha": 0.7,
+        "context_line": false,
+        "reranker": null,
+        "top_n": 20
+      },
+      "id": "embed-3-small_semantic_maxtok300_hybrid_rrf",
+      "tune": {
+        "recall_at_k": {
+          "1": 0.7,
+          "3": 0.9666666666666667,
+          "5": 0.9666666666666667,
+          "10": 0.9666666666666667,
+          "20": 0.9666666666666667
+        },
+        "precision_at_k": {
+          "1": 0.7,
+          "3": 0.3222222222222222,
+          "5": 0.19333333333333336,
+          "10": 0.09666666666666668,
+          "20": 0.04833333333333334
+        },
+        "mrr": 0.8277777777777777,
+        "map_score": 0.8277777777777777,
+        "ndcg_at_k": {
+          "1": 0.7,
+          "3": 0.8638836091666735,
+          "5": 0.8638836091666735,
+          "10": 0.8638836091666735,
+          "20": 0.8638836091666735
+        },
+        "total_queries": 30,
+        "avg_retrieval_time": 0.002410436666832538
+      },
+      "tune_single_chunk": {
+        "recall_at_k": {
+          "1": 0.6333333333333333,
+          "3": 0.9333333333333333,
+          "5": 0.9666666666666667,
+          "10": 0.9666666666666667,
+          "20": 0.9666666666666667
+        },
+        "precision_at_k": {
+          "1": 0.6333333333333333,
+          "3": 0.31111111111111106,
+          "5": 0.19333333333333336,
+          "10": 0.09666666666666668,
+          "20": 0.04833333333333334
+        },
+        "mrr": 0.7844444444444445,
+        "map_score": 0.7844444444444445,
+        "ndcg_at_k": {
+          "1": 0.6333333333333333,
+          "3": 0.8182479342857221,
+          "5": 0.8311430278602068,
+          "10": 0.8311430278602068,
+          "20": 0.8311430278602068
+        },
+        "total_queries": 30,
+        "avg_retrieval_time": 0.002410436666832538
+      },
+      "slices": {
+        "chapters": {
+          "n": 18.0,
+          "recall@5": 0.9444444444444444,
+          "mrr": 0.8518518518518519
+        },
+        "reference": {
+          "n": 12.0,
+          "recall@5": 1.0,
+          "mrr": 0.7916666666666666
+        }
+      },
+      "decision": "dropped",
+      "note": "MRR change equals about 0.0 question(s) at rank 1"
+    },
+    {
+      "step": "5 Reranker ms-marco-MiniLM-L-6-v2",
+      "setup": {
+        "chunking": "pymupdf_semantic_maxtok300",
+        "embedding_model": "text-embedding-3-small",
+        "method": "vector",
+        "fusion": "minmax",
+        "alpha": 0.7,
+        "context_line": false,
+        "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "top_n": 20
+      },
+      "id": "embed-3-small_semantic_maxtok300_vector_rerank-ms-marco-MiniLM-L-6-v2",
+      "tune": {
+        "recall_at_k": {
+          "1": 0.6666666666666666,
+          "3": 0.9666666666666667,
+          "5": 0.9666666666666667,
+          "10": 1.0,
+          "20": 1.0
+        },
+        "precision_at_k": {
+          "1": 0.6666666666666666,
+          "3": 0.3222222222222222,
+          "5": 0.19333333333333336,
+          "10": 0.1,
+          "20": 0.05
+        },
+        "mrr": 0.8166666666666667,
+        "map_score": 0.8166666666666667,
+        "ndcg_at_k": {
+          "1": 0.6666666666666666,
+          "3": 0.8515812676190554,
+          "5": 0.8515812676190554,
+          "10": 0.8634548405226561,
+          "20": 0.8634548405226561
+        },
+        "total_queries": 30,
+        "avg_retrieval_time": 0.2136646633334749
+      },
+      "tune_single_chunk": {
+        "recall_at_k": {
+          "1": 0.6666666666666666,
+          "3": 0.9333333333333333,
+          "5": 0.9666666666666667,
+          "10": 1.0,
+          "20": 1.0
+        },
+        "precision_at_k": {
+          "1": 0.6666666666666666,
+          "3": 0.31111111111111106,
+          "5": 0.19333333333333336,
+          "10": 0.1,
+          "20": 0.05
+        },
+        "mrr": 0.8083333333333333,
+        "map_score": 0.8083333333333333,
+        "ndcg_at_k": {
+          "1": 0.6666666666666666,
+          "3": 0.8305502758333402,
+          "5": 0.8449061611024532,
+          "10": 0.8567797340060539,
+          "20": 0.8567797340060539
+        },
+        "total_queries": 30,
+        "avg_retrieval_time": 0.2136646633334749
+      },
+      "slices": {
+        "chapters": {
+          "n": 18.0,
+          "recall@5": 0.9444444444444444,
+          "mrr": 0.8055555555555556
+        },
+        "reference": {
+          "n": 12.0,
+          "recall@5": 1.0,
+          "mrr": 0.8333333333333334
+        }
+      },
+      "decision": "dropped",
+      "note": "MRR change equals about 0.4 question(s) at rank 1"
+    },
+    {
+      "step": "6 Reranker bge-reranker-base",
+      "setup": {
+        "chunking": "pymupdf_semantic_maxtok300",
+        "embedding_model": "text-embedding-3-small",
+        "method": "vector",
+        "fusion": "minmax",
+        "alpha": 0.7,
+        "context_line": false,
+        "reranker": "BAAI/bge-reranker-base",
+        "top_n": 20
+      },
+      "id": "embed-3-small_semantic_maxtok300_vector_rerank-bge-reranker-base",
+      "tune": {
+        "recall_at_k": {
+          "1": 0.7333333333333333,
+          "3": 0.9333333333333333,
+          "5": 1.0,
+          "10": 1.0,
+          "20": 1.0
+        },
+        "precision_at_k": {
+          "1": 0.7333333333333333,
+          "3": 0.31111111111111106,
+          "5": 0.2,
+          "10": 0.1,
+          "20": 0.05
+        },
+        "mrr": 0.8333333333333334,
+        "map_score": 0.8333333333333334,
+        "ndcg_at_k": {
+          "1": 0.7333333333333333,
+          "3": 0.8464263086904791,
+          "5": 0.8751380792287052,
+          "10": 0.8751380792287052,
+          "20": 0.8751380792287052
+        },
+        "total_queries": 30,
+        "avg_retrieval_time": 1.3056092266667596
+      },
+      "tune_single_chunk": {
+        "recall_at_k": {
+          "1": 0.7,
+          "3": 0.9333333333333333,
+          "5": 1.0,
+          "10": 1.0,
+          "20": 1.0
+        },
+        "precision_at_k": {
+          "1": 0.7,
+          "3": 0.31111111111111106,
+          "5": 0.2,
+          "10": 0.1,
+          "20": 0.05
+        },
+        "mrr": 0.8166666666666667,
+        "map_score": 0.8166666666666667,
+        "ndcg_at_k": {
+          "1": 0.7,
+          "3": 0.8341239671428611,
+          "5": 0.8628357376810871,
+          "10": 0.8628357376810871,
+          "20": 0.8628357376810871
+        },
+        "total_queries": 30,
+        "avg_retrieval_time": 1.3056092266667596
+      },
+      "slices": {
+        "chapters": {
+          "n": 18.0,
+          "recall@5": 1.0,
+          "mrr": 0.8240740740740741
+        },
+        "reference": {
+          "n": 12.0,
+          "recall@5": 1.0,
+          "mrr": 0.8472222222222222
+        }
+      },
+      "decision": "kept",
+      "note": "MRR change equals about 0.1 question(s) at rank 1"
+    }
+  ],
+  "final": {
+    "chunking": "pymupdf_semantic_maxtok300",
+    "embedding_model": "text-embedding-3-small",
+    "method": "vector",
+    "fusion": "minmax",
+    "alpha": 0.7,
+    "context_line": false,
+    "reranker": "BAAI/bge-reranker-base",
+    "top_n": 20
+  },
+  "final_id": "embed-3-small_semantic_maxtok300_vector_rerank-bge-reranker-base"
+}

@@ -1,0 +1,492 @@
+{
+  "chunking_config": "pymupdf_sentence_sent5_overlap1",
+  "generator_model": "gpt-5.4-mini",
+  "prompt_version": "qa_v1",
+  "items": [
+    {
+      "question": "What prefix do standard IFC property sets use, and what is one example of such a set for walls?",
+      "relevant_chunk_ids": [
+        "3dfb3030-f22c-cc22-64c5-362106c025ac"
+      ],
+      "metadata": {
+        "source_page": 4,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "factual",
+        "answer": "They start with Pset_, such as Pset_WallCommon.",
+        "evidence": "Standard property sets are defined by IFC and start with Pset_, for example Pset_WallCommon",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you turn on the section tool and place a section plane on a surface in the model?",
+      "relevant_chunk_ids": [
+        "58dbb5cb-3af4-b563-cbca-31a8c79aac8d"
+      ],
+      "metadata": {
+        "source_page": 15,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Press K, or choose Navigate > Section, then click a surface to add a section plane aligned to it.",
+        "evidence": "Press K, or click Navigate › Section, to switch on the section tool. Then:",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does Chapter 3 cover in the Blender viewport for Bonsai?",
+      "relevant_chunk_ids": [
+        "1f037ef6-69e5-cf0b-da33-df893156999b"
+      ],
+      "metadata": {
+        "source_page": 29,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "factual",
+        "answer": "The snap settings, decorators, and modes Bonsai adds to the viewport.",
+        "evidence": "Chapter 3 named the snap settings, decorators and modes that Bonsai adds to the\nViewport.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Materials sub-tab, what do Materials represent in the project?",
+      "relevant_chunk_ids": [
+        "87e5c448-0422-b61d-13d8-86256007ac34"
+      ],
+      "metadata": {
+        "source_page": 40,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "factual",
+        "answer": "Every material in the project.",
+        "evidence": "Materials (Material Property Sets,\nMaterial Classifications)\nEvery material in the project",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In Object Mode, what does the Bonsai Decorators option for georeference display at the origin?",
+      "relevant_chunk_ids": [
+        "3abb8439-be73-470d-a314-c679b316e70b"
+      ],
+      "metadata": {
+        "source_page": 45,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "factual",
+        "answer": "The project's coordinate systems and north arrow.",
+        "evidence": "The project's coordinate systems and north arrow at the origin",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you add selected elements to the active container when using the container tools, and what happens to parts of an assembly?",
+      "relevant_chunk_ids": [
+        "908e45c3-e660-6c22-af0d-aeb0899a9169"
+      ],
+      "metadata": {
+        "source_page": 63,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Use Assign Container; it moves the selected elements into the active container, but parts of an assembly are skipped.",
+        "evidence": "Assign Container (folder with arrow)\nMoves the selected elements into the active container. Parts of an",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the FZK-Haus wall example, what property does Pset_WallCommon contain, and what does it mean when a property set has any other name?",
+      "relevant_chunk_ids": [
+        "7ff52276-eee7-9438-539d-598a1196171d"
+      ],
+      "metadata": {
+        "source_page": 67,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "factual",
+        "answer": "Pset_WallCommon contains only ThermalTransmittance, and any other name indicates a custom set created by the model author.",
+        "evidence": "Pset_WallCommon holds just ThermalTransmittance. Any other name means a custom set defined by whoever made the model.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When entering an attribute name, why should you keep the code short, and what example values are shown for LongName and Phase before saving?",
+      "relevant_chunk_ids": [
+        "1f24704d-7056-c333-177d-db15a034024c"
+      ],
+      "metadata": {
+        "source_page": 81,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Because many tools display only that field; the example values are LongName = \"Karlsruhe mixed-use building\" and Phase = \"Design\".",
+        "evidence": "many tools show only this field.\nLongName: Karlsruhe mixed-use building.\nPhase: Design.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Aggregates panel, what do you click after setting the whole so the selected object is assigned to that aggregation?",
+      "relevant_chunk_ids": [
+        "80256bc2-7e5a-a975-859a-45ecd9d634cd"
+      ],
+      "metadata": {
+        "source_page": 93,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Click Assign Object To Aggregation.",
+        "evidence": "Click Assign Object To Aggregation.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you get back to a square corner after making a fillet between two walls, and can you undo that join with the usual unjoin or link controls?",
+      "relevant_chunk_ids": [
+        "0345fa18-21c8-b68a-2e1a-0fdf02e20b4f"
+      ],
+      "metadata": {
+        "source_page": 109,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "troubleshooting",
+        "answer": "Delete the curved wall, then join the two walls again if needed; the fillet join cannot be undone with Unjoin or the link icons.",
+        "evidence": "A fillet's joins can't be undone with Unjoin or the link icons.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When tracing the upper slabs, which storey should each slab be placed in, and which one belongs to the roof storey?",
+      "relevant_chunk_ids": [
+        "accf23a6-2fe1-f854-3aa5-991ee2ef1e98"
+      ],
+      "metadata": {
+        "source_page": 119,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Each slab goes in the storey whose floor it forms, and the roof slab goes in the Roof storey.",
+        "evidence": "Each slab goes in the storey whose floor it forms. The roof slab goes in the Roof storey.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you position a door so it is centered on a wall, and where would a 1.8 m-wide door start if the center is at x = 9.0 m?",
+      "relevant_chunk_ids": [
+        "ccc8290e-62c2-b9f7-224c-9bd075778c89"
+      ],
+      "metadata": {
+        "source_page": 132,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Center the door at x = 9.0 m; a 1.8 m door starts at x = 8.1 m.",
+        "evidence": "The door should be centred on the wall at x = 9.0 m. A 1.8 m door therefore starts at x",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "If a stair is climbing the wrong direction or ends up outside the building, which placement rotation should be checked?",
+      "relevant_chunk_ids": [
+        "e0a3a5c5-f954-d920-67c1-213bb91e3496"
+      ],
+      "metadata": {
+        "source_page": 141,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "troubleshooting",
+        "answer": "Check Rotation Z in Placement.",
+        "evidence": "The stair climbs the wrong way, or sits outside the building. : Check Rotation Z",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you create a notch cutout in the shop counter using a boolean operation?",
+      "relevant_chunk_ids": [
+        "a60af1f6-e929-8cd0-8ba0-6ae0182309e4"
+      ],
+      "metadata": {
+        "source_page": 158,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Select the counter, add a cube at the corner with the 3D cursor, then apply a Boolean Difference on the counter using that cube as the cutter.",
+        "evidence": "In Booleans, click the arrow to edit them, choose DIFFERENCE, and click +.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you add the KMU_Handover property set to another external wall and enter its values?",
+      "relevant_chunk_ids": [
+        "b2e627f7-d72f-7488-966f-cfd9443ce1ca"
+      ],
+      "metadata": {
+        "source_page": 181,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Select another external wall, pick KMU_Handover from Property Sets, click +, then fill in 331, TBC, and 5 before saving.",
+        "evidence": "Select another external wall. Its Property Sets drop-down now lists KMU_Handover",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why doesn’t the wall common property set show up when I’m working with a slab?",
+      "relevant_chunk_ids": [
+        "08a3b1ef-1cf7-7a37-a474-6c45f7f63e6c"
+      ],
+      "metadata": {
+        "source_page": 184,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "troubleshooting",
+        "answer": "Because Bonsai only shows standard property sets whose applicable classes match the selected element, so Pset_WallCommon won’t appear for a slab.",
+        "evidence": "Bonsai only lists the standard sets whose applicable classes include the selected element.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In Project Setup > Classifications, what do you use to add a classification system from a loaded IFC classification library, and what happens if no library is loaded?",
+      "relevant_chunk_ids": [
+        "3f0da963-a652-3557-5b48-3a702b459a1b"
+      ],
+      "metadata": {
+        "source_page": 190,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Use the import icon to load a different library file and then the plus button to add the chosen system; if no library is loaded, the row shows No Active Classification Library and only the import icon is available.",
+        "evidence": "the import icon (Load Classification Library) to load a different file, and + to add the chosen system to the project. With no library loaded, the row reads No Active Classification Library",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you add a wall shape to a presentation layer, and what do the plus, magnifying glass, and X icons do in the representations list?",
+      "relevant_chunk_ids": [
+        "ed3451d8-a617-a8be-56b3-bbdba130e384"
+      ],
+      "metadata": {
+        "source_page": 205,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Select a wall and click the diamond in the A-WALL row; the plus adds the shape to a layer, the magnifying glass opens that layer in Presentation Layers, and the X removes the shape from it.",
+        "evidence": "Select a wall. Click the diamond in the A-WALL row. The same assignment shows in Geometry and Materials",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you open an already-made SVG drawing without triggering a new generation, and what does Shift-click do here?",
+      "relevant_chunk_ids": [
+        "80ca8eb8-d73e-a587-f450-9f7f3d98def7"
+      ],
+      "metadata": {
+        "source_page": 211,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Use Eye (Open Drawing); Shift-click opens all ticked drawings.",
+        "evidence": "Eye (Open Drawing) Opens the existing SVG without regenerating it. Shift-click opens every ticked drawing",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the quantity tool, what kind of functions should you pick if you want measurements that ignore openings, and which example function is given for that?",
+      "relevant_chunk_ids": [
+        "79602a6b-e461-68b8-99a7-3a9a041de036"
+      ],
+      "metadata": {
+        "source_page": 238,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "factual",
+        "answer": "Pick a gross function; one example is gross_get_volume.",
+        "evidence": "Gross functions measure the element without its openings, net ones with them: for example net_get_side_area, gross_get_volume or",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In Task Tools, what do you click to create a summary task before editing it?",
+      "relevant_chunk_ids": [
+        "e35c8cc4-1a27-64bc-bd6a-1a8c123ff591"
+      ],
+      "metadata": {
+        "source_page": 251,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Click Add Summary Task, then select it and click Edit.",
+        "evidence": "In Task Tools, click Add Summary Task. Select it and click Edit.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you run the script that creates the frame members and connections in one go, and what does the Info area show afterward?",
+      "relevant_chunk_ids": [
+        "c2caedb7-e022-b591-3bf5-eda23d0eca97"
+      ],
+      "metadata": {
+        "source_page": 259,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Open project/scripts/frame_b.py in the Text Editor, run it, and the Info area will say it created 5 members and 6 connections.",
+        "evidence": "Click Run Script (▶). The Info area reports Created 5 members and 6",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Duct Tool, what actions can you use to edit a run besides extending it to the 3D cursor?",
+      "relevant_chunk_ids": [
+        "2c62a971-6305-1f62-c831-f60216499e66"
+      ],
+      "metadata": {
+        "source_page": 267,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "You can add a transition between two sizes, add a bend, or add an obstruction for a cap.",
+        "evidence": "The Duct Tool has more for editing a run: Extend (Shift+E) to the 3D cursor, Add Transition between two sizes, Add Bend, and Add Obstruction for a cap.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you inspect the SA-02 branch to confirm both the beam clash and the 80 mm clearance to the slab above?",
+      "relevant_chunk_ids": [
+        "ee172d46-91f5-ac75-83f1-f704acc6ec06"
+      ],
+      "metadata": {
+        "source_page": 281,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Frame the SA-02 branch with F, then use L and click the top of the main run to read the 80 mm gap.",
+        "evidence": "Click the SA-02 branch and press F to frame it: it runs straight through the beam",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What does BCF add to a clash list when you want to track who will handle an issue and what was agreed?",
+      "relevant_chunk_ids": [
+        "16e8befb-87c2-f686-4392-3084bdd5ea41"
+      ],
+      "metadata": {
+        "source_page": 295,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "conceptual",
+        "answer": "It adds issue management details like title, status, assignee, comments, and viewpoints.",
+        "evidence": "each issue is a topic with a title, status, assignee and comments, plus viewpoints",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In Bonsai, what library does it use to read, edit, and write IFC files?",
+      "relevant_chunk_ids": [
+        "fea29bb3-6f68-7369-5c42-33ff56a3e853"
+      ],
+      "metadata": {
+        "source_page": 309,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "factual",
+        "answer": "IfcOpenShell",
+        "evidence": "Everything Bonsai does, it does through IfcOpenShell: a library that reads, edits and",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Which Bonsai recipe turns a model into SQLite or MySQL, and what settings does it expose for that conversion?",
+      "relevant_chunk_ids": [
+        "44c758b5-7faf-a13c-93a2-6bba13602c43"
+      ],
+      "metadata": {
+        "source_page": 318,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "factual",
+        "answer": "Ifc2Sql; it offers SQL type, MySQL server details, and options for the full schema, inverses, property sets, and geometry.",
+        "evidence": "Converts the whole model to SQLite or\nMySQL\nSql Type, server\ndetails for MySQL, and\noptions for the full\nschema, inverses, property sets and\ngeometry",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why might the external material be missing after I open an IFC file in Blender?",
+      "relevant_chunk_ids": [
+        "727005e4-69b3-4330-cd61-c54399471436"
+      ],
+      "metadata": {
+        "source_page": 334,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "troubleshooting",
+        "answer": "The .blend library is not in the path the IFC expects; the external style location is relative to the IFC file.",
+        "evidence": "The .blend library isn't where the IFC says. Check the Location in the External style: it's relative to the IFC",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you reload the library file currently loaded in the library browser?",
+      "relevant_chunk_ids": [
+        "40c93d93-7e20-7bb0-1178-f6635ab30cbc"
+      ],
+      "metadata": {
+        "source_page": 357,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Alt+click the Select Library file icon.",
+        "evidence": "ALT+click to reload the current loaded library file.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you apply the current element value rows back into the text literal for a text annotation?",
+      "relevant_chunk_ids": [
+        "d0178121-0624-32b1-5f57-3104e970f145"
+      ],
+      "metadata": {
+        "source_page": 401,
+        "chunk_method": "sentence",
+        "chunking_config": "pymupdf_sentence_sent5_overlap1",
+        "question_type": "procedural",
+        "answer": "Use the Apply to Literal button/operator, which concatenates all element value rows and applies them to the literal.",
+        "evidence": "Apply to Literal  Concatenate all element value rows and apply to the literal",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    }
+  ],
+  "dropped": {
+    "evidence_not_in_chunk": 5,
+    "copies_chunk_phrase": 4,
+    "surplus": 9
+  }
+}

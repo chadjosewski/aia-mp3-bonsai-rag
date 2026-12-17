@@ -1,0 +1,11 @@
+{
+  "metric": "mrr",
+  "experiment_id": "embed-3-large_fixed_256_50_hybrid",
+  "score": 0.9388888888888889,
+  "meets_targets": {
+    "mrr": true,
+    "recall@5": true,
+    "map": true,
+    "ndcg@5": true
+  }
+}

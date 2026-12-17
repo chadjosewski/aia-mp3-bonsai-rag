@@ -1,0 +1,34 @@
+{
+  "pymupdf_fixed_size_chunk_size256_overlap50": {
+    "total_chunks": 5635,
+    "avg_chars": 252.1,
+    "min_chars": 77,
+    "max_chars": 256,
+    "mid_word_splits": 0,
+    "share_ending_at_sentence": 0.065
+  },
+  "pymupdf_fixed_size_chunk_size512_overlap100": {
+    "total_chunks": 2818,
+    "avg_chars": 508.2,
+    "min_chars": 233,
+    "max_chars": 512,
+    "mid_word_splits": 0,
+    "share_ending_at_sentence": 0.068
+  },
+  "pymupdf_sentence_sent5_overlap1": {
+    "total_chunks": 2360,
+    "avg_chars": 611.7,
+    "min_chars": 14,
+    "max_chars": 2155,
+    "mid_word_splits": 0,
+    "share_ending_at_sentence": 0.892
+  },
+  "pymupdf_semantic_maxtok300": {
+    "total_chunks": 1339,
+    "avg_chars": 866.0,
+    "min_chars": 237,
+    "max_chars": 1357,
+    "mid_word_splits": 0,
+    "share_ending_at_sentence": 0.833
+  }
+}

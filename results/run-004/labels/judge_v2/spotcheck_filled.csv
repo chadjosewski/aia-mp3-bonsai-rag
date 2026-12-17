@@ -1,0 +1,424 @@
+﻿id,question,reference_answer,passage,your_verdict
+1,"Which Bonsai command is used to add a proposed property value, and what happens if the value is not one of the predefined choices?",Use bim.add_proposed_prop; any other value is stored as a string property.,"added as a string property
+bim.add_proposed_prop
+Select
+Similar
+—
+bim.select_similar
+{...}
+—
+{...}
+Select URI
+Attribute
+(icon)
+Select a local file
+bim.select_uri_attribute
+Setting
+Tooltip
+Choices
+Pset Name
+—
+—
+Property Name
+—
+Default MyProperty
+Property",partly
+2,"How do you apply the kmu stylesheet to a drawing, and where should the CSS file be placed?","Copy kmu.css into the drawings/assets/ folder next to your IFC file, beside default.css, then select the drawing’s camera.","Every drawing that uses the stylesheet picks the standard up, and so
+does every drawing you add later.
+Concepts
+Drawings are styled with CSS
+An SVG drawing is styled the same way as a web page, with CSS (Cascading Style
+Sheets). Each drawing names its stylesheet in EPset_Drawing.Stylesheet. When you create
+the drawing, Bonsai copies that stylesheet into the SVG.",no
+3,What options does the New IFC Project tool give you when starting a project in Bonsai?,"It can start a project from a template such as metric, imperial, a demo building, or the New Project Wizard.","units and template yourself
+Choose New Metric (m) Project.
+Ctrl+N and the File menu
+The File menu prints Ctrl N next to Blender's own New, not next to New IFC
+Project. With Bonsai installed, the key is reassigned: Ctrl+N opens the New IFC
+Project menu and",partly
+4,"In Bonsai's Construction Scheduling work plans area, what does the ""Work Plans Found"" control tell you?","It shows how many work plans there are, or none.","Starts closed.
+#
+Control
+What it does
+1
+Work Plans Found
+How many work plans there are, or No Work Plans found.
+2
+Add Work Plan (+)
+Adds one
+KMU has no work plan; this one was added for the picture. Each plan, when no plan is
+being edited, has a pencil for its attributes, a schedules icon to open its work
+schedules (as here) and an X to delete it.
+#
+Control
+What it does
+1
+Work Plans Found
+2
+Add Work Plan (+)
+3
+Work plan
+The plan being edited
+4
+Cancel
+Closes it
+5
+Work schedule
+A schedule to put in the plan.",yes
+5,"In the schedule controls, what does the Unassigned button do?",It selects every element no cost item counts.,"6
+Generate
+spreadsheet browser
+Opens the schedule as a page in Bonsai's web interface, in your
+browser
+7
+Project Currency
+Shows the currency settings (below)
+8
+Schedule Columns
+Shows the column settings (below)
+9
+Assigned
+Selects every element the schedule counts
+10
+Unassigned
+Selects every element no cost item counts: a quick check for
+something missed
+11
+Attributes
+GlobalId, Name, Description, ObjectType and Identification
+12
+PredefinedType
+The kind of schedule: BUDGET, COSTPLAN, ESTIMATE, TENDER,
+PRICEDBILLOFQUANTITIES, UNPRICEDBILLOFQUANTITIES or
+SCHEDULEOFRATES
+13
+Status
+Such as DRAFT or APPROVED, as text
+14
+SubmittedOn,
+UpdateDate",yes
+6,Which Bonsai command refreshes the available IFC materials so they can be mapped again?,bim.refresh_ifc_materials,"Bonsai's additions to Blender's menus
+Several Blender menus get IFC-aware versions of their commands. Use these instead of
+Blender's own on IFC elements, so that the IFC data stays correct.
+Where
+Item
+What it does
+Object menu and the Viewport
+right-click",no
+7,"If the same property set is shared by several elements, what happens when you change it on one of them?","It updates that property set for every linked element, not only the active one.","a profile set, its Profile. Save Changes keeps them
+Duplicate (layer
+sets)
+Copies the layer, with its material and thickness
+X
+Removes the item from the set
+An IfcMaterialList has no pencil: its items are only materials, so you add, reorder and
+remove them.
+Edits to a set change every element that uses it. Elements whose set comes from a type
+change with the type.
+1.
+2.
+3.
+4.
+
+Properties on layers and profiles
+Sometimes a property belongs to one use of a material, not to the material in general:
+the",no
+8,How do you make Bonsai apply changed tolerances to an already processed model?,Delete the model’s .ifcview file and open the model again.,"Tidy grids and levels
+Bonsai generates the grid lines, level lines and section marks on each drawing from the
+model, as annotations you can edit. In elevations and sections they span the whole
+view, so their bubbles sit on the edge, half cut off (see screenshot 26-05). Shorten
+them:
+Activate the south elevation and select a grid line, such as 01.
+Press Tab to edit it, select its top point, and move it down to 12.6 m. Move the
+bottom point up to −1.2 m.
+Do the same for the other grid lines and the section mark.",no
+9,How do you tag every currently selected element in the drawing?,Use the Bulk Tag control.,"per selected element, assigned to it and placed on it
+Readjust
+(Shift+G)
+Moves the selected tags back to the elements they're assigned to, after those
+elements have moved
+Filter by
+Camera
+Deselects everything the active drawing's camera doesn't see. Do this before
+Bulk Tag, so you don't tag elements on other storeys
+1.
+2.
+3.
+4.
+5.
+
+Control
+What it does
+Edit Text
+(Shift+E)
+Shown when a text is selected. Opens its text settings in a pop-up
+Copy To
+Drawing
+Shown when annotations are selected. Copies them to",yes
+10,Which Bonsai command sets up the default task columns?,bim.setup_default_task_columns,"as a Gantt chart in Bonsai's web interface, in
+your browser
+3
+Re-calculate
+Schedule
+Works out every task's dates from the durations, the links between
+tasks and the calendar
+4
+Schedule Columns
+Shows the column settings (pictured below)
+5
+Select Assigned",no
+11,What happens to any subcontexts when you remove a context with the remove_context setting?,They are also removed.,"context
+Label
+Identifier
+Tooltip
+Add
+Subcontext
+bim.add_context
+—
+Disable
+Editing
+Context
+bim.disable_editing_context
+—
+Edit Context
+bim.edit_context
+—
+Enable
+Editing
+Context
+bim.enable_editing_context
+—
+Remove
+Context
+bim.remove_context
+Remove representation context. Any
+representation geometry that is assigned to the
+context is also removed. If a context is removed,
+then any subcontexts are also removed",yes
+12,"In the default settings, what does the ""Tolerance"" value control when you are selecting objects?",It sets how close a point has to be before it counts for selection.,"Selecting
+Action
+How
+Select one object
+Click it
+Add or remove from the selection
+Shift + click
+Select everything visible
+A
+Select nothing
+Alt+A
+Box select
+Drag from empty space with the Select Box or Explore tool
+The last object you click is the active object, drawn in a lighter outline. The Properties
+panel shows data for the active object. When this book says ""select the wall"", it means
+make it the active object.
+Clicking in the Viewport selects whole elements. In Chapter 5 you'll use Bonsai's
+Select buttons, which pick every element of a class, type, container or material at
+once. That's usually faster than clicking.",no
+13,How do you use the offset tool to move selected objects in relation to their reference line?,Use the Offset Walls tool to offset selected objects from their reference line.,"Bonsai builds the wall's 3D shape from these values. You never set the thickness on a
+wall itself. Change the layers in the type, and every wall of that type regenerates.
+The reference line and offsets
+Each wall has a reference line, the line you draw. When you draw, Bonsai's Offset
+setting decides which face of the wall lies on that line:
+Offset
+Line runs along
+Exterior
+The face of the first layer
+Centreline
+The middle of the wall
+Interior
+The face of the last layer
+The reference building's grid marks the outside face of the building, so we'll draw with
+Exterior, the default.",partly
+14,How do you make a property set stop being shared with other linked elements so it only applies to the selected objects?,Use Unshare Pset to copy it so it is linked only to the selected objects.,"(icon)
+—
+bim.toggle_pset_expansion
+Edit Pset
+(icon)
+—
+bim.edit_pset
+Disable Pset
+Editing (icon)
+—
+bim.disable_pset_editing
+Enable Pset
+Editing (icon)
+—
+bim.enable_pset_editing
+Remove Pset
+(icon)
+—
+bim.remove_pset
+Unshare
+Pset
+Click to copy a pset as linked only to the selected
+objects. If multiple objects are selected, each will
+get a separate pset copy. Otherwise changing a
+pset shared by multiple elements will change it's
+properties for all the elements it's linked to, not
+just for the active object",yes
+15,"If an SVG drawing keeps opening in the wrong application, how can I change which program Bonsai uses to open .svg files?","Change the SVG association in your operating system, or specify an SVG viewer command in Bonsai preferences.","On by default
+Play A Cha-Ching Sound
+When Project Costs
+Updates
+What it says: a till sound when a cost schedule's totals change. Off by
+default
+Draw Gizmos In 3D
+Viewport
+Shows the handles for dragging a door's, window's, stair's, railing's
+or roof's sizes while you edit it. Gizmos Parameters turns them on
+or off for each kind of element
+Command Paths
+The programs Bonsai runs for drawings, sheets and spreadsheets (Chapter 29). Leave a
+field blank to use your system's default program for the file type.
+
+Setting
+What it does
+SVG to PDF
+Command
+A command that turns a sheet's SVG into a PDF when the sheet is created,
+such as Inkscape's. Blank: only the SVG is made
+SVG to DXF
+Command
+The same for DXF, usually through Inkscape and pstoedit
+SVG Command
+The program that opens drawings and sheets
+Layout SVG
+Command
+The program that opens a sheet's layout, before the sheet is created
+PDF Command
+The program that opens PDFs
+Spreadsheet
+Command
+The program that opens spreadsheets Bonsai makes, such as schedules
+Each command is written as a list of programs and their arguments, in which words
+such as ""svg"", ""pdf"" or ""path"" stand for the files; hover over a field for an example.",yes
+16,"In the IFC Tester panel, what does turning on the ""Generate HTML report"" option do?",It also writes the report as a web page and opens it.,"Writing IDS files
+Start IfcTester Webapp launches IfcTester's own editor in your browser, where you
+can write and edit IDS files with forms instead of XML. It's not covered in this
+edition. Free IDS editors from other vendors also exist, and the format is the same
+whichever you use.
+The IFC Tester panel in full
+Quality and Coordination › Quality Control › IFC Tester:
+Control
+What it does
+Load from Memory
+Tests the open model. Only shown while a model is open
+Generate HTML
+report
+Writes a web page report and opens it in your browser
+Generate ODS
+report
+Writes the report as an OpenDocument spreadsheet
+Flag Failed Entities
+Colours failing elements in the Viewport when you look at a requirement,
+and adds a colour button to the results
+Hide skipped
+Specifications
+Hides specifications that matched nothing from the results
+IFC File(s)
+The files to test, when Load from Memory is off. The folder icon can pick
+several at once
+IDS File(s)
+The IDS files to run. The folder icon can pick several from one folder; the
+row then reads N Files Selected
+Execute IfcTester
+Runs the tests
+Start IfcTester
+Webapp
+Starts IfcTester's IDS editor on this computer.",yes
+17,What does the default load scheme do to the two color lists for animation tasks?,It fills both lists with preset colors for different task categories.,"Click a colour to change it
+
+#
+Control
+What it does
+5
+OUTPUT
+COLORS
+Colours for a task's outputs:
+6
+Output list
+the same, for the elements a task builds. Here CONSTRUCTION, INSTALLATION and so
+on
+Buttons and settings
+Button
+Tooltip
+Operator
+Load default
+—
+bim.load_default_animation_color_scheme
+Save
+Scheme
+Saves the current animation color
+scheme
+bim.save_animation_color_scheme
+Load
+Scheme
+Loads the animation color scheme
+bim.load_animation_color_scheme
+Labels and messages: INPUT COLORS · OUTPUT COLORS
+Construction Scheduling › 4D Tools
+Costing and Scheduling › Construction Scheduling › 4D Tools · starts closed
+Described in Chapter 33: Work schedules and 4D › 4D Tools.
+Which tasks the selected element belongs to. Starts closed.",partly
+18,"In the Bulk Rename Properties tool, what does the Add Property To Edit button do?",It adds a row.,"—
+—
+Misc › Bulk Rename Properties › Bulk Remove Psets
+Object Information › Misc › Bulk Property Editor › Bulk Remove Psets · starts closed
+Described in Chapter 24: Editing data in bulk › The Bulk Property Editor in full.
+Buttons and settings
+Button
+Tooltip",no
+19,What does the new filter mode let you do with search filters in the Spatial Decomposition list?,"It lets you chain filters with add, subtract, and intersect operations.","With it on, there's a single chain of filters instead of groups.
+Each filter after the first gets a button that cycles between Add (union), Subtract
+(difference) and Filter (intersection). This book uses the default groups.
+Filter Selection
+Two buttons narrow an existing selection. Filter by Class lists the IFC classes in the
+selection, with a count each; Filter by Container lists their storeys (and None).",yes
+20,How do I point the CSV import/export tools to the IFC file I want to use for spreadsheet operations?,Use the Select CSV IFC file option to choose the IFC file for spreadsheet import/export.,"Exports element data as a spreadsheet, and imports changes made to it back into the
+model. Chapter 30 uses it for schedules, and Chapter 31 for quantities.
+#
+Control
+What it does
+1
+Load from
+Memory
+Uses the open model. Off, an IFC File field appears
+2
+Load CSV
+Settings
+Loads a set of columns and settings saved as JSON
+3
+Save CSV
+Settings
+Saves them, for reuse
+4
+Settings (gear)
+Shows the output settings (below)
+5
+Saved Searches
+Which elements to export: a saved search,
+6
+Search buttons
+loaded, saved or cleared here,
+7
+Add Search
+Group
+or filters added here, as in Project Overview › Search. The funnel shows the
+filter list
+8
+Filter list
+Shows the filters
+9
+Select
+Selects the elements the filters find, to check them
+10
+Add CSV
+Attribute
+Adds a column
+11
+Column options
+Show sorting, grouping, a summary row and formatting for each column
+(below)
+12
+Open Web UI
+Exports, in the chosen format.",partly

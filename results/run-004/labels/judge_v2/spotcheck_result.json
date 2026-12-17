@@ -1,0 +1,7 @@
+{
+  "pairs": 20,
+  "agreement": 0.9,
+  "kappa": 0.8,
+  "judge_yes_when_chad_yes": "8/8",
+  "judge_not_yes_when_chad_not_yes": "10/12"
+}

@@ -1,0 +1,32 @@
+{
+  "pymupdf_fixed_size_chunk_size256_overlap50": {
+    "questions": 100,
+    "candidates_judged": 469,
+    "questions_with_another_yes": 27,
+    "source_judged_yes": 97
+  },
+  "pymupdf_fixed_size_chunk_size512_overlap100": {
+    "questions": 100,
+    "candidates_judged": 452,
+    "questions_with_another_yes": 45,
+    "source_judged_yes": 95
+  },
+  "pymupdf_sentence_sent5_overlap1": {
+    "questions": 100,
+    "candidates_judged": 435,
+    "questions_with_another_yes": 33,
+    "source_judged_yes": 97
+  },
+  "pymupdf_semantic_maxtok300": {
+    "questions": 100,
+    "candidates_judged": 353,
+    "questions_with_another_yes": 37,
+    "source_judged_yes": 100
+  },
+  "pymupdf_structured_maxchars800": {
+    "questions": 100,
+    "candidates_judged": 309,
+    "questions_with_another_yes": 30,
+    "source_judged_yes": 100
+  }
+}

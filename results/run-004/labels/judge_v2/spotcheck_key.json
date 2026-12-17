@@ -1,0 +1,162 @@
+{
+ "1": {
+  "config": "pymupdf_fixed_size_chunk_size256_overlap50",
+  "question": "Which Bonsai command is used to add a proposed property value, and what happens if the value is not one of the predefined choices?",
+  "reference_answer": "Use bim.add_proposed_prop; any other value is stored as a string property.",
+  "chunk_id": "46b89e92-5498-33e7-7097-316947e9b9cf",
+  "passage": "added as a string property\nbim.add_proposed_prop\nSelect\nSimilar\n\u2014\nbim.select_similar\n{...}\n\u2014\n{...}\nSelect URI\nAttribute\n(icon)\nSelect a local file\nbim.select_uri_attribute\nSetting\nTooltip\nChoices\nPset Name\n\u2014\n\u2014\nProperty Name\n\u2014\nDefault MyProperty\nProperty",
+  "judge": "yes"
+ },
+ "2": {
+  "config": "pymupdf_sentence_sent5_overlap1",
+  "question": "How do you apply the kmu stylesheet to a drawing, and where should the CSS file be placed?",
+  "reference_answer": "Copy kmu.css into the drawings/assets/ folder next to your IFC file, beside default.css, then select the drawing\u2019s camera.",
+  "chunk_id": "8f812fb9-8340-2f54-c35e-f7e802e60da5",
+  "passage": "Every drawing that uses the stylesheet picks the standard up, and so\ndoes every drawing you add later.\nConcepts\nDrawings are styled with CSS\nAn SVG drawing is styled the same way as a web page, with CSS (Cascading Style\nSheets). Each drawing names its stylesheet in EPset_Drawing.Stylesheet. When you create\nthe drawing, Bonsai copies that stylesheet into the SVG.",
+  "judge": "no"
+ },
+ "3": {
+  "config": "pymupdf_fixed_size_chunk_size256_overlap50",
+  "question": "What options does the New IFC Project tool give you when starting a project in Bonsai?",
+  "reference_answer": "It can start a project from a template such as metric, imperial, a demo building, or the New Project Wizard.",
+  "chunk_id": "e512b876-dd9a-a731-747c-965fa8194514",
+  "passage": "units and template yourself\nChoose New Metric (m) Project.\nCtrl+N and the File menu\nThe File menu prints Ctrl N next to Blender's own New, not next to New IFC\nProject. With Bonsai installed, the key is reassigned: Ctrl+N opens the New IFC\nProject menu and",
+  "judge": "partly"
+ },
+ "4": {
+  "config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "question": "In Bonsai's Construction Scheduling work plans area, what does the \"Work Plans Found\" control tell you?",
+  "reference_answer": "It shows how many work plans there are, or none.",
+  "chunk_id": "3711213a-c867-4692-f71c-012824a7e81e",
+  "passage": "Starts closed.\n#\nControl\nWhat it does\n1\nWork Plans Found\nHow many work plans there are, or No Work Plans found.\n2\nAdd Work Plan (+)\nAdds one\nKMU has no work plan; this one was added for the picture. Each plan, when no plan is\nbeing edited, has a pencil for its attributes, a schedules icon to open its work\nschedules (as here) and an X to delete it.\n#\nControl\nWhat it does\n1\nWork Plans Found\n2\nAdd Work Plan (+)\n3\nWork plan\nThe plan being edited\n4\nCancel\nCloses it\n5\nWork schedule\nA schedule to put in the plan.",
+  "judge": "yes"
+ },
+ "5": {
+  "config": "pymupdf_structured_maxchars800",
+  "question": "In the schedule controls, what does the Unassigned button do?",
+  "reference_answer": "It selects every element no cost item counts.",
+  "chunk_id": "9074606d-41ea-07f3-8b3b-f0738c444979",
+  "passage": "6\nGenerate\nspreadsheet browser\nOpens the schedule as a page in Bonsai's web interface, in your\nbrowser\n7\nProject Currency\nShows the currency settings (below)\n8\nSchedule Columns\nShows the column settings (below)\n9\nAssigned\nSelects every element the schedule counts\n10\nUnassigned\nSelects every element no cost item counts: a quick check for\nsomething missed\n11\nAttributes\nGlobalId, Name, Description, ObjectType and Identification\n12\nPredefinedType\nThe kind of schedule: BUDGET, COSTPLAN, ESTIMATE, TENDER,\nPRICEDBILLOFQUANTITIES, UNPRICEDBILLOFQUANTITIES or\nSCHEDULEOFRATES\n13\nStatus\nSuch as DRAFT or APPROVED, as text\n14\nSubmittedOn,\nUpdateDate",
+  "judge": "yes"
+ },
+ "6": {
+  "config": "pymupdf_fixed_size_chunk_size256_overlap50",
+  "question": "Which Bonsai command refreshes the available IFC materials so they can be mapped again?",
+  "reference_answer": "bim.refresh_ifc_materials",
+  "chunk_id": "64c1523c-f718-aa7a-f089-58ad1561c8a7",
+  "passage": "Bonsai's additions to Blender's menus\nSeveral Blender menus get IFC-aware versions of their commands. Use these instead of\nBlender's own on IFC elements, so that the IFC data stays correct.\nWhere\nItem\nWhat it does\nObject menu and the Viewport\nright-click",
+  "judge": "no"
+ },
+ "7": {
+  "config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "question": "If the same property set is shared by several elements, what happens when you change it on one of them?",
+  "reference_answer": "It updates that property set for every linked element, not only the active one.",
+  "chunk_id": "bb7ea41c-3ebb-cd85-e6c9-e0a0d58f64f6",
+  "passage": "a profile set, its Profile. Save Changes keeps them\nDuplicate (layer\nsets)\nCopies the layer, with its material and thickness\nX\nRemoves the item from the set\nAn IfcMaterialList has no pencil: its items are only materials, so you add, reorder and\nremove them.\nEdits to a set change every element that uses it. Elements whose set comes from a type\nchange with the type.\n1.\n2.\n3.\n4.\n\nProperties on layers and profiles\nSometimes a property belongs to one use of a material, not to the material in general:\nthe",
+  "judge": "yes"
+ },
+ "8": {
+  "config": "pymupdf_structured_maxchars800",
+  "question": "How do you make Bonsai apply changed tolerances to an already processed model?",
+  "reference_answer": "Delete the model\u2019s .ifcview file and open the model again.",
+  "chunk_id": "cf5f1041-09c7-bf22-6aa4-2497673ea796",
+  "passage": "Tidy grids and levels\nBonsai generates the grid lines, level lines and section marks on each drawing from the\nmodel, as annotations you can edit. In elevations and sections they span the whole\nview, so their bubbles sit on the edge, half cut off (see screenshot 26-05). Shorten\nthem:\nActivate the south elevation and select a grid line, such as 01.\nPress Tab to edit it, select its top point, and move it down to 12.6 m. Move the\nbottom point up to \u22121.2 m.\nDo the same for the other grid lines and the section mark.",
+  "judge": "no"
+ },
+ "9": {
+  "config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "question": "How do you tag every currently selected element in the drawing?",
+  "reference_answer": "Use the Bulk Tag control.",
+  "chunk_id": "37844bc0-5c2b-6bb2-3a6d-e8c98ad84d40",
+  "passage": "per selected element, assigned to it and placed on it\nReadjust\n(Shift+G)\nMoves the selected tags back to the elements they're assigned to, after those\nelements have moved\nFilter by\nCamera\nDeselects everything the active drawing's camera doesn't see. Do this before\nBulk Tag, so you don't tag elements on other storeys\n1.\n2.\n3.\n4.\n5.\n\nControl\nWhat it does\nEdit Text\n(Shift+E)\nShown when a text is selected. Opens its text settings in a pop-up\nCopy To\nDrawing\nShown when annotations are selected. Copies them to",
+  "judge": "yes"
+ },
+ "10": {
+  "config": "pymupdf_fixed_size_chunk_size256_overlap50",
+  "question": "Which Bonsai command sets up the default task columns?",
+  "reference_answer": "bim.setup_default_task_columns",
+  "chunk_id": "6ca65705-e5f8-8759-1c5e-0436a7f1b56d",
+  "passage": "as a Gantt chart in Bonsai's web interface, in\nyour browser\n3\nRe-calculate\nSchedule\nWorks out every task's dates from the durations, the links between\ntasks and the calendar\n4\nSchedule Columns\nShows the column settings (pictured below)\n5\nSelect Assigned",
+  "judge": "no"
+ },
+ "11": {
+  "config": "pymupdf_structured_maxchars800",
+  "question": "What happens to any subcontexts when you remove a context with the remove_context setting?",
+  "reference_answer": "They are also removed.",
+  "chunk_id": "51fb67ca-2c99-6838-3ce5-55eeaab1a6a1",
+  "passage": "context\nLabel\nIdentifier\nTooltip\nAdd\nSubcontext\nbim.add_context\n\u2014\nDisable\nEditing\nContext\nbim.disable_editing_context\n\u2014\nEdit Context\nbim.edit_context\n\u2014\nEnable\nEditing\nContext\nbim.enable_editing_context\n\u2014\nRemove\nContext\nbim.remove_context\nRemove representation context. Any\nrepresentation geometry that is assigned to the\ncontext is also removed. If a context is removed,\nthen any subcontexts are also removed",
+  "judge": "yes"
+ },
+ "12": {
+  "config": "pymupdf_structured_maxchars800",
+  "question": "In the default settings, what does the \"Tolerance\" value control when you are selecting objects?",
+  "reference_answer": "It sets how close a point has to be before it counts for selection.",
+  "chunk_id": "69b062ed-9924-ccb9-3c69-8a61f225c6a4",
+  "passage": "Selecting\nAction\nHow\nSelect one object\nClick it\nAdd or remove from the selection\nShift + click\nSelect everything visible\nA\nSelect nothing\nAlt+A\nBox select\nDrag from empty space with the Select Box or Explore tool\nThe last object you click is the active object, drawn in a lighter outline. The Properties\npanel shows data for the active object. When this book says \"select the wall\", it means\nmake it the active object.\nClicking in the Viewport selects whole elements. In Chapter 5 you'll use Bonsai's\nSelect buttons, which pick every element of a class, type, container or material at\nonce. That's usually faster than clicking.",
+  "judge": "no"
+ },
+ "13": {
+  "config": "pymupdf_structured_maxchars800",
+  "question": "How do you use the offset tool to move selected objects in relation to their reference line?",
+  "reference_answer": "Use the Offset Walls tool to offset selected objects from their reference line.",
+  "chunk_id": "2131782c-bc4e-3fcb-8029-245672413840",
+  "passage": "Bonsai builds the wall's 3D shape from these values. You never set the thickness on a\nwall itself. Change the layers in the type, and every wall of that type regenerates.\nThe reference line and offsets\nEach wall has a reference line, the line you draw. When you draw, Bonsai's Offset\nsetting decides which face of the wall lies on that line:\nOffset\nLine runs along\nExterior\nThe face of the first layer\nCentreline\nThe middle of the wall\nInterior\nThe face of the last layer\nThe reference building's grid marks the outside face of the building, so we'll draw with\nExterior, the default.",
+  "judge": "no"
+ },
+ "14": {
+  "config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "question": "How do you make a property set stop being shared with other linked elements so it only applies to the selected objects?",
+  "reference_answer": "Use Unshare Pset to copy it so it is linked only to the selected objects.",
+  "chunk_id": "08d9c1ce-9bb6-addf-d9c0-20dac6bd68ef",
+  "passage": "(icon)\n\u2014\nbim.toggle_pset_expansion\nEdit Pset\n(icon)\n\u2014\nbim.edit_pset\nDisable Pset\nEditing (icon)\n\u2014\nbim.disable_pset_editing\nEnable Pset\nEditing (icon)\n\u2014\nbim.enable_pset_editing\nRemove Pset\n(icon)\n\u2014\nbim.remove_pset\nUnshare\nPset\nClick to copy a pset as linked only to the selected\nobjects. If multiple objects are selected, each will\nget a separate pset copy. Otherwise changing a\npset shared by multiple elements will change it's\nproperties for all the elements it's linked to, not\njust for the active object",
+  "judge": "yes"
+ },
+ "15": {
+  "config": "pymupdf_semantic_maxtok300",
+  "question": "If an SVG drawing keeps opening in the wrong application, how can I change which program Bonsai uses to open .svg files?",
+  "reference_answer": "Change the SVG association in your operating system, or specify an SVG viewer command in Bonsai preferences.",
+  "chunk_id": "df2dcb1e-33d4-ca2b-f6cd-6278d65276bb",
+  "passage": "On by default\nPlay A Cha-Ching Sound\nWhen Project Costs\nUpdates\nWhat it says: a till sound when a cost schedule's totals change. Off by\ndefault\nDraw Gizmos In 3D\nViewport\nShows the handles for dragging a door's, window's, stair's, railing's\nor roof's sizes while you edit it. Gizmos Parameters turns them on\nor off for each kind of element\nCommand Paths\nThe programs Bonsai runs for drawings, sheets and spreadsheets (Chapter 29). Leave a\nfield blank to use your system's default program for the file type.\n\nSetting\nWhat it does\nSVG to PDF\nCommand\nA command that turns a sheet's SVG into a PDF when the sheet is created,\nsuch as Inkscape's. Blank: only the SVG is made\nSVG to DXF\nCommand\nThe same for DXF, usually through Inkscape and pstoedit\nSVG Command\nThe program that opens drawings and sheets\nLayout SVG\nCommand\nThe program that opens a sheet's layout, before the sheet is created\nPDF Command\nThe program that opens PDFs\nSpreadsheet\nCommand\nThe program that opens spreadsheets Bonsai makes, such as schedules\nEach command is written as a list of programs and their arguments, in which words\nsuch as \"svg\", \"pdf\" or \"path\" stand for the files; hover over a field for an example.",
+  "judge": "yes"
+ },
+ "16": {
+  "config": "pymupdf_semantic_maxtok300",
+  "question": "In the IFC Tester panel, what does turning on the \"Generate HTML report\" option do?",
+  "reference_answer": "It also writes the report as a web page and opens it.",
+  "chunk_id": "844dd04f-d5ec-1a3e-48b1-7591e4d0d43b",
+  "passage": "Writing IDS files\nStart IfcTester Webapp launches IfcTester's own editor in your browser, where you\ncan write and edit IDS files with forms instead of XML. It's not covered in this\nedition. Free IDS editors from other vendors also exist, and the format is the same\nwhichever you use.\nThe IFC Tester panel in full\nQuality and Coordination \u203a Quality Control \u203a IFC Tester:\nControl\nWhat it does\nLoad from Memory\nTests the open model. Only shown while a model is open\nGenerate HTML\nreport\nWrites a web page report and opens it in your browser\nGenerate ODS\nreport\nWrites the report as an OpenDocument spreadsheet\nFlag Failed Entities\nColours failing elements in the Viewport when you look at a requirement,\nand adds a colour button to the results\nHide skipped\nSpecifications\nHides specifications that matched nothing from the results\nIFC File(s)\nThe files to test, when Load from Memory is off. The folder icon can pick\nseveral at once\nIDS File(s)\nThe IDS files to run. The folder icon can pick several from one folder; the\nrow then reads N Files Selected\nExecute IfcTester\nRuns the tests\nStart IfcTester\nWebapp\nStarts IfcTester's IDS editor on this computer.",
+  "judge": "yes"
+ },
+ "17": {
+  "config": "pymupdf_sentence_sent5_overlap1",
+  "question": "What does the default load scheme do to the two color lists for animation tasks?",
+  "reference_answer": "It fills both lists with preset colors for different task categories.",
+  "chunk_id": "3c62def2-6cac-3608-6ebc-d5e456703812",
+  "passage": "Click a colour to change it\n\n#\nControl\nWhat it does\n5\nOUTPUT\nCOLORS\nColours for a task's outputs:\n6\nOutput list\nthe same, for the elements a task builds. Here CONSTRUCTION, INSTALLATION and so\non\nButtons and settings\nButton\nTooltip\nOperator\nLoad default\n\u2014\nbim.load_default_animation_color_scheme\nSave\nScheme\nSaves the current animation color\nscheme\nbim.save_animation_color_scheme\nLoad\nScheme\nLoads the animation color scheme\nbim.load_animation_color_scheme\nLabels and messages: INPUT COLORS \u00b7 OUTPUT COLORS\nConstruction Scheduling \u203a 4D Tools\nCosting and Scheduling \u203a Construction Scheduling \u203a 4D Tools \u00b7 starts closed\nDescribed in Chapter 33: Work schedules and 4D \u203a 4D Tools.\nWhich tasks the selected element belongs to. Starts closed.",
+  "judge": "no"
+ },
+ "18": {
+  "config": "pymupdf_fixed_size_chunk_size256_overlap50",
+  "question": "In the Bulk Rename Properties tool, what does the Add Property To Edit button do?",
+  "reference_answer": "It adds a row.",
+  "chunk_id": "45e1238a-7d8e-6ad9-4900-726893496630",
+  "passage": "\u2014\n\u2014\nMisc \u203a Bulk Rename Properties \u203a Bulk Remove Psets\nObject Information \u203a Misc \u203a Bulk Property Editor \u203a Bulk Remove Psets \u00b7 starts closed\nDescribed in Chapter 24: Editing data in bulk \u203a The Bulk Property Editor in full.\nButtons and settings\nButton\nTooltip",
+  "judge": "no"
+ },
+ "19": {
+  "config": "pymupdf_sentence_sent5_overlap1",
+  "question": "What does the new filter mode let you do with search filters in the Spatial Decomposition list?",
+  "reference_answer": "It lets you chain filters with add, subtract, and intersect operations.",
+  "chunk_id": "a3d0655f-25d5-0dc6-e109-d30c2320849c",
+  "passage": "With it on, there's a single chain of filters instead of groups.\nEach filter after the first gets a button that cycles between Add (union), Subtract\n(difference) and Filter (intersection). This book uses the default groups.\nFilter Selection\nTwo buttons narrow an existing selection. Filter by Class lists the IFC classes in the\nselection, with a count each; Filter by Container lists their storeys (and None).",
+  "judge": "yes"
+ },
+ "20": {
+  "config": "pymupdf_sentence_sent5_overlap1",
+  "question": "How do I point the CSV import/export tools to the IFC file I want to use for spreadsheet operations?",
+  "reference_answer": "Use the Select CSV IFC file option to choose the IFC file for spreadsheet import/export.",
+  "chunk_id": "5dffeeaa-d898-8aaa-f503-0fba303a4a39",
+  "passage": "Exports element data as a spreadsheet, and imports changes made to it back into the\nmodel. Chapter 30 uses it for schedules, and Chapter 31 for quantities.\n#\nControl\nWhat it does\n1\nLoad from\nMemory\nUses the open model. Off, an IFC File field appears\n2\nLoad CSV\nSettings\nLoads a set of columns and settings saved as JSON\n3\nSave CSV\nSettings\nSaves them, for reuse\n4\nSettings (gear)\nShows the output settings (below)\n5\nSaved Searches\nWhich elements to export: a saved search,\n6\nSearch buttons\nloaded, saved or cleared here,\n7\nAdd Search\nGroup\nor filters added here, as in Project Overview \u203a Search. The funnel shows the\nfilter list\n8\nFilter list\nShows the filters\n9\nSelect\nSelects the elements the filters find, to check them\n10\nAdd CSV\nAttribute\nAdds a column\n11\nColumn options\nShow sorting, grouping, a summary row and formatting for each column\n(below)\n12\nOpen Web UI\nExports, in the chosen format.",
+  "judge": "partly"
+ }
+}

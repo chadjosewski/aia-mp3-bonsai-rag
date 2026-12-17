@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Local settings and run outputs stay out of Git; results/ holds the published copy of the
+# figures a run reports (exported after a check for local details).
+config.toml
+runs/
+.env

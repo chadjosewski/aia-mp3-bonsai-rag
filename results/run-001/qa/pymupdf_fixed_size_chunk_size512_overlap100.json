@@ -1,0 +1,492 @@
+{
+  "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+  "generator_model": "gpt-5.4-mini",
+  "prompt_version": "qa_v1",
+  "items": [
+    {
+      "question": "What do standard quantity sets in Bonsai start with, and what is one example of the quantities they can contain?",
+      "relevant_chunk_ids": [
+        "70f86408-2f35-eebd-78be-fdb83551228f"
+      ],
+      "metadata": {
+        "source_page": 4,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "They start with Qto_ and can include quantities like length, height, and net volume.",
+        "evidence": "The standard ones start with Qto_ (\"quantity take-off\"), for example\nQto_WallBaseQuantities with length, height and net volume.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the loading settings, what does the deflection tolerance control when curves are converted into triangles?",
+      "relevant_chunk_ids": [
+        "254588f0-3811-db3b-7ce1-73a8ee01a872"
+      ],
+      "metadata": {
+        "source_page": 17,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It controls how closely the curves are followed during triangulation; smaller values give a smoother result and heavier loading.",
+        "evidence": "How closely curves are followed when they're turned into triangles, as a distance.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "If the Bonsai panels get scrambled, what should you click to restore the standard layout?",
+      "relevant_chunk_ids": [
+        "51aacde4-586a-cc63-4c7c-e2f06d1e91fb"
+      ],
+      "metadata": {
+        "source_page": 35,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Click BIM to restore the standard arrangement.",
+        "evidence": "click BIM to get the standard arrangement back.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In Blender, how should you switch modes so Bonsai stays in sync with the IFC model instead of using Blender’s own mode menu?",
+      "relevant_chunk_ids": [
+        "fba790c5-5725-8673-7ac1-4d1d782f7f4b"
+      ],
+      "metadata": {
+        "source_page": 50,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Use Bonsai’s IFC mode drop-down beside the mode selector, or press Tab.",
+        "evidence": "Use Bonsai's IFC mode drop-down beside it instead, or Tab.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you avoid creating shapes and only import the IFC data when loading geometry?",
+      "relevant_chunk_ids": [
+        "21355f62-b7b6-a174-b7b3-39569e9053ba"
+      ],
+      "metadata": {
+        "source_page": 61,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Turn off Load Geometry.",
+        "evidence": "Load Geometry\nOn\nTurn off to load only the data, with no shapes",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When you open an IFC file in a general 3D viewer, what does it usually show besides the model's shape?",
+      "relevant_chunk_ids": [
+        "0bd600e7-e24c-ae07-de26-deaf32cb2ba2"
+      ],
+      "metadata": {
+        "source_page": 74,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Only the geometry, such as the cube.",
+        "evidence": "General 3D viewers that open IFC files, such as 3D Viewer, show only the geometry:",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you remove one component from an aggregate in Bonsai after selecting it?",
+      "relevant_chunk_ids": [
+        "5ab109e6-52cc-1399-d6ae-a81ee24d343b"
+      ],
+      "metadata": {
+        "source_page": 87,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Select it and use Unassign Object From Aggregation (X).",
+        "evidence": "Select it and click Unassign Object From Aggregation (X).",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What happens when you append a type from a library into a project in Bonsai?",
+      "relevant_chunk_ids": [
+        "955432d9-8cec-8f6a-2ee0-e9478efafdb4"
+      ],
+      "metadata": {
+        "source_page": 102,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Bonsai copies the type and all of its dependencies into your project, and the copy becomes independent of the library.",
+        "evidence": "Bonsai copies it and everything it depends on into your project.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How does Bonsai determine the shape of a wall where it meets another wall, and what does IFC store for that connection?",
+      "relevant_chunk_ids": [
+        "1ea8d81d-dd72-fffd-6862-f7a719fc713e"
+      ],
+      "metadata": {
+        "source_page": 106,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "conceptual",
+        "answer": "The wall’s shape depends on its reference line, layer structure, height, and the other wall; IFC stores the meeting as a relationship between the two walls.",
+        "evidence": "Where it meets another wall, the shape also depends on the other wall. IFC stores that meeting as a relationship between the two",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you place a column with the Column Tool so it snaps at the midpoint between B/02 and B/03, and how do you stop placing columns afterward?",
+      "relevant_chunk_ids": [
+        "3f3d8377-bc52-9005-fa5b-6a367deddf7c"
+      ],
+      "metadata": {
+        "source_page": 125,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Activate the Column Tool with CO-300, set the axis to mid-depth centre and height to 3.28 m, then hover over the viewport and press Shift+A. Snap to the B/02 and B/03 intersections to place the columns, and press Esc to stop.",
+        "evidence": "With the Column Tool active and CO-300 selected, set Axis to mid-depth centre",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When placing a window, what does the Relative Level represent for windows?",
+      "relevant_chunk_ids": [
+        "cf3a2485-b588-09cc-409a-974d4d8d8c20"
+      ],
+      "metadata": {
+        "source_page": 133,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It is the sill height above the storey.",
+        "evidence": "Relative Level is the sill height above the storey.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why might moving an item in Bonsai seem to do nothing to the shape until I click something else?",
+      "relevant_chunk_ids": [
+        "a6f08027-09cc-210a-6673-743b44109f1b"
+      ],
+      "metadata": {
+        "source_page": 159,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "troubleshooting",
+        "answer": "Bonsai only writes the new position after you select another item.",
+        "evidence": "Bonsai writes the new position when you select something else.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you add a new property to a parameter set that doesn't use a template, and how is its data type chosen?",
+      "relevant_chunk_ids": [
+        "59a565ff-e6f5-65e4-a17e-11b103b57f89"
+      ],
+      "metadata": {
+        "source_page": 183,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Use the name box and value box, then click the + Add Proposed Prop button; the type is inferred from the value you enter.",
+        "evidence": "For a set without a template, a name box, a value box and + (Add Proposed Prop) at\nthe bottom add new properties. The data type is guessed from the value:",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you assign the Uniclass reference for wall elements so that every selected wall gets it?",
+      "relevant_chunk_ids": [
+        "68472283-c2d4-a5e4-0ac4-cab255f364b5"
+      ],
+      "metadata": {
+        "source_page": 187,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Open EF_25_10 Walls in the browser and click the plus sign above the list; it adds the reference to all selected elements.",
+        "evidence": "click EF_25_10 Walls to highlight it, and click + above the list.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the drawing target-view table, which view is used for ceiling plans and what direction does it look from?",
+      "relevant_chunk_ids": [
+        "303c649e-159a-59a0-90b7-81de7a5b9556"
+      ],
+      "metadata": {
+        "source_page": 207,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "Reflected Plan (RCP), looking up.",
+        "evidence": "Reflected Plan (RCP)\nUp\nHorizontally",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What line thickness does Bonsai use by default for cut lines versus projection lines in SVG drawings?",
+      "relevant_chunk_ids": [
+        "fb67ce5a-8481-4873-6c05-f716fb9695dd"
+      ],
+      "metadata": {
+        "source_page": 220,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "0.35 mm for cut lines and 0.25 mm for projection lines.",
+        "evidence": "Bonsai's defaults are 0.35 mm for cut lines and 0.25 mm for projection.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you set up the first drawing sheet for the ground floor plan, and what Identification and Name should it use?",
+      "relevant_chunk_ids": [
+        "7796894d-1df1-dc3b-3d43-3239e1338a82"
+      ],
+      "metadata": {
+        "source_page": 225,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Open the sheet’s edit mode with the pencil, then set its Identification to A-101 and its Name to GROUND FLOOR PLAN.",
+        "evidence": "click the pencil (Edit Sheet / Drawing). Set\nIdentification to A-101 and Name to GROUND FLOOR PLAN.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "When doing a manual quantity take-off, what kind of calculation options can you choose, and how do gross and net functions differ?",
+      "relevant_chunk_ids": [
+        "34a23829-9862-62c9-23c9-8a5b794cb162"
+      ],
+      "metadata": {
+        "source_page": 238,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "You can choose either the IfcOpenShell or Blender calculator, and gross functions ignore openings while net ones include them.",
+        "evidence": "Choose a Calculator, IfcOpenShell or Blender.\nChoose a Function. Gross functions measure the element without its openings,",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you start creating a work schedule in the Costing and Scheduling tab if you’re beginning from the 32-costs.ifc file?",
+      "relevant_chunk_ids": [
+        "3dbb37a0-97a3-6711-1180-0f38f0b05bf4"
+      ],
+      "metadata": {
+        "source_page": 250,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Open 32-costs.ifc, go to Costing and Scheduling, then Construction Scheduling > Work Schedules and click the plus button.",
+        "evidence": "Open 32-costs.ifc.\nOpen the Costing and Scheduling tab and scroll to Construction Scheduling\n› Work Schedules.\nClick the +.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why does using Add Fitting sometimes do nothing, or put the bend in the wrong spot, when I’m connecting duct segments?",
+      "relevant_chunk_ids": [
+        "042ebffb-98c2-bce0-9c7c-4aabfe5225ba"
+      ],
+      "metadata": {
+        "source_page": 270,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "troubleshooting",
+        "answer": "Both duct segments need to be selected, and they have to meet at a corner.",
+        "evidence": "Both segments must be selected, and they must meet at a corner.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you fix Smart Group Clashes when it errors with a missing sklearn module in Blender?",
+      "relevant_chunk_ids": [
+        "fa87c3b6-092e-3c33-4546-68efbabe6bc8"
+      ],
+      "metadata": {
+        "source_page": 288,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "troubleshooting",
+        "answer": "Install scikit-learn into Bonsai’s own Python packages folder using Blender’s Python Console.",
+        "evidence": "without it Smart Group Clashes fails with\nModuleNotFoundError: No module named 'sklearn' (E-18). Install it into the folder Bonsai's",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the Clash Manager panel, what does the reviewed checkbox on each clash row do?",
+      "relevant_chunk_ids": [
+        "a8b36b38-1aab-c8e6-41bc-e47ca04e2686"
+      ],
+      "metadata": {
+        "source_page": 292,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It marks a clash as reviewed for your own use, but it is not stored in the saved results.",
+        "evidence": "The tick box on each row is a reviewed flag for your own use: it isn't saved in the results.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "Why doesn’t Ctrl+Z undo changes made by a script that edits IFC data directly in Bonsai, and what should I do instead?",
+      "relevant_chunk_ids": [
+        "b80c64cd-7518-8bf3-a438-1cb1e8d87161"
+      ],
+      "metadata": {
+        "source_page": 314,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "troubleshooting",
+        "answer": "Ctrl+Z only reverses Bonsai actions, so script-made IFC edits aren’t covered; reopen the saved file to restore the previous state.",
+        "evidence": "Undo doesn't cover it. Ctrl+Z undoes Bonsai operations, not script changes.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do type hints in a Bonsai command-line tool show up in the interface, and what happens if a space has no floor area when the inputs are checked?",
+      "relevant_chunk_ids": [
+        "e3c22bde-d658-7749-d941-ba0fe9f2f330"
+      ],
+      "metadata": {
+        "source_page": 321,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Type hints are turned into UI fields, and a space without floor area is skipped with a log warning instead of crashing.",
+        "evidence": "Type hints become fields. target: float = 0.1 shows as a number field called",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "What should you do if Bonsai reports that everything is white when rendering a mapped IFC material?",
+      "relevant_chunk_ids": [
+        "74277116-376b-7b6e-1321-93a6a72794a8"
+      ],
+      "metadata": {
+        "source_page": 330,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "troubleshooting",
+        "answer": "Add styles with render settings, refresh the IFC materials, and map them again.",
+        "evidence": "Only styles with render settings can be mapped. Add them",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do I use the Reference selected objects command, and what shortcut removes the reference again?",
+      "relevant_chunk_ids": [
+        "41e5de7b-585b-baf6-76e2-21c51b9e3d5d"
+      ],
+      "metadata": {
+        "source_page": 348,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Use the command to reference the selected objects from the provided structure; Alt+Click dereferences them.",
+        "evidence": "Reference selected objects from the provided structure. ALT + Click to dereference instead.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the library settings panel, what does the “Show Library Tree” option control when browsing a selected project library?",
+      "relevant_chunk_ids": [
+        "ff6a7540-c5bd-fb1d-c306-c5d29f9ad981"
+      ],
+      "metadata": {
+        "source_page": 357,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It switches between showing the project libraries hierarchy and showing only the asset classes.",
+        "evidence": "Show project libraries hierarchy or just show the assets classes.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "In the IFC tools list, what does the Unlink Object button do to a Blender object’s IFC connection?",
+      "relevant_chunk_ids": [
+        "ceacf468-f1cc-aca1-beea-41315535e18a"
+      ],
+      "metadata": {
+        "source_page": 383,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "factual",
+        "answer": "It unlinks the Blender object from its linked IFC element.",
+        "evidence": "Unlink Blender object from it's linked IFC element.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you switch the property set panel to use a bSDD dictionary set, and what happens to the panel when you choose it?",
+      "relevant_chunk_ids": [
+        "e0832865-4376-ad65-c09c-26292975a181"
+      ],
+      "metadata": {
+        "source_page": 393,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Choose a bSDD set in the property set name field, and the panel updates to show bSDD controls.",
+        "evidence": "Pick a bSDD set (BBIM_BSDD, or a set named after a\nbSDD dictionary's address) in the property set name field and the panel changes:",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    },
+    {
+      "question": "How do you assign a project objective such as a fire rating or performance target to an IFC element in Bonsai?",
+      "relevant_chunk_ids": [
+        "a2169620-9e4b-1acb-ead1-445b1085d354"
+      ],
+      "metadata": {
+        "source_page": 407,
+        "chunk_method": "fixed_size",
+        "chunking_config": "pymupdf_fixed_size_chunk_size512_overlap100",
+        "question_type": "procedural",
+        "answer": "Go to Project Overview › Project Setup › Constraints and use the Enable Assigning Constraint (+) control to pick one of the project's objectives.",
+        "evidence": "Objectives are written in Project Overview › Project Setup › Constraints; this panel ties them to elements.",
+        "synthetic": true,
+        "generation_method": "gpt-5.4-mini:qa_v1"
+      }
+    }
+  ],
+  "dropped": {
+    "copies_chunk_phrase": 2,
+    "surplus": 15,
+    "evidence_not_in_chunk": 1
+  }
+}
