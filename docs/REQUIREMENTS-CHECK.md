@@ -42,7 +42,7 @@ Reported run: `results/run-004/`. "Met" means the evidence is in the repository.
 | Instructor, aligned with chunk ids | Met | `qa.GeneratedQA` echoes the chunk id; a mismatch is dropped and counted |
 | At least 20 per configuration | Met | 100 (50 tune, 50 held-out); a set under 20 is never saved |
 | Valid chunk ids | Met | every set validated before use |
-| Quality spot-checked | **Open** | `docs/QA-SPOTCHECK.md`: 5 per configuration from the tune half, for Chad's review. The ground-truth labels were spot-checked twice by Chad (`results/run-004/labels/`) |
+| Quality spot-checked | Met | `docs/QA-SPOTCHECK.md`: 5 per configuration from the tune half, reviewed by Chad on 2026-12-26: 24 ok, 1 unclear, none too easy or from the wrong source (`results/run-004/qa_review_chad.json`). The ground-truth labels were also spot-checked twice by Chad (`results/run-004/labels/`) |
 
 ## Evaluation engine
 
@@ -96,7 +96,6 @@ Reported run: `results/run-004/`. "Met" means the evidence is in the repository.
 
 | Item | Status |
 | --- | --- |
-| QA quality spot check by Chad | Open (`docs/QA-SPOTCHECK.md`) |
 | Demo video (90–180 s, the course's mini-project submission) | Open |
 | Code licence | Open (the data's licences are stated) |
 | Public repository after the publish check | Open (private until `/aia-publish-check` passes) |

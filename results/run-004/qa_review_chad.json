@@ -1,0 +1,107 @@
+{
+  "reviewer": "Chad Josewski",
+  "sheet": "docs/QA-SPOTCHECK.md",
+  "date": "2026-12-26",
+  "verdicts": {
+    "1": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "2": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "3": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "4": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "5": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "6": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "7": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "8": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "9": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "10": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "11": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "12": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "13": {
+      "verdict": "unclear",
+      "note": ""
+    },
+    "14": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "15": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "16": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "17": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "18": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "19": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "20": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "21": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "22": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "23": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "24": {
+      "verdict": "ok",
+      "note": ""
+    },
+    "25": {
+      "verdict": "ok",
+      "note": ""
+    }
+  }
+}

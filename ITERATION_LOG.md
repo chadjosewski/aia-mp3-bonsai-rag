@@ -229,3 +229,16 @@ MAP 0.896, NDCG@5 0.922.
   1.000, MRR 0.932, MAP 0.932, NDCG@5 0.949. Every target is met. Chapters slice (29) MRR 0.917,
   Reference slice (21) MRR 0.952, both Recall@5 1.00. With one relevant chunk (no judge) MRR 0.821.
 - **Decision**: This held-out row is MP3's reported result. The held-out half is not run again.
+
+### Iteration 15: Chad's question-quality review (run-004)
+- **Date**: 2026-12-26
+- **Change**: None to the pipeline. Chad reviewed the 25 questions of `docs/QA-SPOTCHECK.md`
+  (5 per chunking configuration, tune half, seed 5), one at a time, each shown with its reference
+  answer and the source passage exactly as chunked, and marked each ok / too easy / unclear /
+  wrong source.
+- **Result**: 24 ok, 1 unclear (question 13, semantic configuration: the Update Representation
+  operator and its tessellation side effect); none too easy, none from the wrong source
+  (`results/run-004/qa_review_chad.json`).
+- **Decision**: The brief's quality check of the synthetic questions is met. The reported result
+  is unchanged; the one unclear question stays in the set, as the held-out result is not re-run.
+- **Next step**: Demo video and code licence.
