@@ -1,21 +1,20 @@
-# Mini Project 3: retrieval over the Bonsai book
+# Bonsai book retrieval: which search settings find the right evidence?
 
-**Status (2026-12-16):** the pipeline runs end to end: PDF parsing, chunking, embedding, FAISS
+**Status (2026-12-26):** the pipeline runs end to end: PDF parsing, chunking, embedding, FAISS
 storage, BM25, vector and hybrid retrieval, synthetic QA, judged ground truth, the grid, the
 one-change-at-a-time loop, the held-out run and the charts. Four runs are kept; `run-004` is the
-run the project reports. **Every course target is met on its held-out half**, 50 questions the
+run the project reports. **Every target is met on its held-out half**, 50 questions the
 setup was never tuned on, run once. Chad's quality review of 25 sample questions is done
 ([`docs/QA-SPOTCHECK.md`](docs/QA-SPOTCHECK.md): 24 ok, 1 unclear). Still open: the demo video.
-[`docs/REQUIREMENTS-CHECK.md`](docs/REQUIREMENTS-CHECK.md) checks each item of the course's
+[`docs/REQUIREMENTS-CHECK.md`](docs/REQUIREMENTS-CHECK.md) checks each item of the project's
 final checklist, with evidence.
 
-This is Mini Project 3 of the newline AI Accelerator, adapted from the course's PDF of choice to
-*Bonsai BIM for Blender* v1.4, Chad Josewski's open-source book on Bonsai, the openBIM/IFC add-on
-for Blender. The pipeline turns the book into one PDF, cuts it into chunks five ways, embeds the
+This project measures search over *Bonsai BIM for Blender* v1.4, Chad Josewski's open-source book
+on Bonsai, the openBIM/IFC add-on for Blender. The pipeline turns the book into one PDF, cuts it into chunks five ways, embeds the
 chunks with two OpenAI models, retrieves with BM25, vectors and a hybrid of both, and scores every
-setup on its own synthetic questions. It is the retrieval step of the Bonsai help chatbot: the
-curated corpus and Q&A come from Mini Project 1, and Mini Project 4 builds the RAG system on this
-retrieval.
+setup on its own synthetic questions. It is the retrieval step of a Bonsai help assistant: the
+curated corpus and question method come from the earlier [Bonsai help Q&A](https://github.com/chadjosewski/aia-mp1-bonsai-qa)
+project, and a question-answering system with cited sources is built on this retrieval next.
 
 ## Results (`run-004`)
 
@@ -23,7 +22,7 @@ Best configuration: **`embed-3-large_semantic_300_hybrid`**: semantic chunks of 
 `text-embedding-3-large`, hybrid BM25 + vector with min-max normalisation and alpha 0.7, no
 reranker. Everything below comes from `results/run-004/`.
 
-| Measure | Result | Course target |
+| Measure | Result | Target |
 | --- | --- | --- |
 | MRR, held-out half | **0.932** | 0.85 or more |
 | Recall@5, held-out half | **1.000** | 0.90 or more |
@@ -68,7 +67,7 @@ By chunker: fixed-size 0.812 (both sizes), sentence 0.818, structured 0.847, sem
 
 ### The evaluation in charts (`run-004`, tune half)
 
-Each chart draws the course targets.
+Each chart draws the targets.
 
 | | |
 | --- | --- |
@@ -81,14 +80,14 @@ The charts are in `visualizations/` and `results/run-004/visualizations/`; `run-
 
 **Stack.** Python 3.11+, Pydantic, Instructor, PyMuPDF and pdfplumber, spaCy, tiktoken, OpenAI
 embeddings, FAISS, rank-bm25, sentence-transformers cross-encoders, Pandas, Matplotlib and
-Seaborn, Rich, as the course prescribes. Questions and judge labels come from GPT-5.4 mini
+Seaborn, Rich. Questions and judge labels come from GPT-5.4 mini
 (`gpt-5.4-mini`).
 
 ## The loop
 
-The course's Unit 13 guide, *Build and measure a search system (RAG)*: every decision on the tune
+A build-and-measure method for search systems: every decision on the tune
 half; one change at a time from the best grid setup, kept only if MRR rises with Recall@5 at 0.90
-or more (the brief's keep rule: MRR first); the held-out half run once, and the code refuses a
+or more (the keep rule: MRR first); the held-out half run once, and the code refuses a
 second run unless forced, which is recorded.
 
 | Step (tune half) | Recall@5 | MRR | NDCG@5 | ms / search | Decision |
@@ -107,8 +106,7 @@ No change beat the baseline, so the held-out half was run on the baseline.
 The book says many things more than once: a chapter explains a panel, the Reference describes the
 same panel, and the operator index repeats each button's tooltip. A question written from one of
 them is answered by the others, and scoring with one relevant chunk counts those hits as misses.
-The brief names multi-chunk relevance as the better approach, and the course guide counts such
-passages as alternatives. A question's relevant chunks are therefore:
+Multi-chunk relevance is the better approach here: such passages count as alternatives. A question's relevant chunks are therefore:
 
 1. the chunk it was generated from;
 2. every chunk of the same configuration that holds its evidence quote word for word;
@@ -132,7 +130,7 @@ The labels were checked by hand, blind, before the loop ran:
 new pairs. A smaller model from another family, run locally, made the same yes/not-yes call on
 every pair. The judge that remains still leans toward crediting a passage (2 of Chad's 12
 not-yes pairs), which is why the one-chunk lower bound is reported beside every result. Labels are
-LLM-assisted, as the course allows.
+LLM-assisted.
 
 ## What changed between runs
 
@@ -150,9 +148,9 @@ hypothesis, result, decision and next step. In short:
    the Reference, now tested in proportion, was being missed.
 5. **Evidence-match ground truth.** The misses were mostly the book saying the same thing twice;
    chunks holding the evidence quote count as alternatives.
-6. **The course guide's loop (`run-003`).** Tune and held-out halves of 30 questions; five single
-   changes; the guide's recall-first rule picked a low-MRR baseline.
-7. **The brief's keep rule and round 1.** MRR first; the held-out half missed MRR and NDCG@5.
+6. **The first loop (`run-003`).** Tune and held-out halves of 30 questions; five single
+   changes; a recall-first keep rule picked a low-MRR baseline.
+7. **An MRR-first keep rule and round 1.** MRR first; the held-out half missed MRR and NDCG@5.
 8. **Round 2 planned (`run-004`).** 100 fresh questions per configuration, so each half has 50;
    judged ground truth; the pool fixed in advance.
 9. **`judge_v1` labels and Chad's first spot check:** 0.80 agreement, all four errors lenient.
@@ -188,15 +186,15 @@ hypothesis, result, decision and next step. In short:
    bound with no judge.
 2. **Pooling.** Only chunks the grid ranked high were judged; a relevant chunk none of them found
    counts as not relevant.
-3. **One question set per chunking configuration.** The brief requires it, so comparisons between
+3. **One question set per chunking configuration.** Each configuration has its own questions, so comparisons between
    chunkers include a different mix of questions (the share of Reference questions varies). The
    chapter and Reference slices are reported for that reason.
 4. **Synthetic questions.** GPT-5.4 mini wrote every question from one chunk. Real users ask
-   vaguer, multi-part questions; Mini Project 4 meets those.
-5. **The guide's biggest gains did not appear here.** Heading-aware chunking and the context line
+   vaguer, multi-part questions; the question-answering system built next meets those.
+5. **The method's usual biggest gains did not appear here.** Heading-aware chunking and the context line
    tied on MRR in round 2 and lost in round 1. The semantic chunker already keeps sections whole.
 6. **Cohere Rerank is built in but was not run** (no key). Only the open-source rerankers were
-   measured, which the brief allows.
+   measured.
 7. **Cost was not recorded.** The spend is on the OpenAI dashboard; embeddings are cached, so
    re-scoring needs no new calls.
 
@@ -205,7 +203,7 @@ hypothesis, result, decision and next step. In short:
 | | |
 | --- | --- |
 | Source | *Bonsai BIM for Blender*, [chadjosewski/bonsai-book](https://github.com/chadjosewski/bonsai-book), tag `v1.4`, commit `910f455` (2026-12-13) |
-| Chapters | 523 curated sections, 104,943 words, cut by Mini Project 1's curation method with Chad's review carried over (`data/curation-bonsai-book-v1.4/`) |
+| Chapters | 523 curated sections, 104,943 words, cut by the Bonsai help Q&A project's curation method with Chad's review carried over (`data/curation-bonsai-book-v1.4/`) |
 | Reference | 277 panel-level sections, 108,648 words, cut by `mp3.reference`: screenshots, page furniture and links removed; generated "Buttons and settings" snippets inlined |
 | PDF | `data/bonsai-book-v1.4.pdf`, 674 pages, built by `mp3 build-pdf`; the licence notice is on its first page |
 
@@ -269,7 +267,7 @@ files are copied to `results/<run-id>/`.
 | `data/` | The PDF and the curated v1.4 sections it is built from, with their licence notices |
 | `results/` | `parser_comparison.json`, and each run's results (`run-004` is the one reported) |
 | `visualizations/` | The six charts for `run-004` |
-| `docs/REQUIREMENTS-CHECK.md` | The course's final checklist, item by item, with evidence |
+| `docs/REQUIREMENTS-CHECK.md` | The project's final checklist, item by item, with evidence |
 | `docs/QA-SPOTCHECK.md` | Five sample questions per configuration, for Chad's quality review |
 | `ITERATION_LOG.md` | Every change, with its hypothesis, result and decision |
 | `tests/` | 45 offline tests |
@@ -280,7 +278,6 @@ files are copied to `results/<run-id>/`.
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); its code samples under GPL-3.0.
   The Reference's settings tables quote Bonsai's source code and are GPL-3.0-or-later. The PDF in
   `data/` carries the same licences.
-- The search method follows the course's Unit 13 guide, *Build and measure a search system (RAG)*.
 
 ## Licence
 
