@@ -5,8 +5,7 @@ storage, BM25, vector and hybrid retrieval, synthetic QA, judged ground truth, t
 one-change-at-a-time loop, the held-out run and the charts. Four runs are kept; `run-004` is the
 run the project reports. **Every course target is met on its held-out half**, 50 questions the
 setup was never tuned on, run once. Chad's quality review of 25 sample questions is done
-([`docs/QA-SPOTCHECK.md`](docs/QA-SPOTCHECK.md): 24 ok, 1 unclear). Still open: the demo video
-and the code licence.
+([`docs/QA-SPOTCHECK.md`](docs/QA-SPOTCHECK.md): 24 ok, 1 unclear). Still open: the demo video.
 [`docs/REQUIREMENTS-CHECK.md`](docs/REQUIREMENTS-CHECK.md) checks each item of the course's
 final checklist, with evidence.
 
@@ -285,4 +284,6 @@ files are copied to `results/<run-id>/`.
 
 ## Licence
 
-The code's licence is not chosen yet (open). The data's licences are under Sources.
+Copyright © 2026 Chad Josewski. All rights reserved. See [LICENSE](LICENSE). Material from the
+book (`data/`, and the passages quoted in `results/` and `docs/`) keeps its own licences, listed
+under Sources.
