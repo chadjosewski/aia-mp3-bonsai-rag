@@ -4,8 +4,9 @@
 storage, BM25, vector and hybrid retrieval, synthetic QA, judged ground truth, the grid, the
 one-change-at-a-time loop, the held-out run and the charts. Four runs are kept; `run-004` is the
 run the project reports. **Every course target is met on its held-out half**, 50 questions the
-setup was never tuned on, run once. Still open: Chad's quality review of the sample questions
-([`docs/QA-SPOTCHECK.md`](docs/QA-SPOTCHECK.md)), the demo video and the code licence.
+setup was never tuned on, run once. Chad's quality review of 25 sample questions is done
+([`docs/QA-SPOTCHECK.md`](docs/QA-SPOTCHECK.md): 24 ok, 1 unclear). Still open: the demo video
+and the code licence.
 [`docs/REQUIREMENTS-CHECK.md`](docs/REQUIREMENTS-CHECK.md) checks each item of the course's
 final checklist, with evidence.
 
@@ -35,6 +36,7 @@ reranker. Everything below comes from `results/run-004/`.
 | Chunking strategies / configurations | 4 / 5 | 3 / 4 or more |
 | Embedding models | `text-embedding-3-small`, `text-embedding-3-large` | 2 or more |
 | Questions per chunking configuration | 100 (50 tune, 50 held-out) | 20 or more |
+| Question quality, Chad's review of 5 per configuration | 24 of 25 ok, 1 unclear; none too easy or from the wrong source | 5 per configuration checked |
 
 By part of the book (held-out half): chapters, 29 questions, MRR 0.917; Reference, 21 questions,
 MRR 0.952; Recall@5 1.00 on both. Over all 100 questions the same setup is still the best row
