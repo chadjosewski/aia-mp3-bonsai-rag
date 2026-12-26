@@ -97,5 +97,5 @@ Reported run: `results/run-004/`. "Met" means the evidence is in the repository.
 | Item | Status |
 | --- | --- |
 | Demo video (90–180 s, the course's mini-project submission) | Open |
-| Code licence | Open (the data's licences are stated) |
+| Code licence | Done: all rights reserved (`LICENSE`); the book's material keeps its own licences |
 | Public repository after the publish check | Open (private until `/aia-publish-check` passes) |

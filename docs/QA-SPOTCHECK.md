@@ -3,7 +3,7 @@
 The brief asks for five questions per chunking configuration to be checked for natural phrasing
 and a correct ground truth. Sample drawn with seed 5 from each configuration's tune half.
 
-**Status: done, 2026-12-26.** Chad reviewed all 25 questions blind, one at a time, each beside its source passage, marking each ok / too easy / unclear / wrong source. Result: **24 ok, 1 unclear** (question 13), none too easy, none from the wrong source. Verdicts: `results/run-004/qa_review_chad.json`.
+**Status: done, 2026-12-26.** Chad reviewed all 25 questions one at a time, each beside its reference answer and source passage, marking each ok / too easy / unclear / wrong source. Result: **24 ok, 1 unclear** (question 3 of `semantic_maxtok300`, number 13 in the verdict file), none too easy, none from the wrong source. Verdicts, numbered 1 to 25 in sheet order: `results/run-004/qa_review_chad.json`.
 
 ## fixed_size_chunk_size256_overlap50
 
@@ -31,7 +31,7 @@ and a correct ground truth. Sample drawn with seed 5 from each configuration's t
 | --- | --- | --- | --- | --- | --- |
 | 1 | In the resources list, how do you create a subcontract resource that sits at the top level rather than inside another resource? | procedural | reference | Use the Add SubContract control. | ok |
 | 2 | How do you set up a search group to find the wall whose fire rating is REI 120 in the 23-classification.ifc file? | procedural | chapters | In Project Overview under Grouping and Filtering, add a Search Group, filter by Class with IfcWall, then add a Property filter for Pset_WallCommon > FireRating equal to REI 120. | ok |
-| 3 | What does the Update Representation operator do when writing selected objects’ representations back to IFC, and what side effect can happen if it converts them to tessellation? | procedural | reference | It writes the selected objects’ representations to IFC, and tessellation conversion also removes material layer/profile set assignments. | ok |
+| 3 | What does the Update Representation operator do when writing selected objects’ representations back to IFC, and what side effect can happen if it converts them to tessellation? | procedural | reference | It writes the selected objects’ representations to IFC, and tessellation conversion also removes material layer/profile set assignments. | unclear |
 | 4 | Why might the load case show up empty after I add activities, and how do I fix the missing link to the analysis model? | troubleshooting | chapters | Bonsai fails to link the load case to the analysis model, so you need to assign the model’s LoadedBy to the IFC structural load case in the Python Console. | ok |
 | 5 | How do I connect two MEP elements in Bonsai, and what does that command do? | procedural | reference | It connects the two selected elements using their nearest ports and adjusts them. | ok |
 
