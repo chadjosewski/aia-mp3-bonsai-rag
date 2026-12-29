@@ -16,6 +16,17 @@ setup on its own synthetic questions. It is the retrieval step of a Bonsai help 
 curated corpus and question method come from the earlier [Bonsai help Q&A](https://github.com/chadjosewski/aia-mp1-bonsai-qa)
 project, and a question-answering system with cited sources is built on this retrieval next.
 
+## At a glance
+
+| | |
+| --- | --- |
+| **Problem** | Find which parsing, chunking, embedding and search settings put the passage that answers a question first, on a 674-page technical book |
+| **Status** | Complete (December 26, 2026). A benchmark pipeline run locally, not a deployed service |
+| **Stack** | Python, PyMuPDF, spaCy, OpenAI embeddings (`text-embedding-3-small` and `-large`), FAISS, BM25, sentence-transformers re-rankers |
+| **Evaluation** | 100 generated questions per chunking setup: a tune half for every decision, a held-out half run once; relevance labelled by an LLM judge checked blind against a human (18 of 20, kappa 0.80) |
+| **Result** | Held-out MRR 0.932, Recall@5 1.000, MAP 0.932, NDCG@5 0.949, at 2.7 ms per search; semantic chunks with hybrid keyword and vector search, no re-ranker |
+| **More** | Project page with charts: <https://aia-portfolio.cjosewski.workers.dev/projects/bonsai-rag> · write-up: <https://aia-portfolio.cjosewski.workers.dev/posts/retrieval-benchmark> |
+
 ## Results (`run-004`)
 
 Best configuration: **`embed-3-large_semantic_300_hybrid`**: semantic chunks of up to 300 tokens,
